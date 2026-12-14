@@ -1,0 +1,12 @@
+{
+  "name": "ttsforfree",
+  "version": "1.0.0",
+  "description": "AI voices, text to speech, SRT voiceovers, transcription and video dubbing in 100+ languages (TTSForFree MCP server).",
+  "mcpServers": {
+    "ttsforfree": {
+      "httpUrl": "https://api.ttsforfree.com/mcp",
+      "timeout": 600000
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

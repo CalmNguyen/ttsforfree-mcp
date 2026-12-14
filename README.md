@@ -3,7 +3,7 @@
 Text-to-speech, multi-voice podcasts, subtitle voiceovers, transcription and video dubbing for Claude and any
 other MCP client. Thousands of AI voices in 100+ languages, returned as hosted MP3 URLs.
 
-**[➕ Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=TTSForFree&connectorUrl=https%3A%2F%2Fapi.ttsforfree.com%2Fmcp)** · **[Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522ttsforfree%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.ttsforfree.com%252Fmcp%2522%257D)** · [Claude Code plugin](#claude-code-plugin-mcp--skills)
+**[➕ Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=TTSForFree&connectorUrl=https%3A%2F%2Fapi.ttsforfree.com%2Fmcp)** · **[Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522ttsforfree%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.ttsforfree.com%252Fmcp%2522%257D)** · **[Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=ttsforfree&config=eyJ1cmwiOiJodHRwczovL2FwaS50dHNmb3JmcmVlLmNvbS9tY3AifQ%3D%3D)** · [Gemini CLI extension](#gemini-cli) · [Claude Code plugin](#claude-code-plugin-mcp--skills)
 
 - **Server URL:** `https://api.ttsforfree.com/mcp` (Streamable HTTP, remote, nothing to install)
 - **Sign-in:** OAuth. Click *Connect* and sign in to TTSForFree. No API key needed. An API key (`X-API-Key` header) also
@@ -67,7 +67,11 @@ VS Code: [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Fins
 code --add-mcp '{"name":"ttsforfree","type":"http","url":"https://api.ttsforfree.com/mcp"}'
 ```
 
-Cursor and other clients: add this to the client's MCP config.
+Cursor: [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=ttsforfree&config=eyJ1cmwiOiJodHRwczovL2FwaS50dHNmb3JmcmVlLmNvbS9tY3AifQ%3D%3D) opens Cursor's install dialog. Guide:
+[ttsforfree.com/en/cursor-tts](https://ttsforfree.com/en/cursor-tts/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp).
+VS Code guide: [ttsforfree.com/en/vscode-tts](https://ttsforfree.com/en/vscode-tts/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp).
+
+Cursor (manual) and other clients: add this to the client's MCP config.
 
 ```json
 {
@@ -81,6 +85,17 @@ Cursor and other clients: add this to the client's MCP config.
 
 Add `"headers": { "X-API-Key": "YOUR_API_KEY" }` if the client does not support OAuth.
 Get an API key at [ttsforfree.com/en/profile](https://ttsforfree.com/en/profile/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp).
+
+### Gemini CLI
+
+This repository is a Gemini CLI extension ([`gemini-extension.json`](gemini-extension.json)):
+
+```bash
+gemini extensions install https://github.com/CalmNguyen/ttsforfree-mcp
+```
+
+Then run `/mcp auth ttsforfree` inside Gemini CLI and sign in to TTSForFree. With an API key instead, see
+[ttsforfree.com/en/gemini-cli-tts](https://ttsforfree.com/en/gemini-cli-tts/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp).
 
 ### Claude API (MCP connector)
 
@@ -163,6 +178,7 @@ Open an issue in this repository or contact us via [ttsforfree.com/en/contact](h
 | Path | What it is |
 |---|---|
 | [`server.json`](server.json) | Entry published to the MCP Registry |
+| [`gemini-extension.json`](gemini-extension.json), [`GEMINI.md`](GEMINI.md) | Gemini CLI extension (MCP server + usage notes) |
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Claude Code plugin marketplace (`ttsforfree`) |
 | [`plugins/ttsforfree`](plugins/ttsforfree) | Plugin: MCP connector (`.mcp.json`) + `ttsforfree` skill |
 | [`plugins/stickman-short`](plugins/stickman-short) | Plugin: `stickman-short` skill (Remotion template) |
