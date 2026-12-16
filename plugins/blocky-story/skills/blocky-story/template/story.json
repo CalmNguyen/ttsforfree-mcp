@@ -1,0 +1,1242 @@
+{
+ "id": "thank-you-floors",
+ "lang": "en",
+ "title": "In this world, every thank you adds a floor to your house 🏠",
+ "hookText": "THANK YOU = +1 FLOOR",
+ "names": [
+  "Mia",
+  "Leo",
+  "Grandpa",
+  "Mom"
+ ],
+ "cast": {
+  "leo": {
+   "skin": "#f1c9a5",
+   "shirt": "#d64545",
+   "shirt2": "#8e2b2b",
+   "pattern": "hoodie",
+   "pants": "#24324d",
+   "hair": {
+    "style": "spiky",
+    "color": "#2b1d14"
+   },
+   "scale": 0.8
+  },
+  "mia": {
+   "skin": "#c68a62",
+   "shirt": "#f2b134",
+   "shirt2": "#ffffff",
+   "pattern": "dress",
+   "pants": "#f2b134",
+   "hair": {
+    "style": "pigtails",
+    "color": "#1a1a1a"
+   },
+   "scale": 0.8
+  },
+  "mom": {
+   "skin": "#f1c9a5",
+   "shirt": "#3fae6a",
+   "pattern": "plain",
+   "pants": "#3a3a3a",
+   "hair": {
+    "style": "bun",
+    "color": "#5a3a22"
+   }
+  },
+  "grandpa": {
+   "skin": "#e0ac83",
+   "shirt": "#8e5bd6",
+   "shirt2": "#5c3a9a",
+   "pattern": "plaid",
+   "pants": "#5a4632",
+   "hair": {
+    "style": "short",
+    "color": "#e8e8e8"
+   },
+   "glasses": true,
+   "scale": 0.95
+  }
+ },
+ "shots": [
+  {
+   "text": "In this world, every thank you you say adds one floor to your house.",
+   "set": "street",
+   "look": "day",
+   "seed": 3,
+   "highlight": [
+    "thank",
+    "you",
+    "floor"
+   ],
+   "props": [
+    {
+     "kind": "house",
+     "pos": [
+      0,
+      -6
+     ],
+     "floors": 3,
+     "color": "#b9cbd8",
+     "growOnWord": 6
+    }
+   ],
+   "actors": [
+    {
+     "id": "mia",
+     "pos": [
+      -3.5,
+      1
+     ],
+     "yaw": 20,
+     "clip": "wave",
+     "clips": [
+      {
+       "word": 6,
+       "clip": "cheer"
+      }
+     ],
+     "face": "happy",
+     "faces": [
+      {
+       "word": 6,
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": [
+     0,
+     6,
+     -6
+    ],
+    "angle": 10,
+    "push": 0.2
+   },
+   "cuts": [
+    {
+     "word": 9,
+     "camera": {
+      "type": "low",
+      "target": [
+       0,
+       8,
+       -6
+      ],
+      "dist": 16,
+      "height": 1.4,
+      "push": 0.1
+     }
+    }
+   ],
+   "vfx": [
+    {
+     "type": "sparkle",
+     "at": [
+      0,
+      13,
+      -3
+     ],
+     "color": "#ffe27a"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "word": 6
+    }
+   ]
+  },
+  {
+   "text": "My neighbor Mia says it forty times a day.",
+   "set": "street",
+   "look": "day",
+   "seed": 3,
+   "highlight": [
+    "forty"
+   ],
+   "actors": [
+    {
+     "id": "mia",
+     "pos": [
+      0,
+      0
+     ],
+     "clip": "talk",
+     "face": "grin",
+     "talk": false,
+     "clips": [
+      {
+       "word": 4,
+       "clip": "bow"
+      }
+     ]
+    },
+    {
+     "id": "mom",
+     "pos": [
+      3.5,
+      -0.5
+     ],
+     "yaw": -70,
+     "clip": "hold",
+     "prop": "cup",
+     "face": "happy"
+    }
+   ],
+   "camera": {
+    "type": "two",
+    "target": "mia",
+    "whip": "right"
+   },
+   "sfx": [
+    {
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "text": "Her house touches the clouds.",
+   "set": "street",
+   "look": "day",
+   "seed": 3,
+   "props": [
+    {
+     "kind": "house",
+     "pos": [
+      0,
+      -16
+     ],
+     "floors": 40,
+     "color": "#f2d7a0",
+     "sway": 0.2
+    },
+    {
+     "kind": "cloud",
+     "pos": [
+      -6,
+      -14
+     ],
+     "scale": 4
+    }
+   ],
+   "actors": [
+    {
+     "id": "mia",
+     "pos": [
+      0,
+      -2
+     ],
+     "yaw": 0,
+     "clip": "cheer",
+     "face": "grin"
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": [
+     0,
+     26,
+     -16
+    ],
+    "dist": 22,
+    "height": 1.6,
+    "fov": 66,
+    "push": -0.1
+   },
+   "sfx": [
+    {
+     "name": "ding"
+    }
+   ]
+  },
+  {
+   "text": "Mine? One floor. Since I was born.",
+   "set": "street",
+   "look": "day",
+   "seed": 7,
+   "highlight": [
+    "one"
+   ],
+   "props": [
+    {
+     "kind": "house",
+     "pos": [
+      0,
+      -6
+     ],
+     "floors": 1,
+     "color": "#c9b38f"
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "pos": [
+      1.5,
+      0
+     ],
+     "yaw": -10,
+     "clip": "shrug",
+     "face": "smug",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "leo",
+    "angle": -12,
+    "whip": "left"
+   },
+   "cuts": [
+    {
+     "word": 3,
+     "camera": {
+      "type": "wide",
+      "target": [
+       0,
+       2.5,
+       -4
+      ],
+      "push": 0.05
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh"
+    },
+    {
+     "name": "drop",
+     "word": 1
+    }
+   ]
+  },
+  {
+   "text": "Because I'm Leo, and I have never said thank you. Not once.",
+   "set": "street",
+   "look": "day",
+   "seed": 7,
+   "highlight": [
+    "never"
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "pos": [
+      0,
+      0
+     ],
+     "clip": "cross",
+     "face": "smug",
+     "faces": [
+      {
+       "word": 9,
+       "face": "angry"
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "leo",
+    "push": 0.25
+   },
+   "cuts": [
+    {
+     "word": 9,
+     "camera": {
+      "type": "extreme",
+      "target": "leo",
+      "shake": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "text": "Mom made me pancakes. I said, finally.",
+   "set": "room",
+   "look": "interior",
+   "seed": 2,
+   "highlight": [
+    "finally"
+   ],
+   "props": [
+    {
+     "kind": "table",
+     "pos": [
+      0,
+      -1.5
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "id": "mom",
+     "pos": [
+      -3,
+      -1
+     ],
+     "yaw": 60,
+     "clip": "hold",
+     "prop": "cup",
+     "face": "happy",
+     "faces": [
+      {
+       "word": 5,
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "id": "leo",
+     "pos": [
+      2.5,
+      0.5
+     ],
+     "yaw": -50,
+     "clip": "idle",
+     "clips": [
+      {
+       "word": 4,
+       "clip": "shrug"
+      }
+     ],
+     "face": "neutral",
+     "faces": [
+      {
+       "word": 4,
+       "face": "smug"
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "type": "two",
+    "target": "mom",
+    "angle": 8
+   },
+   "cuts": [
+    {
+     "word": 4,
+     "camera": {
+      "type": "close",
+      "target": "leo",
+      "angle": -20
+     }
+    }
+   ]
+  },
+  {
+   "text": "Grandpa gave me his golden key. I said, is that it?",
+   "set": "room",
+   "look": "interior",
+   "seed": 2,
+   "highlight": [
+    "golden"
+   ],
+   "actors": [
+    {
+     "id": "grandpa",
+     "pos": [
+      -2,
+      0
+     ],
+     "yaw": 50,
+     "clip": "hold",
+     "prop": "key",
+     "face": "happy",
+     "faces": [
+      {
+       "word": 9,
+       "face": "sad"
+      }
+     ]
+    },
+    {
+     "id": "leo",
+     "pos": [
+      2,
+      0.5
+     ],
+     "yaw": -50,
+     "clip": "idle",
+     "clips": [
+      {
+       "word": 6,
+       "clip": "shrug"
+      }
+     ],
+     "face": "neutral",
+     "faces": [
+      {
+       "word": 6,
+       "face": "smug"
+      }
+     ],
+     "talk": true
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "grandpa",
+    "angle": 25
+   },
+   "cuts": [
+    {
+     "word": 6,
+     "camera": {
+      "type": "ots",
+      "over": "grandpa",
+      "target": "leo"
+     }
+    }
+   ],
+   "vfx": [
+    {
+     "type": "sparkle",
+     "at": [
+      -1.2,
+      3.5,
+      1
+     ],
+     "color": "#ffd34d",
+     "count": 30
+    }
+   ],
+   "sfx": [
+    {
+     "name": "ding",
+     "word": 4
+    }
+   ]
+  },
+  {
+   "text": "Then, one night, the storm came.",
+   "set": "street",
+   "look": "storm",
+   "seed": 3,
+   "highlight": [
+    "storm"
+   ],
+   "props": [
+    {
+     "kind": "house",
+     "pos": [
+      6,
+      -14
+     ],
+     "floors": 40,
+     "color": "#f2d7a0",
+     "sway": 0.6
+    },
+    {
+     "kind": "house",
+     "pos": [
+      -6,
+      -10
+     ],
+     "floors": 1,
+     "color": "#c9b38f"
+    }
+   ],
+   "actors": [],
+   "camera": {
+    "type": "wide",
+    "target": [
+     0,
+     12,
+     -12
+    ],
+    "dist": 34,
+    "height": 18,
+    "push": 0.25,
+    "shake": 0.15
+   },
+   "vfx": [
+    {
+     "type": "rain",
+     "heavy": true
+    },
+    {
+     "type": "flash",
+     "word": 5
+    }
+   ],
+   "sfx": [
+    {
+     "name": "boom",
+     "word": 5,
+     "volume": 0.5
+    }
+   ]
+  },
+  {
+   "text": "Mia's tower swayed like a noodle.",
+   "set": "street",
+   "look": "storm",
+   "seed": 3,
+   "highlight": [
+    "noodle"
+   ],
+   "props": [
+    {
+     "kind": "house",
+     "pos": [
+      0,
+      -16
+     ],
+     "floors": 40,
+     "color": "#f2d7a0",
+     "sway": 1
+    }
+   ],
+   "actors": [
+    {
+     "id": "mia",
+     "pos": [
+      2.5,
+      -4
+     ],
+     "yaw": 180,
+     "clip": "scared",
+     "face": "shock"
+    }
+   ],
+   "camera": {
+    "type": "low",
+    "target": [
+     0,
+     26,
+     -16
+    ],
+    "dist": 21,
+    "height": 2,
+    "fov": 66,
+    "shake": 0.3,
+    "whip": "right"
+   },
+   "vfx": [
+    {
+     "type": "rain",
+     "heavy": true
+    }
+   ],
+   "sfx": [
+    {
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "text": "Everyone ran into the street, and there was nowhere low enough to hide.",
+   "set": "street",
+   "look": "storm",
+   "seed": 5,
+   "highlight": [
+    "nowhere"
+   ],
+   "crowd": {
+    "count": 22,
+    "area": [
+     -8,
+     -8,
+     8,
+     4
+    ],
+    "mood": "panic",
+    "seed": 9
+   },
+   "actors": [
+    {
+     "id": "mia",
+     "pos": [
+      0,
+      2
+     ],
+     "to": [
+      0,
+      6
+     ],
+     "clip": "run",
+     "face": "scared"
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": "mia",
+    "shake": 0.25
+   },
+   "cuts": [
+    {
+     "word": 7,
+     "camera": {
+      "type": "high",
+      "target": "mia",
+      "orbit": 20
+     }
+    }
+   ],
+   "vfx": [
+    {
+     "type": "rain",
+     "heavy": true
+    }
+   ]
+  },
+  {
+   "text": "Except one house. Mine.",
+   "set": "street",
+   "look": "storm",
+   "seed": 7,
+   "props": [
+    {
+     "kind": "house",
+     "pos": [
+      0,
+      -6
+     ],
+     "floors": 1,
+     "color": "#c9b38f"
+    },
+    {
+     "kind": "lamp",
+     "pos": [
+      4,
+      -2
+     ]
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "pos": [
+      -2.5,
+      -2
+     ],
+     "yaw": 0,
+     "clip": "wave",
+     "face": "worried"
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": [
+     0,
+     3,
+     -6
+    ],
+    "push": 0.3
+   },
+   "cuts": [
+    {
+     "word": 3,
+     "camera": {
+      "type": "close",
+      "target": "leo"
+     }
+    }
+   ],
+   "vfx": [
+    {
+     "type": "rain"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "drop",
+     "word": 3
+    }
+   ]
+  },
+  {
+   "text": "Forty people squeezed into my tiny living room.",
+   "set": "room",
+   "look": "interior",
+   "seed": 4,
+   "highlight": [
+    "forty"
+   ],
+   "crowd": {
+    "count": 26,
+    "area": [
+     -9,
+     -10,
+     9,
+     3
+    ],
+    "mood": "worried",
+    "seed": 4
+   },
+   "actors": [
+    {
+     "id": "leo",
+     "pos": [
+      0,
+      4
+     ],
+     "yaw": 0,
+     "clip": "facepalm",
+     "face": "shock"
+    }
+   ],
+   "camera": {
+    "type": "high",
+    "target": [
+     0,
+     0,
+     -2
+    ],
+    "push": 0.15
+   },
+   "cuts": [
+    {
+     "word": 5,
+     "camera": {
+      "type": "close",
+      "target": "leo",
+      "shake": 0.15
+     }
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop"
+    }
+   ]
+  },
+  {
+   "text": "We sat there all night, knees touching, listening to the wind.",
+   "set": "room",
+   "look": "night",
+   "seed": 4,
+   "crowd": {
+    "count": 14,
+    "area": [
+     -7,
+     -8,
+     7,
+     -1
+    ],
+    "mood": "worried",
+    "seed": 12
+   },
+   "actors": [
+    {
+     "id": "leo",
+     "pos": [
+      -1.2,
+      1
+     ],
+     "yaw": 15,
+     "clip": "idle",
+     "face": "worried",
+     "look": "left"
+    },
+    {
+     "id": "mia",
+     "pos": [
+      1.2,
+      1
+     ],
+     "yaw": -15,
+     "clip": "idle",
+     "face": "sleepy"
+    }
+   ],
+   "camera": {
+    "type": "two",
+    "target": "leo",
+    "push": 0.12,
+    "orbit": -10
+   },
+   "vfx": [
+    {
+     "type": "glow",
+     "at": [
+      0,
+      3,
+      -4
+     ],
+     "color": "#ffb45a",
+     "size": 9
+    }
+   ]
+  },
+  {
+   "text": "In the morning, Mia looked at me and said, thank you, Leo.",
+   "set": "street",
+   "look": "dawn",
+   "seed": 7,
+   "highlight": [
+    "thank",
+    "you"
+   ],
+   "actors": [
+    {
+     "id": "mia",
+     "pos": [
+      -1.6,
+      0
+     ],
+     "yaw": 55,
+     "clip": "idle",
+     "clips": [
+      {
+       "word": 8,
+       "clip": "bow"
+      }
+     ],
+     "face": "happy",
+     "faces": [
+      {
+       "word": 8,
+       "face": "love"
+      }
+     ]
+    },
+    {
+     "id": "leo",
+     "pos": [
+      1.6,
+      0
+     ],
+     "yaw": -55,
+     "clip": "idle",
+     "face": "neutral",
+     "faces": [
+      {
+       "word": 8,
+       "face": "shock"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "type": "two",
+    "target": "mia"
+   },
+   "cuts": [
+    {
+     "word": 8,
+     "camera": {
+      "type": "close",
+      "target": "mia",
+      "angle": 30
+     }
+    }
+   ]
+  },
+  {
+   "text": "Nothing happened. Her house was already gone.",
+   "set": "street",
+   "look": "dawn",
+   "seed": 3,
+   "highlight": [
+    "gone"
+   ],
+   "props": [
+    {
+     "kind": "crate",
+     "pos": [
+      -3,
+      -6
+     ]
+    },
+    {
+     "kind": "crate",
+     "pos": [
+      -1.5,
+      -7
+     ]
+    },
+    {
+     "kind": "rock",
+     "pos": [
+      2,
+      -6
+     ]
+    },
+    {
+     "kind": "crate",
+     "pos": [
+      3.5,
+      -8
+     ],
+     "scale": 1.4
+    }
+   ],
+   "actors": [
+    {
+     "id": "mia",
+     "pos": [
+      0,
+      -2
+     ],
+     "yaw": 180,
+     "clip": "sad",
+     "face": "sad"
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": [
+     0,
+     1,
+     -6
+    ],
+    "push": 0.1
+   },
+   "vfx": [
+    {
+     "type": "dust",
+     "at": [
+      0,
+      0,
+      -6
+     ]
+    }
+   ],
+   "sfx": [
+    {
+     "name": "drop"
+    }
+   ]
+  },
+  {
+   "text": "Then I opened my mouth, and for the first time, I said it.",
+   "set": "street",
+   "look": "dawn",
+   "seed": 7,
+   "highlight": [
+    "first"
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "pos": [
+      0,
+      0
+     ],
+     "clip": "think",
+     "clips": [
+      {
+       "word": 7,
+       "clip": "idle"
+      }
+     ],
+     "face": "worried",
+     "faces": [
+      {
+       "word": 7,
+       "face": "determined"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "leo",
+    "push": 0.3
+   },
+   "cuts": [
+    {
+     "word": 7,
+     "camera": {
+      "type": "extreme",
+      "target": "leo",
+      "push": 0.15
+     }
+    }
+   ]
+  },
+  {
+   "text": "Thank you, for staying.",
+   "set": "street",
+   "look": "dawn",
+   "seed": 7,
+   "highlight": [
+    "thank",
+    "you"
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "pos": [
+      1.4,
+      0
+     ],
+     "yaw": -55,
+     "clip": "talk",
+     "face": "happy",
+     "talk": true
+    },
+    {
+     "id": "mia",
+     "pos": [
+      -1.4,
+      0
+     ],
+     "yaw": 55,
+     "clip": "idle",
+     "face": "shock",
+     "faces": [
+      {
+       "word": 2,
+       "face": "happy"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "type": "ots",
+    "over": "mia",
+    "target": "leo"
+   }
+  },
+  {
+   "text": "My house grew one floor.",
+   "set": "street",
+   "look": "day",
+   "seed": 7,
+   "highlight": [
+    "one",
+    "floor"
+   ],
+   "props": [
+    {
+     "kind": "house",
+     "pos": [
+      0,
+      -6
+     ],
+     "floors": 1,
+     "color": "#c9b38f",
+     "growOnWord": 2
+    }
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "pos": [
+      -2,
+      -1
+     ],
+     "yaw": 160,
+     "clip": "idle",
+     "clips": [
+      {
+       "word": 2,
+       "clip": "cheer"
+      }
+     ],
+     "face": "shock",
+     "faces": [
+      {
+       "word": 3,
+       "face": "grin"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "type": "wide",
+    "target": [
+     0,
+     3.5,
+     -5
+    ],
+    "push": 0.12
+   },
+   "vfx": [
+    {
+     "type": "sparkle",
+     "at": [
+      0,
+      6,
+      -3
+     ],
+     "color": "#ffe27a"
+    },
+    {
+     "type": "confetti"
+    }
+   ],
+   "sfx": [
+    {
+     "name": "pop",
+     "word": 2
+    },
+    {
+     "name": "ding",
+     "word": 3
+    }
+   ]
+  },
+  {
+   "text": "Mia laughed. That's it? One floor?",
+   "set": "street",
+   "look": "day",
+   "seed": 7,
+   "actors": [
+    {
+     "id": "mia",
+     "pos": [
+      0,
+      0
+     ],
+     "clip": "laugh",
+     "face": "grin",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "type": "medium",
+    "target": "mia",
+    "whip": "left"
+   },
+   "sfx": [
+    {
+     "name": "whoosh"
+    }
+   ]
+  },
+  {
+   "text": "I said, finally.",
+   "set": "street",
+   "look": "day",
+   "seed": 7,
+   "highlight": [
+    "finally"
+   ],
+   "actors": [
+    {
+     "id": "leo",
+     "pos": [
+      0,
+      0
+     ],
+     "clip": "cross",
+     "face": "smug",
+     "talk": true
+    }
+   ],
+   "camera": {
+    "type": "close",
+    "target": "leo",
+    "push": 0.35
+   },
+   "sfx": [
+    {
+     "name": "click",
+     "word": 2
+    }
+   ]
+  }
+ ],
+ "voice": "Concierge 10 Gemini (East Coast)"
+}

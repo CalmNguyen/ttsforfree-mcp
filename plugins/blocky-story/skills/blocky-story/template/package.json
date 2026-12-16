@@ -1,0 +1,23 @@
+{
+  "name": "blocky-story",
+  "private": true,
+  "description": "Blocky 3D world-story videos rendered with Three.js + Remotion, voiced by TTSForFree.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "voice": "node scripts/voice.mjs story.json",
+    "render": "remotion render src/index.ts story out/story.mp4"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.2.6",
+    "@remotion/cli": "4.0.537",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.537",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "@types/three": "0.170.0",
+    "typescript": "5.8.3"
+  }
+}
