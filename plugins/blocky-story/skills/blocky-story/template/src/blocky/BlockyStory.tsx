@@ -106,7 +106,7 @@ const Hook: React.FC<{ text: string; frames: number; local: number }> = ({ text,
   );
 };
 
-export const BlockyStory: React.FC<{ story: Story }> = ({ story }) => {
+export const BlockyStory: React.FC<{ story: Story; bare?: boolean }> = ({ story, bare }) => {
   const frame = useCurrentFrame();
   const counts = useMemo(() => shotFrameCounts(story), [story]);
   const { index, local } = locate(counts, frame);
@@ -114,8 +114,8 @@ export const BlockyStory: React.FC<{ story: Story }> = ({ story }) => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       <Scene3D story={story} counts={counts} />
-      {frame < counts.reduce((a, b) => a + b, 0) ? <Caption story={story} index={index} local={local} /> : null}
-      {story.hookText ? <Hook text={story.hookText} frames={counts[0] + (counts[1] ?? 0)} local={frame} /> : null}
+      {!bare && frame < counts.reduce((a, b) => a + b, 0) ? <Caption story={story} index={index} local={local} /> : null}
+      {!bare && story.hookText ? <Hook text={story.hookText} frames={counts[0] + (counts[1] ?? 0)} local={frame} /> : null}
       {story.shots.map((s, i) => {
         const file = s.narration?.file;
         const { starts: ws } = wordTimes(s);
