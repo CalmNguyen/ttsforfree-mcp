@@ -44,7 +44,8 @@ claude plugin install ttsforfree@ttsforfree
 ```
 
 Then run `/mcp` → `plugin:ttsforfree:ttsforfree` → **Authenticate**. Optional: `claude plugin install stickman-short@ttsforfree`
-adds a skill that turns an idea into a narrated stick-figure Short (9:16 MP4) rendered with Remotion.
+adds a skill that turns an idea into a narrated stick-figure Short (9:16 MP4) rendered with Remotion, and
+`claude plugin install blocky-story@ttsforfree` one for blocky 3D "In this world..." story videos (Three.js + Remotion).
 
 #### MCP server only
 
@@ -182,9 +183,10 @@ Open an issue in this repository or contact us via [ttsforfree.com/en/contact](h
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Claude Code plugin marketplace (`ttsforfree`) |
 | [`plugins/ttsforfree`](plugins/ttsforfree) | Plugin: MCP connector (`.mcp.json`) + `ttsforfree` skill |
 | [`plugins/stickman-short`](plugins/stickman-short) | Plugin: `stickman-short` skill (Remotion template) |
+| [`plugins/blocky-story`](plugins/blocky-story) | Plugin: `blocky-story` skill (Three.js + Remotion template) |
 
 The skills are copies of the downloads on ttsforfree.com (`/claude/ttsforfree-skill.zip`,
-`/downloads/stickman-short-skill.zip`); update both places together. Check changes with `claude plugin validate .`.
+`/downloads/stickman-short-skill.zip`, `/downloads/blocky-story-skill.zip`); update both places together. Check changes with `claude plugin validate .`.
 
 ## Registry metadata
 
