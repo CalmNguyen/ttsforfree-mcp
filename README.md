@@ -9,6 +9,8 @@ other MCP client. Thousands of AI voices in 100+ languages, returned as hosted M
 - **Sign-in:** OAuth. Click *Connect* and sign in to TTSForFree. No API key needed. An API key (`X-API-Key` header) also
   works for scripts and agents.
 - **Registry:** [`io.github.CalmNguyen/ttsforfree`](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.CalmNguyen/ttsforfree)
+- **Glama:** [TTSForFree MCP connector](https://glama.ai/mcp/connectors/io.github.CalmNguyen/ttsforfree): browse the tools,
+  check the quality score and try the server online in the [MCP Inspector](https://glama.ai/mcp/inspector).
 - **Website:** [ttsforfree.com](https://ttsforfree.com/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp) · setup guide:
   [ttsforfree.com/en/claude-tts-connector](https://ttsforfree.com/en/claude-tts-connector/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp)
 
@@ -133,7 +135,7 @@ curl https://api.anthropic.com/v1/messages \
 
 Video walkthroughs: [ttsforfree.com/en/claude-tts-connector](https://ttsforfree.com/en/claude-tts-connector/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp).
 
-## Tools (21)
+## Tools (33)
 
 | Tool | Type | What it does |
 |---|---|---|
@@ -151,6 +153,8 @@ Video walkthroughs: [ttsforfree.com/en/claude-tts-connector](https://ttsforfree.
 | `srt_to_speech` | job | SRT/WebVTT or timed segments → timeline-aligned MP3 + ffmpeg merge commands. |
 | `get_job_status` | read | Poll a job until SUCCESS and get the audio URL. |
 | `list_recent_jobs` | read | Recent jobs with audio URLs, to reuse instead of paying twice. |
+| `list_history` | read | History of one tool (transcriptions, dubs, SRT translations...), filtered by date. |
+| `get_srt_translation` | read | One SRT translation from the history as a ready-to-save SRT file. |
 | `get_job_detail` | read | Per-segment audio of a multi-voice/SRT job (for Remotion and captions). |
 | `create_upload_url` | write | One-time upload URL for a local video/audio file (PUT, up to 2 GB). |
 | `transcribe_media` | job | Video/audio → timestamped SRT (speech-to-text). |
@@ -158,10 +162,20 @@ Video walkthroughs: [ttsforfree.com/en/claude-tts-connector](https://ttsforfree.
 | `estimate_video_localization` | read | Credit estimate to dub a video into several languages. |
 | `localize_video` | job | Dub one video into many languages: audio track + dubbed video per language. |
 | `get_localization_status` | read | Progress and results (audio URL for YouTube, dubbed video, SRT) per language. |
+| `set_speaker_voices` | write | Multi-speaker dub: give each detected character its own voice, then dubbing continues. |
+| `get_speaker_lines` | read | Multi-speaker dub: every line with its detected speaker, to check speaker detection. |
+| `set_speaker_lines` | write | Multi-speaker dub: move lines to another speaker or add a character before voicing. |
+| `get_localization_lines` | read | Every line of a finished dub with original and translated text and its keep-original flag. |
+| `set_keep_original_lines` | write | Pick lines that keep the original voice (demos, songs) and re-render, no new voicing. |
+| `ai_keep_original_lines` | write | Let AI pick the lines that should keep the original voice from an instruction. |
+| `get_publishing_status` | read | Which platforms (YouTube, X) the user can publish to and which accounts are connected. |
+| `publish_video` | write | Post a finished video to the user's YouTube or X account, after the user confirms. |
+| `list_published_posts` | read | Recent YouTube / X posts with status and live link. |
+| `cancel_scheduled_post` | write | Cancel a scheduled X post before it goes out. |
 
 `job` tools are asynchronous: they return a `job_id`, and the client polls the matching status tool until `SUCCESS`.
 
-**Prompts:** `youtube_multi_language_audio`, `video_voiceover`, `podcast_episode`, `narrate_text`.
+**Prompts:** `youtube_multi_language_audio`, `video_voiceover`, `dub_multi_character_video`, `podcast_episode`, `narrate_text`.
 
 ## Privacy and data
 
@@ -179,6 +193,7 @@ Open an issue in this repository or contact us via [ttsforfree.com/en/contact](h
 | Path | What it is |
 |---|---|
 | [`server.json`](server.json) | Entry published to the MCP Registry |
+| [`docs/directory-listings.md`](docs/directory-listings.md) | Copy for submitting to MCP directories (Glama, Smithery, awesome lists...) |
 | [`gemini-extension.json`](gemini-extension.json), [`GEMINI.md`](GEMINI.md) | Gemini CLI extension (MCP server + usage notes) |
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Claude Code plugin marketplace (`ttsforfree`) |
 | [`plugins/ttsforfree`](plugins/ttsforfree) | Plugin: MCP connector (`.mcp.json`) + `ttsforfree` skill |
