@@ -48,16 +48,16 @@
       ]
     },
     {
-      "name": "video-editing",
-      "source": "./plugins/video-editing",
-      "description": "Edit videos with Claude and an AI voice: narrate silent screen recordings, cut pauses, burn captions, dub into other languages. Install the ttsforfree plugin too.",
+      "name": "video-edit",
+      "source": "./plugins/video-edit",
+      "description": "Edit videos with Claude: cut pauses and retakes, subtitles, chapters, Shorts, CapCut hand-off, and narrate silent screen recordings with an AI voice. Install the ttsforfree plugin too.",
       "category": "media",
       "tags": [
         "video",
         "video-editing",
+        "subtitles",
         "voiceover",
-        "captions",
-        "dubbing",
+        "shorts",
         "ffmpeg"
       ]
     }

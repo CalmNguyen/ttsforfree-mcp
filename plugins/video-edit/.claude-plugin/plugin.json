@@ -1,0 +1,13 @@
+{
+  "name": "video-edit",
+  "displayName": "Claude Video Editing",
+  "version": "1.0.0",
+  "description": "Edit videos with Claude and TTSForFree: cut pauses and retakes, subtitles re-timed to the cut, YouTube chapters, fix a line with an AI voice, Shorts, CapCut hand-off, and narrate silent screen recordings (the cut follows the voice).",
+  "author": {
+    "name": "TTSForFree",
+    "url": "https://ttsforfree.com/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp"
+  },
+  "homepage": "https://ttsforfree.com/en/edit-video-with-claude/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp",
+  "repository": "https://github.com/CalmNguyen/ttsforfree-mcp",
+  "keywords": ["video-editing", "subtitles", "captions", "voiceover", "narration", "shorts", "capcut", "ffmpeg", "screen-recording"]
+}

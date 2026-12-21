@@ -1,4 +1,4 @@
-# Writing narration for an edit
+# Writing narration for a silent video
 
 ## The first 3 seconds
 
@@ -13,7 +13,7 @@
 - One idea per beat. Two short sentences are fine; a list of five is not.
 - Name the button or field exactly as it is written on screen.
 - Pace: 2.5-3 words per second of final video (Vietnamese ~3.5 syllables per second).
-- Long scene, little to say: say it once and let `narrate` speed the scene up (max 1.6x, the end of the scene is kept).
+- Long scene, little to say: say it once and let `narrate.mjs` speed the scene up (max 1.6x, the end of the scene is kept).
 - Short scene, a lot to say: merge it with the next scene into one beat, or accept a held last frame of up to ~1.5 s.
 - The last beat is the payoff or the next step, then stop. No "thanks for watching".
 
