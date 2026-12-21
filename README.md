@@ -49,6 +49,8 @@ Then run `/mcp` → `plugin:ttsforfree:ttsforfree` → **Authenticate**. Optiona
 adds a skill that turns an idea into a narrated stick-figure Short (9:16 MP4) rendered with Remotion, and
 `claude plugin install blocky-story@ttsforfree` one for narrated 3D animation videos (Three.js + Remotion); see the
 [Claude 3D animation skill](plugins/blocky-story/README.md) (`npx skills add CalmNguyen/ttsforfree-mcp --skill blocky-story`).
+`claude plugin install video-editing@ttsforfree` adds the [Claude video editing skill](plugins/video-editing/README.md):
+narrate a silent screen recording (the cut follows the voice), cut pauses, burn captions, dub into other languages.
 
 #### MCP server only
 
@@ -199,10 +201,11 @@ Open an issue in this repository or contact us via [ttsforfree.com/en/contact](h
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Claude Code plugin marketplace (`ttsforfree`) |
 | [`plugins/ttsforfree`](plugins/ttsforfree) | Plugin: MCP connector (`.mcp.json`) + `ttsforfree` skill |
 | [`plugins/stickman-short`](plugins/stickman-short) | Plugin: `stickman-short` skill (Remotion template) |
+| [`plugins/video-editing`](plugins/video-editing) | Plugin: `video-editing` Claude video editing skill (ffmpeg + Python helpers), [README](plugins/video-editing/README.md) |
 | [`plugins/blocky-story`](plugins/blocky-story) | Plugin: `blocky-story` Claude 3D animation skill (Three.js + Remotion template), [README](plugins/blocky-story/README.md) |
 
 The skills are copies of the downloads on ttsforfree.com (`/claude/ttsforfree-skill.zip`,
-`/downloads/stickman-short-skill.zip`, `/downloads/blocky-story-skill.zip`); update both places together. Check changes with `claude plugin validate .`.
+`/downloads/stickman-short-skill.zip`, `/downloads/blocky-story-skill.zip`, `/downloads/video-editing-skill.zip`); update both places together. Check changes with `claude plugin validate .`.
 
 ## Registry metadata
 

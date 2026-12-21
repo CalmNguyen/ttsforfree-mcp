@@ -1,6 +1,6 @@
 {
   "name": "ttsforfree",
-  "description": "TTSForFree for Claude Code: the TTSForFree MCP connector plus skills for AI voiceovers, podcasts, subtitle dubbing stickman Shorts and blocky 3D story videos.",
+  "description": "TTSForFree for Claude Code: the TTSForFree MCP connector plus skills for AI voiceovers, podcasts, subtitle dubbing, video editing with AI narration, stickman Shorts and blocky 3D story videos.",
   "owner": {
     "name": "TTSForFree",
     "url": "https://ttsforfree.com/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp"
@@ -45,6 +45,20 @@
         "3d",
         "animation",
         "voiceover"
+      ]
+    },
+    {
+      "name": "video-editing",
+      "source": "./plugins/video-editing",
+      "description": "Edit videos with Claude and an AI voice: narrate silent screen recordings, cut pauses, burn captions, dub into other languages. Install the ttsforfree plugin too.",
+      "category": "media",
+      "tags": [
+        "video",
+        "video-editing",
+        "voiceover",
+        "captions",
+        "dubbing",
+        "ffmpeg"
       ]
     }
   ]

@@ -1,0 +1,13 @@
+{
+  "name": "video-editing",
+  "displayName": "Claude Video Editing",
+  "version": "1.0.0",
+  "description": "Edit videos with Claude and an AI voice: narrate silent screen recordings and demos (the cut follows the voice), cut pauses, burn captions, and dub into 100+ languages with TTSForFree.",
+  "author": {
+    "name": "TTSForFree",
+    "url": "https://ttsforfree.com/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp"
+  },
+  "homepage": "https://ttsforfree.com/en/claude-video-editing-skill/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp",
+  "repository": "https://github.com/CalmNguyen/ttsforfree-mcp",
+  "keywords": ["video-editing", "voiceover", "narration", "captions", "subtitles", "dubbing", "ffmpeg", "screen-recording"]
+}
