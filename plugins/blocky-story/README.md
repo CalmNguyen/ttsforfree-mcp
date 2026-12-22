@@ -46,6 +46,19 @@ you shrink 1 cm." Narrator: the biggest liar in school. One Gemini male voice.
 The skill and engine are free. You pay only for the voice: a 65-second story is about 850 characters,
 so about 6,800 credits with a Gemini voice or about 425 with an Azure voice.
 
+## How long it takes to render
+
+3D is slow without a GPU. Measured on 4 CPU cores, per minute of finished video:
+
+| Style | Skill | Render time |
+|---|---|---|
+| Stick figures | [`stickman-short`](../stickman-short) | about 1 min |
+| Animated maps | [`map-explainer`](https://ttsforfree.com/en/map-explainer-video/) | about 3 min |
+| Blocky 3D, draft | `blocky-story` | about 8 min |
+| Blocky 3D, final | `blocky-story` | about 25 min |
+
+Render the draft first (`npx remotion render src/index.ts draft out/draft.mp4`), then the final (`story`).
+
 ## Files
 
 - [`skills/blocky-story/SKILL.md`](skills/blocky-story/SKILL.md): the workflow Claude follows

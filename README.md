@@ -134,6 +134,7 @@ curl https://api.anthropic.com/v1/messages \
 | "Translate this SRT to Spanish, keep the timestamps, voice it, give me the ffmpeg command." | `srt_to_speech` → `get_job_status` |
 | "Transcribe this video into an SRT file." | `create_upload_url` → `transcribe_media` |
 | "Dub this video into Vietnamese, Spanish and Japanese for YouTube. Cost first." | `create_upload_url` → `estimate_video_localization` → `localize_video` → `get_localization_status` |
+| "Make a 30-second video about why Rome fell. Which style is fastest?" | video skills: stick figures, animated maps or blocky 3D |
 | "Make me a young male voice that reviews stories, southern Vietnamese accent." | `design_custom_voice` |
 
 Video walkthroughs: [ttsforfree.com/en/claude-tts-connector](https://ttsforfree.com/en/claude-tts-connector/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp).
@@ -178,7 +179,7 @@ Video walkthroughs: [ttsforfree.com/en/claude-tts-connector](https://ttsforfree.
 
 `job` tools are asynchronous: they return a `job_id`, and the client polls the matching status tool until `SUCCESS`.
 
-**Prompts:** `youtube_multi_language_audio`, `video_voiceover`, `dub_multi_character_video`, `podcast_episode`, `narrate_text`.
+**Prompts:** `make_video` (asks which video style you want and shows the render time first), `youtube_multi_language_audio`, `video_voiceover`, `dub_multi_character_video`, `podcast_episode`, `narrate_text`.
 
 ## Privacy and data
 

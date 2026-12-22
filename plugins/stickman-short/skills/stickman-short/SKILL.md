@@ -1,6 +1,6 @@
 ---
 name: stickman-short
-description: Make a narrated stick-figure animated Short (9:16 MP4) from an idea, a script or existing audio. Writes a viral-style script, voices it with TTSForFree (budget Azure, hybrid or Gemini voices), lays out scenes as JSON and renders the animation with Remotion. Use when the user asks for a stickman / stick figure / cartoon Short, TikTok or Reel, or a story/explainer animation with voiceover.
+description: Make a narrated stick-figure animated Short (9:16 MP4) from an idea, a script or existing audio. Writes a viral-style script, voices it with TTSForFree (budget Azure, hybrid or Gemini voices), lays out scenes as JSON and renders the animation with Remotion. Use when the user asks for a stickman / stick figure / cartoon Short, TikTok or Reel, or a story/explainer animation with voiceover. The fastest animated style to render, about 1 minute per minute of video.
 ---
 
 # Stickman Short
@@ -12,6 +12,23 @@ Everything is drawn in code (stick figures, props, backgrounds), so characters l
 
 - **TTSForFree** for the voice: the TTSForFree connector in Claude (`https://api.ttsforfree.com/mcp`, no key needed), or an API key from ttsforfree.com/en/profile (env `TTSFORFREE_API_KEY`).
 - **Rendering** needs Node 18+ and a folder you can run commands in (Claude Code, Claude Desktop with a local folder, or the user's own terminal). In a chat without code execution, produce `story.json` + audio and give the user the three commands from step 6.
+
+## Pick the style first
+
+If the user has not named a style, ask once before writing the script, and give the render time with each choice:
+
+| Style | Skill | Render time per minute of video* |
+|---|---|---|
+| Stick figures (9:16) | `stickman-short` | about 1 min |
+| Animated maps: history, news (16:9) | `map-explainer` | about 3 min |
+| Blocky 3D characters (9:16 or 16:9) | `blocky-story` | about 25 min, draft about 8 min |
+| The user's own recording: cuts, AI voice, subtitles | `video-edit` | no animation to render |
+
+*Measured on a 4-core machine without a GPU. Rendering runs on the user's computer and costs no credits; only the voice does.
+
+- In a hurry, on an old laptop, or just testing an idea: recommend stick figures.
+- 3D chosen: say the render time before starting, and offer a draft or a shorter video (15-30 s).
+- Skill missing? Download pages: ttsforfree.com/en/ + `stickman-animation-video`, `map-explainer-video`, `blocky-story-video`, `edit-video-with-claude`.
 
 ## Workflow
 
