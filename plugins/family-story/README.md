@@ -19,6 +19,9 @@ Watch the films with sound:
 
 ## Install
 
+Easiest: add the TTSForFree connector to Claude (see the [main README](../../README.md)) and ask for a 3D family film.
+The connector serves this skill, so there is nothing else to install. Without the connector, use one of these:
+
 Claude Code, Cursor, Codex and other agents (skills CLI):
 
 ```bash
@@ -36,8 +39,7 @@ Claude Desktop or claude.ai: download
 [family-story-skill.zip](https://ttsforfree.com/downloads/family-story-skill.zip) and upload it under
 Customize → Skills. Rendering needs a local folder with Node 18+ and ffmpeg.
 
-The voice step uses the TTSForFree connector (`https://api.ttsforfree.com/mcp`); see the
-[main README](../../README.md) to add it.
+The voice step uses the same connector (`https://api.ttsforfree.com/mcp`) or an API key.
 
 ## Try it
 
