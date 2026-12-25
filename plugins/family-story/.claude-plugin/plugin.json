@@ -1,0 +1,13 @@
+{
+  "name": "family-story",
+  "displayName": "3D Family Story",
+  "version": "1.0.0",
+  "description": "Make a short 3D family film (9:16 MP4) with characters who eat, cry and talk: story, acted TTSForFree voices and a Three.js + Remotion animation, with a free draft before you pay for the voices.",
+  "author": {
+    "name": "TTSForFree",
+    "url": "https://ttsforfree.com/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp"
+  },
+  "homepage": "https://ttsforfree.com/en/claude-animation-skill/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp",
+  "repository": "https://github.com/CalmNguyen/ttsforfree-mcp",
+  "keywords": ["video", "shorts", "youtube", "remotion", "threejs", "3d", "animation", "story", "voiceover"]
+}
