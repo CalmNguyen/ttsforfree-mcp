@@ -49,6 +49,8 @@ Then run `/mcp` → `plugin:ttsforfree:ttsforfree` → **Authenticate**. Optiona
 adds a skill that turns an idea into a narrated stick-figure Short (9:16 MP4) rendered with Remotion, and
 `claude plugin install blocky-story@ttsforfree` one for narrated 3D animation videos (Three.js + Remotion); see the
 [Claude 3D animation skill](plugins/blocky-story/README.md) (`npx skills add CalmNguyen/ttsforfree-mcp --skill blocky-story`).
+`claude plugin install family-story@ttsforfree` adds the [Claude animation skill for 3D family films](plugins/family-story/README.md):
+people who eat, cry and talk, one acted voice per character, and a free draft before you pay for the voices.
 `claude plugin install video-edit@ttsforfree` adds the [Claude video editing skill](plugins/video-edit/README.md):
 cut pauses and retakes, subtitles, chapters, Shorts, CapCut hand-off, and narrate a silent screen recording (the cut follows the voice).
 
@@ -203,9 +205,10 @@ Open an issue in this repository or contact us via [ttsforfree.com/en/contact](h
 | [`plugins/stickman-short`](plugins/stickman-short) | Plugin: `stickman-short` skill (Remotion template) |
 | [`plugins/video-edit`](plugins/video-edit) | Plugin: `video-edit` Claude video editing skill (ffmpeg + Node scripts), [README](plugins/video-edit/README.md) |
 | [`plugins/blocky-story`](plugins/blocky-story) | Plugin: `blocky-story` Claude 3D animation skill (Three.js + Remotion template), [README](plugins/blocky-story/README.md) |
+| [`plugins/family-story`](plugins/family-story) | Plugin: `family-story` Claude animation skill for 3D family films (Three.js + Remotion template), [README](plugins/family-story/README.md) |
 
 The skills are copies of the downloads on ttsforfree.com (`/claude/ttsforfree-skill.zip`,
-`/downloads/stickman-short-skill.zip`, `/downloads/blocky-story-skill.zip`, `/downloads/video-edit-skill.zip`); update both places together. Check changes with `claude plugin validate .`.
+`/downloads/stickman-short-skill.zip`, `/downloads/blocky-story-skill.zip`, `/downloads/family-story-skill.zip`, `/downloads/video-edit-skill.zip`); update both places together. Check changes with `claude plugin validate .`.
 
 ## Registry metadata
 

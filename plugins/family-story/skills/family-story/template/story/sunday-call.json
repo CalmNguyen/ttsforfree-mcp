@@ -1,0 +1,22 @@
+{
+ "id": "sunday-call",
+ "lang": "en",
+ "title": "Dad calls every Sunday",
+ "hook": "DAD CALLS EVERY SUNDAY",
+ "end": "Call home tonight.",
+ "music": "warm",
+ "voices": { "N": "Concierge 10 Gemini (East Coast)", "D": "Achird Gemini (Multi Lang)" },
+ "cast": {
+  "dad": { "shirt": "#7d8b5a", "pants": "#4c4a52", "hairColor": "#5a5048", "grey": 0.8 },
+  "me": { "base": "son", "hair": "short", "shirt": "#c9803f", "pants": "#39424f", "skin": "#c98f68", "backpack": "#7a3f3a" }
+ },
+ "lines": [
+  { "who": "N", "mood": "quiet, fond", "text": "My dad calls every Sunday. He never has anything to say.", "pause": 0.3 },
+  { "who": "D", "mood": "gruff, gentle", "text": "Did you eat yet?", "pause": 0.4 },
+  { "who": "N", "mood": "", "text": "Last Sunday, I was busy. I let it ring.", "pause": 0.6 },
+  { "who": "N", "mood": "", "text": "So on Friday, I took the bus home.", "pause": 0.4 },
+  { "who": "N", "mood": "quiet", "text": "There were two bowls on the table.", "pause": 0.4 },
+  { "who": "D", "mood": "shy, warm", "text": "I had a feeling.", "pause": 0.4 },
+  { "who": "N", "mood": "warm, slow", "text": "This Sunday, he didn't have to call.", "pause": 4.5 }
+ ]
+}
