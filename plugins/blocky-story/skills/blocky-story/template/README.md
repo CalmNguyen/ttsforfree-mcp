@@ -4,7 +4,8 @@
 npm install
 TTSFORFREE_API_KEY=your-key node scripts/voice.mjs story.json     # voices every shot with TTSForFree
 npx remotion studio src/index.ts                                  # preview, or:
-npx remotion render src/index.ts story out/story.mp4              # add --gl=swangle on a server without GPU
+npx remotion render src/index.ts draft out/draft.mp4              # quick look: 3D at half size, about 3x faster
+npx remotion render src/index.ts story out/story.mp4              # final; add --gl=swangle on a server without GPU
 ```
 
 No API key? Use the TTSForFree connector in Claude: `multi_voice_to_speech` (one segment per shot,
