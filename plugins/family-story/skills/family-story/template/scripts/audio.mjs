@@ -47,8 +47,12 @@ const lines = story.lines.map((line, k) => {
 });
 const total = lines.reduce((s, l) => s + Math.round((l.durationSec + l.tail) * 24) / 24, 0);
 let music = null; const bed = join("public", "bed", `${story.music}.mp3`);
-if (story.music && !existsSync(bed)) throw new Error(`no music bed ${bed}`);
-if (story.music) { music = `${rel}/bed.wav`; ff(["-stream_loop", "-1", "-i", bed, "-t", total.toFixed(2), "-af", `afade=t=in:d=0.5,afade=t=out:st=${Math.max(0, total - 2).toFixed(2)}:d=2`, "-ar", String(SR), join("public", music)]); }
+if (story.music && !existsSync(bed)) { // the skill served by the connector is text only: fetch the two beds once
+  mkdirSync(join("public", "bed"), { recursive: true });
+  try { execFileSync("curl", ["-sSL", "--fail", "--retry", "2", "-o", bed, `https://raw.githubusercontent.com/CalmNguyen/ttsforfree-mcp/main/plugins/family-story/skills/family-story/template/public/bed/${story.music}.mp3`]); }
+  catch { console.log(`no music: ${bed} is missing and could not be downloaded (put your own MP3 there)`); }
+}
+if (story.music && existsSync(bed)) { music = `${rel}/bed.wav`; ff(["-stream_loop", "-1", "-i", bed, "-t", total.toFixed(2), "-af", `afade=t=in:d=0.5,afade=t=out:st=${Math.max(0, total - 2).toFixed(2)}:d=2`, "-ar", String(SR), join("public", music)]); }
 const { id, lang, title, hook, end, credit, cast } = story;
 writeFileSync(join("data", `${id}.json`), JSON.stringify({ id, shots: story.shots ?? id, lang, title, hook, end, credit, cast, music, lines }, null, 1) + "\n");
 let at = 0; for (const [i, l] of lines.entries()) { console.log(`${String(i).padStart(2)}  ${at.toFixed(1).padStart(5)}s  ${l.durationSec.toFixed(2)}+${l.tail}  ${l.who}  ${l.text}`); at += l.durationSec + l.tail; }

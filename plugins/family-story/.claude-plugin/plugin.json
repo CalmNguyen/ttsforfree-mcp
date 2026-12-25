@@ -1,7 +1,7 @@
 {
   "name": "family-story",
   "displayName": "3D Family Story",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make a short 3D family film (9:16 MP4) with characters who eat, cry and talk: story, acted TTSForFree voices and a Three.js + Remotion animation, with a free draft before you pay for the voices.",
   "author": {
     "name": "TTSForFree",

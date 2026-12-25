@@ -7,6 +7,27 @@ description: Make a short 3D animated family film (9:16, about 30-90 seconds) wi
 
 Idea → story → draft without a voice (free) → shots → voice (TTSForFree) → render. People, sets and props are built in code, so a character looks the same in every shot and a re-render costs no credits.
 
+## Pick the style first
+
+If the user has not named a style, ask once before writing the story, and give the render time with each choice:
+
+| Style | Skill | Render time per minute of video |
+|---|---|---|
+| Stick figures (9:16) | `stickman-short` | about 1 min |
+| Animated maps for history and news (16:9) | `map-explainer` | about 3 min |
+| Blocky 3D characters (9:16 or 16:9) | `blocky-story` | about 25 min, draft about 8 min |
+| 3D family films with acted voices (9:16) | `family-story` (this one) | about 35 min, draft about 18 min |
+
+## Get the files
+
+The 3D engine is in `template/` next to this file. If you opened this skill through the TTSForFree connector and `template/` is not on disk, do not copy the files one by one: tell the user you are installing it, then run
+
+```bash
+npx -y skills add CalmNguyen/ttsforfree-mcp --skill family-story -y
+```
+
+or download and unzip `https://ttsforfree.com/downloads/family-story-skill.zip`. Copy `template/` to a new folder for the film and work there.
+
 ## Needs
 
 - **Rendering**: Node 18+, ffmpeg, curl and a folder where you can run commands (Claude Code, or Claude Desktop with a local folder). No Blender, no GPU. In a chat without code execution, write the story file and the shots file and give the user the commands.
