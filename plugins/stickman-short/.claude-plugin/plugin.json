@@ -1,7 +1,7 @@
 {
   "name": "stickman-short",
   "displayName": "Stickman Short",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turn an idea, a script or existing audio into a narrated stick-figure Short (9:16 MP4) voiced with TTSForFree and rendered with Remotion.",
   "author": {
     "name": "TTSForFree",

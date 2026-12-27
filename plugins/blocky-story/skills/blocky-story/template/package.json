@@ -3,6 +3,7 @@
   "private": true,
   "description": "Blocky 3D world-story videos rendered with Three.js + Remotion, voiced by TTSForFree.",
   "scripts": {
+    "postinstall": "node scripts/sfx.mjs",
     "studio": "remotion studio src/index.ts",
     "voice": "node scripts/voice.mjs story.json",
     "render": "remotion render src/index.ts story out/story.mp4"
