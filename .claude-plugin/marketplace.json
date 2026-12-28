@@ -1,6 +1,6 @@
 {
   "name": "ttsforfree",
-  "description": "TTSForFree for Claude Code: the TTSForFree MCP connector plus skills for AI voiceovers, podcasts, subtitle dubbing, video editing with AI narration, stickman Shorts, blocky 3D story videos and 3D family films.",
+  "description": "TTSForFree for Claude Code: the TTSForFree MCP connector plus skills for AI voiceovers, podcasts, subtitle dubbing, video editing with AI narration, stickman Shorts, blocky 3D story videos, 3D family films and 2D horror fights.",
   "owner": {
     "name": "TTSForFree",
     "url": "https://ttsforfree.com/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp"
@@ -57,6 +57,20 @@
         "shorts",
         "remotion",
         "3d",
+        "animation",
+        "voiceover"
+      ]
+    },
+    {
+      "name": "monster-vs-guardian",
+      "source": "./plugins/monster-vs-guardian",
+      "description": "Make a narrated 2D horror Short (9:16 MP4): a monster hunts you, a guardian saves you, with 180 folklore characters, TTSForFree voices and a Remotion animation. Install the ttsforfree plugin too.",
+      "category": "media",
+      "tags": [
+        "video",
+        "shorts",
+        "remotion",
+        "horror",
         "animation",
         "voiceover"
       ]

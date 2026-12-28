@@ -1,0 +1,13 @@
+{
+  "name": "monster-vs-guardian",
+  "displayName": "Monster vs Guardian",
+  "version": "1.0.0",
+  "description": "Make a narrated 2D horror Short (9:16 MP4): a monster hunts you, a guardian saves you. 180 folklore characters, TTSForFree voices, sounds and a Remotion animation that renders in about 5 minutes per minute of video.",
+  "author": {
+    "name": "TTSForFree",
+    "url": "https://ttsforfree.com/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp"
+  },
+  "homepage": "https://ttsforfree.com/en/horror-animation-maker/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp",
+  "repository": "https://github.com/CalmNguyen/ttsforfree-mcp",
+  "keywords": ["video", "shorts", "youtube", "remotion", "horror", "folklore", "2d", "animation", "story", "voiceover"]
+}
