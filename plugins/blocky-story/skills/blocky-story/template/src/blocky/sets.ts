@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { plastic } from "./avatar";
 import { brickTexture, cobbleTexture, grassTexture, plankTexture, plasterTexture, rng, sandTexture, shade, signTexture, tileTexture } from "./textures";
+import { stairAt, stairColor } from "./stairs";
 import type { SetId, SetProp } from "./types";
 
 export type SetBuild = {
@@ -14,6 +15,9 @@ export type SetBuild = {
   /** storeys that rise in on a word, props that sway */
   growing: { prop: SetProp; obj: THREE.Object3D }[];
   swaying: { prop: SetProp; obj: THREE.Object3D }[];
+  /** steps that pop in on a word, things that slide */
+  popping: { prop: SetProp; obj: THREE.Object3D; delay: number }[];
+  moving: { prop: SetProp; obj: THREE.Object3D }[];
   /** water surfaces that ripple */
   water?: THREE.Mesh;
   indoor: boolean;
@@ -254,6 +258,74 @@ function buildProp(group: THREE.Group, p: SetProp, out: SetBuild) {
       o.add(k);
       break;
     }
+    case "cart": {
+      // street-food cart: glass box with bread, umbrella, name board, little loudspeaker
+      const body = p.color ?? "#d8392f", steel = plastic("#c9d2dc"), bread = plastic("#d99a45"), crust = plastic("#b87430");
+      o.add(m(rbox(4.6, 1.9, 2), plastic(body), 0, 1.75, 0));
+      o.add(m(rbox(4.8, 0.16, 2.2), steel, 0, 2.78, 0));
+      const board = m(new THREE.PlaneGeometry(4.2, 1.5), new THREE.MeshStandardMaterial({ map: signTexture(p.label ?? "BÁNH MÌ", "#1f6b45"), roughness: 0.7 }), 0, 1.78, 1.02, false);
+      (board.material as THREE.MeshStandardMaterial).map!.repeat.set(1, 0.5); (board.material as THREE.MeshStandardMaterial).map!.offset.set(0, 0.5);
+      o.add(board);
+      for (const x of [-2.2, 2.2]) for (const z of [-0.95, 0.95]) o.add(m(rbox(0.1, 1.5, 0.1), steel, x, 3.6, z));
+      o.add(m(rbox(4.6, 0.12, 2.1), steel, 0, 4.36, 0));
+      const glass = new THREE.MeshStandardMaterial({ color: "#d6ecf5", transparent: true, opacity: 0.18, roughness: 0.1 });
+      o.add(m(new THREE.BoxGeometry(4.4, 1.45, 0.04), glass, 0, 3.58, 0.98, false));
+      for (let i = 0; i < 11; i++) { const b = m(new THREE.CapsuleGeometry(0.24, 0.85, 6, 14), i % 2 ? bread : crust, -1.75 + (i % 6) * 0.68 + (i > 5 ? 0.3 : 0), 3.1 + (i > 5 ? 0.42 : 0), 0.1 + (i % 3) * 0.16); b.rotation.set(1.25, 0, 0.18 * ((i % 3) - 1)); o.add(b); }
+      for (const x of [-1.6, 1.6]) for (const z of [-1.05, 1.05]) { const w = m(new THREE.CylinderGeometry(0.62, 0.62, 0.16, 24), plastic("#26272d"), x, 0.62, z); w.rotation.x = Math.PI / 2; o.add(w); }
+      o.add(m(rbox(0.12, 3.2, 0.12), steel, -1.9, 5.7, -0.7));
+      for (let i = 0; i < 8; i++) { const u = m(new THREE.CylinderGeometry(0.05, 2.7, 0.95, 5, 1, false, (i * Math.PI) / 4, Math.PI / 4), plastic(i % 2 ? "#ffffff" : body), -1.9, 7.4, -0.7); o.add(u); }
+      const horn = m(new THREE.CylinderGeometry(0.42, 0.12, 0.62, 20), plastic("#9aa4ae"), 1.7, 4.8, 0.55); horn.rotation.x = Math.PI / 2; o.add(horn);
+      break;
+    }
+    case "speaker": {
+      // neighbourhood loudspeakers on a concrete pole
+      const pole = plastic("#a9a59c"), grey = plastic("#8f9aa6");
+      o.add(m(new THREE.CylinderGeometry(0.2, 0.28, 9.4, 14), pole, 0, 4.7, 0));
+      o.add(m(rbox(2.6, 0.16, 0.16), plastic("#6b7078"), 0, 8.3, 0.1));
+      for (const s of [-1, 1]) { const h = new THREE.Group(), cone = m(new THREE.CylinderGeometry(0.98, 0.2, 1.35, 28, 1, true), grey); (cone.material as THREE.MeshStandardMaterial).side = THREE.DoubleSide; cone.rotation.x = Math.PI / 2; cone.position.z = 0.6; h.add(cone); h.add(m(new THREE.SphereGeometry(0.24, 16, 12), plastic("#5c646d"), 0, 0, 0.45)); const back = m(new THREE.CylinderGeometry(0.3, 0.3, 0.5, 18), plastic("#5c646d"), 0, 0, -0.25); back.rotation.x = Math.PI / 2; h.add(back); h.position.set(s * 1.05, 8.3, 0.35); h.rotation.set(0.32, s * 0.42, 0); o.add(h); }
+      break;
+    }
+    case "radio": {
+      const wood = plastic(p.color ?? "#8a4b26"), gold = plastic("#e3b23c"), y = 2.55;
+      o.add(m(rbox(2.7, 1.6, 0.9, 0.14), wood, 0, y + 0.8, 0));
+      o.add(m(new THREE.CylinderGeometry(0.56, 0.56, 0.08, 30), plastic("#e9d8b4"), -0.62, y + 0.82, 0.45).rotateX(Math.PI / 2));
+      for (let i = 0; i < 5; i++) o.add(m(rbox(0.85, 0.05, 0.04), plastic("#8a6a48"), -0.62, y + 0.5 + i * 0.16, 0.51, false));
+      o.add(m(rbox(1.0, 0.42, 0.06), new THREE.MeshStandardMaterial({ color: "#ffe6a3", emissive: new THREE.Color("#ffb83d"), emissiveIntensity: 0.7 }), 0.68, y + 1.08, 0.46, false));
+      for (const x of [0.4, 0.95]) o.add(m(new THREE.CylinderGeometry(0.15, 0.15, 0.14, 20), gold, x, y + 0.5, 0.5).rotateX(Math.PI / 2));
+      const ant = m(new THREE.CylinderGeometry(0.03, 0.03, 2.2, 8), plastic("#c9d2dc"), 1.45, y + 2.4, -0.2); ant.rotation.z = -0.4; o.add(ant);
+      break;
+    }
+    case "stairs": {
+      o.position.set(0, 0, 0);
+      const n = Math.max(0, p.floors ?? 0), geo = rbox(3.1, 0.42, 1.75, 0.12), mat = new THREE.MeshStandardMaterial({ roughness: 0.7 });
+      const inst = new THREE.InstancedMesh(geo, mat, Math.max(1, n)), d = new THREE.Object3D();
+      inst.count = n;
+      for (let i = 0; i < n; i++) { const s = stairAt(p, i); d.position.copy(s.pos).y -= 0.21; d.rotation.y = -s.a; d.updateMatrix(); inst.setMatrixAt(i, d.matrix); inst.setColorAt(i, stairColor(i)); }
+      inst.castShadow = inst.receiveShadow = true; inst.frustumCulled = false;
+      o.add(inst);
+      if (p.growOnWord !== undefined) for (let k = 0; k < (p.add ?? 1); k++) {
+        const s = stairAt(p, n + k), c = stairColor(n + k), st = m(geo, new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.35, roughness: 0.6 }));
+        st.position.copy(s.pos).y -= 0.21; st.rotation.y = -s.a; o.add(st);
+        out.popping.push({ prop: p, obj: st, delay: k * 0.24 });
+      }
+      break;
+    }
+    case "ball": {
+      const b = new THREE.Group(); b.position.y = 0.75;
+      b.add(m(new THREE.SphereGeometry(0.75, 24, 18), plastic("#f7f7f7"), 0, 0, 0));
+      for (const v of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [0.6, 0.6, 0.55], [-0.6, 0.6, 0.55], [0.6, -0.6, 0.55], [-0.6, -0.6, 0.55]]) { const q = m(new THREE.SphereGeometry(0.22, 10, 8), plastic("#23262e"), 0, 0, 0, false); q.position.set(v[0], v[1], v[2]).normalize().multiplyScalar(0.6); b.add(q); }
+      o.add(b);
+      if (p.to) out.moving.push({ prop: p, obj: o });
+      break;
+    }
+    case "cloudsea": {
+      const r = rng(77), n = 1300, mat = new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: new THREE.Color("#ffd9ae"), emissiveIntensity: 0.22, roughness: 1 });
+      const inst = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 14, 10), mat, n), d = new THREE.Object3D(), y = p.y ?? 0;
+      for (let i = 0; i < n; i++) { const a = r() * Math.PI * 2, R = 3 + Math.pow(r(), 0.7) * 260, sc = 3 + r() * 5 + R * 0.05; d.position.set(Math.cos(a) * R, y - sc * 0.55 + r() * 1.6, Math.sin(a) * R); d.scale.set(sc * 1.5, sc * 0.62, sc * 1.3); d.rotation.y = r() * 3; d.updateMatrix(); inst.setMatrixAt(i, d.matrix); }
+      inst.frustumCulled = false; inst.receiveShadow = true; o.position.set(0, 0, 0); o.add(inst);
+      const base = m(new THREE.CircleGeometry(500, 48), new THREE.MeshStandardMaterial({ color: "#fff1df", roughness: 1 }), 0, y - 3.4, 0, false); base.rotation.x = -Math.PI / 2; o.add(base);
+      break;
+    }
     case "rock":
       o.add(m(new THREE.DodecahedronGeometry(1.4, 0), plastic(p.color ?? "#8b8b8b"), 0, 0.9, 0));
       break;
@@ -268,7 +340,7 @@ function buildProp(group: THREE.Group, p: SetProp, out: SetBuild) {
 
 export function buildSet(id: SetId, seed: number, props: SetProp[] = []): SetBuild {
   const group = new THREE.Group();
-  const out: SetBuild = { group, windowMats: [], lampSpots: [], animated: [], growing: [], swaying: [], indoor: id === "room" || id === "school" };
+  const out: SetBuild = { group, windowMats: [], lampSpots: [], animated: [], growing: [], swaying: [], popping: [], moving: [], indoor: id === "room" || id === "school" };
   const r = rng(seed + 1);
   switch (id) {
     case "street": {
@@ -281,6 +353,16 @@ export function buildSet(id: SetId, seed: number, props: SetProp[] = []): SetBui
         for (let z = 18; z > -170; z -= 9 + r() * 1.5) house(group, r, side * 15, z, side as 1 | -1, out.windowMats);
         for (let z = 10; z > -150; z -= 14) lampPost(group, side * 8, z + (side > 0 ? 7 : 0), out.lampSpots);
       }
+      break;
+    }
+    case "studio": {
+      const floor = m(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.6 }), 0, 0, 0, false);
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      group.add(floor);
+      const grid = new THREE.GridHelper(200, 80, "#cfd3e0", "#dfe2ec");
+      grid.position.y = 0.02;
+      group.add(grid);
       break;
     }
     case "plaza": {
@@ -380,6 +462,12 @@ export function buildSet(id: SetId, seed: number, props: SetProp[] = []): SetBui
       break;
     }
   }
-  for (const p of props) buildProp(group, p, out);
+  const tower = props.find((p) => p.kind === "stairs");
+  for (const def of props) {
+    // cloud tops sit a little below the last step unless the story gives a height
+    const p = def.kind === "cloudsea" && def.y === undefined && tower ? { ...def, y: ((tower.floors ?? 0) + 1) * 0.5 - 8 } : def;
+    buildProp(group, p, out);
+    if (p.stair !== undefined && tower) { const s = stairAt(tower, p.stair, p.kind === "sign" ? 1.05 : -0.75), o = group.children[group.children.length - 1]; o.position.copy(s.pos); o.rotation.y = s.out + ((p.yaw ?? 0) * Math.PI) / 180; }
+  }
   return out;
 }

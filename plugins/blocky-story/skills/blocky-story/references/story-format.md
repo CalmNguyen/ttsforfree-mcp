@@ -16,6 +16,9 @@ Measured on block-avatar story channels whose videos reach millions of views: th
 | 70-85 | Flaw saves | The narrator's weakness is the only thing that works. |
 | 85-100 | Reframe + callback | A small, kind change, then the last line repeats an earlier line with a new meaning. |
 
+## Motivational variant
+Same beats, but the law turns something people are ashamed of into something they can see. *In this world, every time you fail, you get one stair*: the proud kid has none, the narrator has 412, fog covers the town, only the 412 stairs reach the sun. Show the shame as a pile of real moments (a 0/10 test, a missed ball, a "no"), let the narrator give up once, make them one step short at the top, and end on a question the viewer can answer ("How many stairs do you have?").
+
 ## Sentence style
 - First person, a kid's voice, short sentences, present the joke and move on.
 - One idea per sentence = one shot. 4-16 words.

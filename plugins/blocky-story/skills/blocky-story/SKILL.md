@@ -1,6 +1,6 @@
 ---
 name: blocky-story
-description: Make a narrated blocky 3D world story video (9:16, about 1-2 minutes) in the style of popular block-avatar animation channels. Writes an "In this world..." story, voices it with TTSForFree, lays out every sentence as a 3D shot in JSON (characters, sets, lighting, camera, effects) and renders it with Three.js inside Remotion. Use when the user asks for a blocky / block-character / 3D avatar story animation, a "what if" world-rule story, or a kids-channel style Short or YouTube video with voiceover. 3D is slow to render (about 25 minutes per minute of video without a GPU), so tell the user first and offer the draft render or a lighter style.
+description: Make a narrated blocky 3D world story video (9:16, about 1-2 minutes) in the style of popular block-avatar animation channels. Writes an "In this world..." story, voices it with TTSForFree, lays out every sentence as a 3D shot in JSON (characters, sets, lighting, camera, effects) and renders it with Three.js inside Remotion. Use when the user asks for a blocky / block-character / 3D avatar story animation, a 3D story time video, a motivational story, a "what if" world-rule story, or a kids-channel style Short or YouTube video with voiceover. 3D is slow to render (about 25 minutes per minute of video without a GPU), so tell the user first and offer the draft render or a lighter style.
 ---
 
 # Blocky 3D Story
@@ -35,7 +35,7 @@ If the user has not named a style, ask once before writing the script, and give 
 2. **Ideas**: 10 world laws, each one line: *"In this world, <a rule that touches everyday life>"*. Good laws are visual (it changes houses, bodies, the sky), have an obvious upside, and hide a cost. Follow `references/story-format.md`.
 3. **Story**: one sentence per shot, 4-16 words, 18-30 shots for a Short (370-435 words for 2 min). Structure: law → who wins under it → narrator with the worst trait → turn at 35-45 % → everyone's advantage fails → the narrator's flaw saves the day → reframe → callback joke as the last line. Show the story and let the user edit it.
 4. **Voice** (state the cost first, see `references/voices.md`): one male or female Gemini voice for the whole story reads most naturally (8 credits / char, ~7,000 credits for a 65 s story); Azure voices cost 0.5 credit / char.
-5. **story.json**: one shot per sentence, schema in `references/schema.md`. For each shot choose set + look, place actors, pick expression + clip, give a camera, and add props / crowd / vfx / sfx where the sentence needs them. Rules for cutting in `references/directing.md`.
+5. **story.json**: one shot per sentence, schema in `references/schema.md`. For each shot choose set + look, place actors, pick expression + clip, give a camera, and add props / crowd / vfx / sfx where the sentence needs them. For a climb, a goal or a "rise above it" story use the spiral staircase, fog and cloud sea (`references/schema.md`, example `template/examples/fail-stairs.json`). Rules for cutting in `references/directing.md`.
 6. **Voice + render** (in `template/`):
    ```bash
    npm install

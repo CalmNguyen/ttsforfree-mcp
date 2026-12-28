@@ -8,7 +8,8 @@ No Blender, no game engine, no GPU.
 
 - Vertical 9:16 Shorts or horizontal 16:9 YouTube videos, 30 s to 2+ min
 - Block characters with outfits, faces and gestures timed to the narration
-- Sets: streets, houses, parks, classrooms, rooms; day, sunset, night, storm
+- Sets: streets, houses, parks, classrooms, rooms, open sky; day, sunset, night, storm, thick fog, above the clouds
+- Spiral staircases characters can climb, houses that grow floors, a sea of clouds
 - Camera moves, whip pans, sparkles and sound effects per sentence
 - One AI voice per line, or a voice you design or clone
 
@@ -39,6 +40,14 @@ The voice step uses the TTSForFree connector (`https://api.ttsforfree.com/mcp`);
 ```text
 Use the blocky-story skill. Make a 60-second vertical story: "In this world, every lie makes
 you shrink 1 cm." Narrator: the biggest liar in school. One Gemini male voice.
+```
+
+A 3D story time video with a climb (the skill ships this one as `template/examples/fail-stairs.json`,
+[watch it](https://ttsforfree.com/en/blocky-story-video/?utm_source=github&utm_medium=readme&utm_campaign=claude-3d-skill)):
+
+```text
+Use the blocky-story skill. Make a 90-second motivational 3D story time video: "In this world,
+every time you fail, you get one stair." Use the spiral staircase, the fog and the sea of clouds.
 ```
 
 ## What it costs
