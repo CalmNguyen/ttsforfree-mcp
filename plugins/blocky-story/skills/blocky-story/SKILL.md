@@ -20,6 +20,7 @@ If the user has not named a style, ask once before writing the script, and give 
 |---|---|---|
 | Stick figures (9:16) | `stickman-short` | about 1 min |
 | Animated maps: history, news (16:9) | `map-explainer` | about 3 min |
+| 2D monster vs guardian fights (9:16) | `monster-vs-guardian` | about 5 min |
 | Blocky 3D characters (9:16 or 16:9) | `blocky-story` | about 25 min, draft about 8 min |
 | The user's own recording: cuts, AI voice, subtitles | `video-edit` | no animation to render |
 
@@ -27,7 +28,7 @@ If the user has not named a style, ask once before writing the script, and give 
 
 - In a hurry, on an old laptop, or just testing an idea: recommend stick figures.
 - 3D chosen: say the render time before starting, and offer a draft or a shorter video (15-30 s).
-- Skill missing? Download pages: ttsforfree.com/en/ + `stickman-animation-video`, `map-explainer-video`, `blocky-story-video`, `edit-video-with-claude`.
+- Skill missing? Download pages: ttsforfree.com/en/ + `stickman-animation-video`, `map-explainer-video`, `horror-animation-maker`, `blocky-story-video`, `edit-video-with-claude`.
 
 ## Workflow
 
