@@ -6,6 +6,7 @@ import { clipPose, mixPose, type Pose } from "./clips";
 import { LOOKS } from "./looks";
 import { addSky, buildSet, type SetBuild } from "./sets";
 import { rng, skyTexture } from "./textures";
+import { stairAt } from "./stairs";
 import { FPS, wordAt, wordTimes } from "./timing";
 import type { ActorDef, BlockyStory, CameraDef, Character, Clip, Expression, Shot } from "./types";
 import { buildVfx, type Vfx } from "./vfx";
@@ -52,7 +53,22 @@ export function buildStage(story: BlockyStory, shot: Shot, shotIndex: number, fr
   // sky dome (moves with the camera direction, so whip pans read)
   const sky = new THREE.Mesh(new THREE.SphereGeometry(420, 32, 16), new THREE.MeshBasicMaterial({ map: skyTexture(...look.sky), side: THREE.BackSide, fog: false, depthWrite: false }));
   scene.add(sky);
-  if (!set.indoor) { const g = new THREE.Group(); addSky(g, !!look.stars, look.sunDisc); scene.add(g); }
+  const tower = shot.props?.find((p) => p.kind === "stairs");
+  const first = shot.actors.find((a) => a.stair !== undefined);
+  // above the clouds the sun sits in front of whoever stands on the staircase
+  const sunYaw = shot.look === "cloudtop" && tower && first ? stairAt(tower, first.stair!).out + 0.12 : undefined;
+  const skyGroup = new THREE.Group();
+  if (!set.indoor) {
+    addSky(skyGroup, !!look.stars, sunYaw === undefined ? look.sunDisc : undefined);
+    if (sunYaw !== undefined) {
+      const disc = new THREE.Mesh(new THREE.SphereGeometry(24, 32, 24), new THREE.MeshBasicMaterial({ color: "#fffbe6", fog: false, toneMapped: false }));
+      disc.position.set(Math.sin(sunYaw) * 230, 34, Math.cos(sunYaw) * 230);
+      const halo = buildVfx({ type: "glow", at: [disc.position.x * 0.98, 34, disc.position.z * 0.98], color: "#ff9d3c", size: 150 }, 1, new THREE.Vector3())!;
+      (halo.object as THREE.Sprite).material.fog = false; (halo.object as THREE.Sprite).material.toneMapped = false; (halo.object as THREE.Sprite).material.opacity = 0.75; halo.update(0);
+      skyGroup.add(disc, halo.object);
+    }
+    scene.add(skyGroup);
+  }
   scene.fog = new THREE.FogExp2(look.fog.color, set.indoor ? look.fog.density * 0.4 : look.fog.density);
 
   scene.add(new THREE.HemisphereLight(look.hemi.sky, look.hemi.ground, look.hemi.intensity * (set.indoor ? 1.1 : 1)));
@@ -122,7 +138,9 @@ export function buildStage(story: BlockyStory, shot: Shot, shotIndex: number, fr
   const cuts: { word: number; camera: CameraDef }[] = [{ word: 0, camera: shot.camera }, ...(shot.cuts ?? [])];
   const totalSec = frames / FPS;
 
+  const stairOf = (a: LiveActor, t: number) => a.def.stair! + ((a.def.toStair ?? a.def.stair!) - a.def.stair!) * Math.min(1, t / totalSec);
   const actorAt = (a: LiveActor, t: number) => {
+    if (a.def.stair !== undefined && tower) return stairAt(tower, stairOf(a, t)).pos;
     const from = new THREE.Vector3(a.def.pos[0], 0, a.def.pos[1]);
     if (!a.def.to) return from;
     const to = new THREE.Vector3(a.def.to[0], 0, a.def.to[1]);
@@ -148,6 +166,10 @@ export function buildStage(story: BlockyStory, shot: Shot, shotIndex: number, fr
       a.av.root.position.copy(p);
       let yaw = ((a.def.yaw ?? 0) * Math.PI) / 180;
       if (a.def.to && a.def.yaw === undefined) yaw = Math.atan2(a.def.to[0] - a.def.pos[0], a.def.to[1] - a.def.pos[1]);
+      if (a.def.stair !== undefined && tower) {
+        const st = stairAt(tower, stairOf(a, t));
+        yaw = a.def.toStair !== undefined && a.def.yaw === undefined ? st.along : st.out + yaw;
+      }
       a.av.root.rotation.y = yaw;
       // clip with a short blend from the previous one
       const seq = [{ word: -1, clip: a.def.clip ?? "idle" }, ...(a.def.clips ?? [])];
@@ -202,6 +224,16 @@ export function buildStage(story: BlockyStory, shot: Shot, shotIndex: number, fr
       s.obj.rotation.z = Math.sin(t * 2.6 + s.prop.pos[0]) * 0.05 * amt;
       s.obj.rotation.x = Math.sin(t * 1.9 + s.prop.pos[1]) * 0.03 * amt;
     }
+    for (const q of set.popping) {
+      const x = Math.min(1, Math.max(0, (t - (starts[q.prop.growOnWord ?? 0] ?? 0) - q.delay) / 0.42));
+      const e = x === 0 ? 0.001 : 1 + 2.7 * Math.pow(x - 1, 3) + 1.7 * Math.pow(x - 1, 2);
+      q.obj.visible = x > 0; q.obj.scale.setScalar(Math.max(0.001, e));
+    }
+    for (const q of set.moving) {
+      const u = Math.min(1, t / totalSec), e = 1 - (1 - u) * (1 - u);
+      q.obj.position.x = q.prop.pos[0] + (q.prop.to![0] - q.prop.pos[0]) * e; q.obj.position.z = q.prop.pos[1] + (q.prop.to![1] - q.prop.pos[1]) * e;
+      q.obj.children[0].rotation.set(e * 14, 0, e * 6);
+    }
     if (set.water) (set.water.material as THREE.MeshStandardMaterial).emissiveIntensity = 0.25 + Math.sin(t * 2) * 0.05;
     for (const v of vfx) v.update(t);
 
@@ -213,8 +245,9 @@ export function buildStage(story: BlockyStory, shot: Shot, shotIndex: number, fr
     }
     const segT = t - segStart, u = Math.min(1, segT / Math.max(0.3, segEnd - segStart));
     const where = (id: string) => {
+      if (id.startsWith("stair:") && tower) { const st = stairAt(tower, Number(id.slice(6))); return { pos: st.pos, scale: 0.45, az: st.out }; }
       const a = actors.find((x) => x.def.id === id);
-      return a ? { pos: actorAt(a, t), scale: a.scale } : undefined;
+      return a ? { pos: actorAt(a, t), scale: a.scale, az: a.def.stair !== undefined && tower ? stairAt(tower, stairOf(a, t)).out : 0 } : undefined;
     };
     const cam = evalCamera(seg.camera, u, segT, where, actors[0]?.def.id, actors[1]?.def.id);
     camera.fov = cam.fov;
@@ -223,10 +256,11 @@ export function buildStage(story: BlockyStory, shot: Shot, shotIndex: number, fr
     camera.rotateZ(cam.roll);
     camera.updateProjectionMatrix();
     sky.position.copy(camera.position);
+    skyGroup.position.y = Math.max(0, camera.position.y - 6);
 
     // shadow box follows the framed area
-    const sdir = new THREE.Vector3(...look.sun.dir).normalize();
-    sun.target.position.copy(cam.target).setY(0);
+    const sdir = sunYaw === undefined ? new THREE.Vector3(...look.sun.dir).normalize() : new THREE.Vector3(Math.sin(sunYaw), 0.42, Math.cos(sunYaw)).normalize();
+    sun.target.position.copy(cam.target).setY(cam.target.y > 14 ? cam.target.y - 4 : 0);
     sun.position.copy(sun.target.position).add(sdir.multiplyScalar(70));
 
     let flash = 0;

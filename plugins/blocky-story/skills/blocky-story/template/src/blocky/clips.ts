@@ -126,6 +126,14 @@ export function clipPose(clip: Clip, t: number, seed: number): Pose {
       p.lean = 0.45 * k;
       p.headX = 0.2 * k;
       break;
+    case "sing": {
+      const w = s(t * 3.4);
+      p.rX = (-1.9 + w * 0.25) * k; p.rZ = (-0.75 - w * 0.15) * k;
+      p.lX = -1.35 * k; p.lZ = -0.55 * k;
+      p.headX = (-0.28 + s(t * 7) * 0.07) * k; p.headZ = w * 0.12 * k;
+      p.lean = -0.1 * k; p.bob = Math.abs(w) * 0.1;
+      break;
+    }
     case "laugh":
       p.lean = -0.1 * k + s(t * 18) * 0.03;
       p.bob = Math.abs(s(t * 18)) * 0.06;

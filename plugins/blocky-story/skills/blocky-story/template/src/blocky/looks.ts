@@ -63,6 +63,37 @@ export const LOOKS: Record<LookId, LookDef> = {
     windows: 0.7,
     lamps: true,
   },
+  // plain white photo studio (thumbnails, product-style shots); use with set "studio"
+  studio: {
+    sky: ["#f4f5fb", "#ffffff", "#ffffff"],
+    fog: { color: "#ffffff", density: 0.012 },
+    sun: { color: "#ffffff", intensity: 2.6, dir: [-0.5, 1, 0.8] },
+    hemi: { sky: "#ffffff", ground: "#d9dbe6", intensity: 1.5 },
+    exposure: 1.4,
+    windows: 0.05,
+    lamps: false,
+  },
+  fog: {
+    sky: ["#a9b1bd", "#c6ccd5", "#b9bfc8"],
+    fog: { color: "#c3c9d2", density: 0.042 },
+    sun: { color: "#e6ebf5", intensity: 1.0, dir: [0.2, 1, 0.5] },
+    hemi: { sky: "#dfe5ee", ground: "#7d7a78", intensity: 1.15 },
+    exposure: 0.98, windows: 1.0, lamps: true,
+  },
+  fogwarm: {
+    sky: ["#f6dcae", "#e2d2b8", "#c9c2ba"],
+    fog: { color: "#dccdb4", density: 0.036 },
+    sun: { color: "#ffdca0", intensity: 1.7, dir: [0.3, 1, 0.5] },
+    hemi: { sky: "#fff0d0", ground: "#8d8478", intensity: 1.1 },
+    exposure: 1.0, windows: 0.8, lamps: true,
+  },
+  cloudtop: {
+    sky: ["#2f74da", "#ffc27a", "#ffc490"],
+    fog: { color: "#ffe2ba", density: 0.0034 },
+    sun: { color: "#ffe0a6", intensity: 2.7, dir: [0, 0.5, 1] },
+    hemi: { sky: "#dcecff", ground: "#f3c9a0", intensity: 1.0 },
+    exposure: 1.02, windows: 0.2, lamps: false, sunDisc: "#fff2bd",
+  },
   interior: {
     sky: ["#9cc8f0", "#e8f1fa", "#d6dde3"],
     fog: { color: "#e9e2d6", density: 0.004 },

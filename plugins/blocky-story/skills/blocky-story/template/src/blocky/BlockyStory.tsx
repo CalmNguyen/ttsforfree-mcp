@@ -35,7 +35,7 @@ function useStage(story: Story, counts: number[], index: number, w: number, h: n
 }
 
 // draft: the 3D stage is drawn at half size without edge smoothing (captions stay sharp), for a quick look before the final render.
-const Scene3D: React.FC<{ story: Story; counts: number[]; draft?: boolean }> = ({ story, counts, draft }) => {
+export const Scene3D: React.FC<{ story: Story; counts: number[]; draft?: boolean }> = ({ story, counts, draft }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -105,24 +105,29 @@ const Caption: React.FC<{ story: Story; index: number; local: number }> = ({ sto
 const Hook: React.FC<{ text: string; frames: number; local: number }> = ({ text, frames, local }) => {
   if (local > frames) return null;
   const inT = Math.min(1, local / 6);
-  const size = Math.min(130, 1700 / Math.max(8, [...text].length * 0.75));
+  const size = Math.min(130, (text.includes("\n") ? 1500 : 1700) / Math.max(8, text.includes("\n") ? Math.max(...text.split("\n").map((l) => [...l].length)) * 1.05 : [...text].length * 0.75));
   return (
     <div style={{ position: "absolute", left: 50, right: 50, top: "11%", textAlign: "center", transform: `scale(${0.7 + 0.3 * inT})`, opacity: inT }}>
-      <span style={{ fontFamily: "Inter", fontWeight: 900, fontSize: size, lineHeight: 1.05, color: ACCENT, WebkitTextStroke: "16px #000", paintOrder: "stroke fill", textTransform: "uppercase" }}>{text}</span>
+      <span style={{ fontFamily: "Inter", fontWeight: 900, fontSize: size, lineHeight: 1.05, color: ACCENT, WebkitTextStroke: "16px #000", paintOrder: "stroke fill", textTransform: "uppercase", whiteSpace: "pre-line" }}>{text}</span>
     </div>
   );
 };
 
-export const BlockyStory: React.FC<{ story: Story; bare?: boolean; draft?: boolean }> = ({ story, bare, draft }) => {
+export const BlockyStory: React.FC<{ story: Story; bare?: boolean; draft?: boolean; audioOnly?: boolean }> = ({ story, bare, draft, audioOnly }) => {
   const frame = useCurrentFrame();
   const counts = useMemo(() => shotFrameCounts(story), [story]);
   const { index, local } = locate(counts, frame);
   const starts = useMemo(() => counts.reduce<number[]>((a, c, i) => [...a, i === 0 ? 0 : a[i - 1] + counts[i - 1]], []), [counts]);
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <Scene3D story={story} counts={counts} draft={draft} />
+      {audioOnly ? null : <Scene3D story={story} counts={counts} draft={draft} />}
       {!bare && frame < counts.reduce((a, b) => a + b, 0) ? <Caption story={story} index={index} local={local} /> : null}
       {!bare && story.hookText ? <Hook text={story.hookText} frames={counts[0] + (counts[1] ?? 0)} local={frame} /> : null}
+      {!bare && story.shots[index].badge && !(story.hookText && index < 2) ? (
+        <div style={{ position: "absolute", left: 50, right: 50, top: "13%", textAlign: "center" }}>
+          <span style={{ display: "inline-block", fontFamily: "Inter", fontWeight: 900, fontSize: 60, color: ACCENT, background: "rgba(15,18,30,.88)", borderRadius: 28, padding: "18px 42px 22px", transform: `scale(${0.8 + 0.2 * Math.min(1, local / 5)})` }}>{story.shots[index].badge}</span>
+        </div>
+      ) : null}
       {story.shots.map((s, i) => {
         const file = s.narration?.file;
         const { starts: ws } = wordTimes(s);

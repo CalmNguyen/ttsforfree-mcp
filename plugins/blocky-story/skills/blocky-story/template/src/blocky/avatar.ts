@@ -141,6 +141,12 @@ function hat(group: THREE.Group, style: string, color: string) {
       const cone = mesh(new THREE.ConeGeometry(0.62, 1.5, 20), plastic(color)); cone.position.set(0, 1.4, -0.05); cone.rotation.x = -0.15; add(cone);
       break;
     }
+    case "nonla": {
+      const cone = mesh(new THREE.ConeGeometry(1.32, 0.86, 40), plastic(color)); cone.position.set(0, 0.98, 0); add(cone);
+      for (const [r, y] of [[1.3, 0.57], [0.98, 0.78], [0.62, 1.01]] as const) { const ring = mesh(new THREE.TorusGeometry(r, 0.022, 6, 40), plastic(shade(color, -0.16))); ring.rotation.x = Math.PI / 2; ring.position.set(0, y, 0); add(ring); }
+      const strap = mesh(new THREE.TorusGeometry(0.72, 0.035, 6, 30, Math.PI), plastic("#d6457a")); strap.rotation.z = Math.PI; strap.position.set(0, 0.35, 0.1); add(strap);
+      break;
+    }
     case "headband": {
       const b = box(1.32, 0.16, 1.28, color, 0.05); b.position.set(0, 0.38, 0); add(b);
       break;

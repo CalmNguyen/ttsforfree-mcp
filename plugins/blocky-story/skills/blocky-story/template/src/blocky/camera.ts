@@ -31,7 +31,7 @@ function hash(n: number) {
  * @param t seconds since the segment started
  * @param where actor positions (feet) and scales
  */
-export function evalCamera(def: CameraDef, u: number, t: number, where: (id: string) => { pos: THREE.Vector3; scale: number } | undefined, firstActor?: string, secondActor?: string): CamResult {
+export function evalCamera(def: CameraDef, u: number, t: number, where: (id: string) => { pos: THREE.Vector3; scale: number; az?: number } | undefined, firstActor?: string, secondActor?: string): CamResult {
   const r = RECIPES[def.type] ?? RECIPES.medium;
   const fov = def.fov ?? r.fov;
   const push = def.push ?? 0.18;
@@ -46,9 +46,9 @@ export function evalCamera(def: CameraDef, u: number, t: number, where: (id: str
   const az = angle0 + drift + whip * 0.75;
 
   const focusOf = (id?: string) => {
-    if (!id) return { p: new THREE.Vector3(0, 0, 0), s: 1 };
+    if (!id) return { p: new THREE.Vector3(0, 0, 0), s: 1, az: 0 };
     const w = where(id);
-    return w ? { p: w.pos.clone(), s: w.scale } : { p: new THREE.Vector3(0, 0, 0), s: 1 };
+    return w ? { p: w.pos.clone(), s: w.scale, az: w.az ?? 0 } : { p: new THREE.Vector3(0, 0, 0), s: 1, az: 0 };
   };
 
   let pos: THREE.Vector3, target: THREE.Vector3;
@@ -72,14 +72,16 @@ export function evalCamera(def: CameraDef, u: number, t: number, where: (id: str
     const sep = a.p.distanceTo(b.p);
     const d = Math.max(def.dist ?? r.dist, sep * 1.6 + 5) * k;
     const s = (a.s + b.s) / 2;
-    target = mid.clone().setY(r.lookY * s);
-    pos = mid.clone().add(new THREE.Vector3(Math.sin(az) * d, def.height ?? r.height * s, Math.cos(az) * d));
+    const az2 = az + a.az;
+    target = mid.clone().add(new THREE.Vector3(0, r.lookY * s, 0));
+    pos = mid.clone().add(new THREE.Vector3(Math.sin(az2) * d, def.height ?? r.height * s, Math.cos(az2) * d));
   } else {
     const f = focusOf(targetId ?? firstActor);
     const s = f.s;
     const d = (def.dist ?? r.dist) * k * (0.55 + 0.45 * s);
-    target = f.p.clone().setY(r.lookY * s);
-    pos = f.p.clone().add(new THREE.Vector3(Math.sin(az) * d, def.height ?? r.height * (def.type === "high" || def.type === "aerial" ? 1 : s), Math.cos(az) * d));
+    const az2 = az + f.az;
+    target = f.p.clone().add(new THREE.Vector3(0, r.lookY * s, 0));
+    pos = f.p.clone().add(new THREE.Vector3(Math.sin(az2) * d, def.height ?? r.height * (def.type === "high" || def.type === "aerial" ? 1 : s), Math.cos(az2) * d));
   }
 
   let roll = 0;

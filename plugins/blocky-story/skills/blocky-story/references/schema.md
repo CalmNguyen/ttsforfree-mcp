@@ -13,8 +13,23 @@ Word indexes (`faces`, `clips`, `cuts`, `openOnWord`, `growOnWord`, `sfx.word`, 
 | beach | sand, sea, palm trees |
 | room | wooden floor, walls, window, shelf, rug (indoor) |
 | school | classroom with blackboard and desks (indoor) |
+| studio | plain floor for product-style shots (use with look `studio`) |
+| sky | nothing but air: the top of a staircase, above the clouds |
 
-Looks: `day`, `dawn`, `sunset`, `night` (stars, moon, lit windows and lamps), `storm` (dark, use with rain + flash), `interior`.
+Looks: `day`, `dawn`, `sunset`, `night` (stars, moon, lit windows and lamps), `storm` (dark, use with rain + flash), `interior`, `studio` (white), `fog` (thick grey fog, lamps on), `fogwarm` (the same fog with sun behind it), `cloudtop` (above the clouds, golden sky; the sun stands in front of the first actor on the staircase).
+
+## Stairs, fog and clouds
+A `stairs` prop is a spiral staircase floating around `pos` (put a house on the same `pos`). Step 0 is on the ground, each step is 0.5 higher, 26 steps make one turn.
+
+- `floors`: steps already there (0-500). `growOnWord` + `add`: new steps pop in on that word (default 1).
+- Actor on it: `stair: 56` (stands on step 56) or `stair: 20, toStair: 34` with clip `walk` (climbs during the shot). `pos` is ignored, `yaw` 0 faces outward, away from the house; without a `yaw` a climbing actor looks along the stairs.
+- Prop on it: `stair: 25` on a `sign`, `ball`, `box`... (scale signs to about 0.5).
+- Camera: target the actor as usual, or `"stair:57"` for a step. `angle` 0 looks at the actor from outside; keep it between -45 and 30 so the stairs do not hide the face.
+- The whole tower from the street: `{ "type": "low", "target": [0, 30, -9], "dist": 30, "height": 1.4, "fov": 70 }`.
+- Reveal above the clouds: set `sky`, look `cloudtop`, props `stairs` + `{ "kind": "cloudsea", "pos": [0, 0] }`, camera `wide` with `angle` 172 to look over the shoulder at the sun.
+
+`examples/fail-stairs.json` (in `template/`) uses all of it.
+
 
 ## Example shot
 ```json
@@ -39,10 +54,10 @@ export type Look = "center" | "left" | "right" | "up" | "down";
 
 export type Clip =
   | "idle" | "walk" | "run" | "wave" | "point" | "cheer" | "shock" | "think" | "sad" | "shrug"
-  | "jump" | "hold" | "facepalm" | "cross" | "talk" | "bow" | "laugh" | "scared";
+  | "jump" | "hold" | "facepalm" | "cross" | "talk" | "bow" | "laugh" | "scared" | "sing";
 
 export type HairStyle = "none" | "short" | "spiky" | "bun" | "long" | "curly" | "mohawk" | "pigtails";
-export type HatStyle = "none" | "cap" | "beanie" | "crown" | "wizard" | "headband" | "chef" | "helmet";
+export type HatStyle = "none" | "cap" | "beanie" | "crown" | "wizard" | "headband" | "chef" | "helmet" | "nonla";
 export type Pattern = "plain" | "stripes" | "plaid" | "hoodie" | "star" | "overalls" | "jacket" | "dress";
 export type HandProp = "none" | "key" | "lantern" | "book" | "phone" | "flag" | "sword" | "cup" | "flower" | "bag" | "wand" | "broom";
 
@@ -62,8 +77,8 @@ export type Character = {
   scale?: number;
 };
 
-export type SetId = "street" | "room" | "park" | "plaza" | "school" | "beach";
-export type LookId = "day" | "sunset" | "night" | "interior" | "storm" | "dawn";
+export type SetId = "street" | "room" | "park" | "plaza" | "school" | "beach" | "studio" | "sky";
+export type LookId = "day" | "sunset" | "night" | "interior" | "storm" | "dawn" | "fog" | "fogwarm" | "cloudtop" | "studio";
 
 export type ActorDef = {
   /** key of `cast` */
@@ -74,6 +89,9 @@ export type ActorDef = {
   yaw?: number;
   /** walk to [x, z] over the whole shot (use with clip "walk" / "run") */
   to?: [number, number];
+  /** stand on / climb between steps of the staircase in this shot (pos is ignored; yaw is relative to facing outward) */
+  stair?: number;
+  toStair?: number;
   face?: Expression;
   /** expression changes on a word of the shot's sentence (index from 0) */
   faces?: { word: number; face: Expression }[];
@@ -123,7 +141,15 @@ export type VfxDef =
   | { type: "dust"; at?: [number, number, number] };
 
 export type SetProp = {
-  kind: "house" | "door" | "chest" | "sign" | "tree" | "lamp" | "crate" | "table" | "well" | "gate" | "tower" | "bench" | "fountain" | "box" | "key" | "rock" | "cloud";
+  kind: "house" | "door" | "chest" | "sign" | "tree" | "lamp" | "crate" | "table" | "well" | "gate" | "tower" | "bench" | "fountain" | "box" | "key" | "rock" | "cloud" | "cart" | "speaker" | "radio" | "stairs" | "ball" | "cloudsea";
+  /** stairs: how many steps pop in on growOnWord (default 1) */
+  add?: number;
+  /** stand this prop on a step of the staircase */
+  stair?: number;
+  /** slide to [x, z] over the shot (ball) */
+  to?: [number, number];
+  /** cloudsea: height of the cloud tops (default: just below the top of the stairs) */
+  y?: number;
   pos: [number, number];
   yaw?: number;
   color?: string;
@@ -135,7 +161,7 @@ export type SetProp = {
   openOnWord?: number;
   /** emissive glow (gold key, magic door) */
   glow?: string;
-  /** house: number of storeys (1..60) and an extra storey that rises in on a word */
+  /** house: number of storeys (1..60) and an extra storey that rises in on a word; stairs: number of steps (0..500) */
   floors?: number;
   growOnWord?: number;
   /** tall props sway (storm), 0..1 */
@@ -145,7 +171,8 @@ export type SetProp = {
 export type Shot = {
   /** the sentence spoken in this shot (= captions, one word at a time) */
   text: string;
-  narration?: { voice?: string; url?: string; file?: string; durationSec?: number; credits?: number };
+  /** effect "radio": old loudspeaker sound (applied by scripts/audio.mjs) */
+  narration?: { effect?: "radio"; tempo?: number; pause?: number; voice?: string; url?: string; file?: string; durationSec?: number; credits?: number };
   /** seconds, only when there is no narration */
   durationSec?: number;
   set: SetId;
@@ -159,6 +186,8 @@ export type Shot = {
   camera: CameraDef;
   /** extra cuts inside the sentence: a new camera from a word on */
   cuts?: { word: number; camera: CameraDef }[];
+  /** small label at the top of the frame (whose voice this is...) */
+  badge?: string;
   vfx?: VfxDef[];
   /** caption words drawn in the accent colour */
   highlight?: string[];

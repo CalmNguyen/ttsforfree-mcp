@@ -113,4 +113,7 @@ writeWav(
 // Rơi / lo lắng: tiếng trượt xuống (fall, sweat).
 writeWav("drop", render(0.55, (t) => tone(700 * Math.exp(-t * 3.2) + 120, t) * Math.exp(-t * 4) * 0.8));
 
+// Chuông báo trộm: hai tông luân phiên.
+writeWav("alarm", render(1.2, (t) => Math.tanh(1.6 * tone(Math.floor(t / 0.15) % 2 ? 740 : 988, t)) * Math.min(1, (1.2 - t) * 4)));
+
 for (const file of fs.readdirSync(out)) console.log(file, fs.statSync(path.join(out, file)).size);

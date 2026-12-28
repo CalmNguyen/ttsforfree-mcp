@@ -18,8 +18,11 @@ if (urls.some((u) => !u)) { console.error("a shot has no narration.url: pass url
 if (urls.length !== story.shots.length) { console.error(`${urls.length} urls for ${story.shots.length} shots`); process.exit(1); }
 const dir = process.env.BLOCKY_AUDIO_DIR ?? "audio";
 mkdirSync(join("public", dir), { recursive: true });
+// optional: cap pauses inside the line (narration.pause, s) and speed the voice up (narration.tempo)
+const fit = (n) => `${n?.pause ? `silenceremove=stop_periods=-1:stop_duration=${n.pause}:stop_threshold=-38dB:stop_silence=${n.pause},` : ""}${n?.tempo ? `atempo=${n.tempo},` : ""}`;
 const run = (cmd, args) => execFileSync(cmd, args, { stdio: ["ignore", "pipe", "pipe"] }).toString().trim();
 for (let i = 0; i < urls.length; i++) {
+  if (story.shots[i].narration?.effect === "radio") console.log("old loudspeaker effect:", i + 1);
   const n = String(i + 1).padStart(2, "0");
   const raw = join(tmpdir(), `blocky-${story.id}-${n}.mp3`);
   run("curl", ["-sS", "--fail", "--retry", "3", "-o", raw, urls[i]]); // curl honours HTTPS_PROXY, Node fetch does not
@@ -33,7 +36,7 @@ for (let i = 0; i < urls.length; i++) {
   if (starts.length && starts[0] < 0.01 && ends.length) a = Math.max(0, ends[0] - 0.05);
   const lastStart = starts[starts.length - 1];
   if (lastStart !== undefined && lastStart > a + 0.3 && (ends.length < starts.length || ends[ends.length - 1] >= len - 0.02)) b = Math.min(len, lastStart + 0.08);
-  run("ffmpeg", ["-nostdin", "-y", "-loglevel", "error", "-i", raw, "-af", `atrim=${a.toFixed(3)}:${b.toFixed(3)},asetpts=N/SR/TB,loudnorm=I=-16:TP=-1.5`,
+  run("ffmpeg", ["-nostdin", "-y", "-loglevel", "error", "-i", raw, "-af", `atrim=${a.toFixed(3)}:${b.toFixed(3)},asetpts=N/SR/TB,${fit(story.shots[i].narration)}${story.shots[i].narration?.effect === "radio" ? "highpass=f=480,lowpass=f=3100,volume=10dB,alimiter=limit=0.5,aecho=0.8:0.55:70|130:0.22|0.12," : ""}loudnorm=I=-16:TP=-1.5`,
     "-ar", "44100", "-b:a", "160k", out]);
   const dur = Number(run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", out]));
   story.shots[i].narration = { ...(story.shots[i].narration ?? {}), url: urls[i], file: `${dir}/${n}.mp3`, durationSec: Math.round(dur * 1000) / 1000 };
