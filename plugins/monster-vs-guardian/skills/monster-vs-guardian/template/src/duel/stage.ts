@@ -51,14 +51,31 @@ function drawActor(c: C, a: ActorDef, story: DuelStory, shot: Shot, t: number, d
   if (!a.silhouette) { const g = b.createLinearGradient(0, 300, 0, 1700); g.addColorStop(0, tint.light + "38"); g.addColorStop(0.45, tint.light + "00"); g.addColorStop(1, "#04020c88"); b.globalAlpha = 1; b.fillStyle = g; b.fillRect(0, 0, W, H); }
   b.globalAlpha = 1; b.globalCompositeOperation = "source-over";
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = alpha; c.drawImage(buf, 0, 0); c.restore();
-  if (a.silhouette) { const [hx, hy] = headAt(d), sx = x + ((face < 0 ? -hx : hx) + face * 24) * size, sy = y + hy * size, one = d.eyes.count === 1; if (d.eyes.count !== 0) for (const e of one ? [0] : [-1, 1]) { glow(c, sx + e * 36 * size, sy, (one ? 130 : 90) * size, d.eyes.color, 0.9 * alpha); glow(c, sx + e * 36 * size, sy, (one ? 38 : 24) * size, "#ffffff", alpha); } }
+  if (a.silhouette) { const [hx, hy] = headAt(d), sx = x + ((face < 0 ? -hx : hx) + face * 24) * size, sy = y + (hy + (p.lift ?? 0)) * size, one = d.eyes.count === 1; if (d.eyes.count !== 0) for (const e of one ? [0] : [-1, 1]) { glow(c, sx + e * 36 * size, sy, (one ? 130 : 90) * size, d.eyes.color, 0.9 * alpha); glow(c, sx + e * 36 * size, sy, (one ? 38 : 24) * size, "#ffffff", alpha); } }
+}
+
+/** is this character beaten: seconds since it happened, or -1 */
+export function outSince(story: DuelStory, id: string, index: number, t: number) {
+  for (let i = 0; i <= index; i++) for (const o of story.shots[i].out ?? []) if (o.id === id) { if (i < index) return 99; const s = t - (o.word !== undefined ? wordStarts(story.shots[i])[o.word] ?? 0 : 0); if (s >= 0) return s; }
+  return -1;
+}
+/** "@hunters" and "@guardians" become one actor per member who was still in the fight when the shot began */
+function members(story: DuelStory, index: number): ActorDef[] {
+  return (story.shots[index].actors ?? []).flatMap((a) => {
+    if (a.id[0] !== "@") return [a];
+    const ids = (a.id === "@hunters" ? story.team?.hunters : story.team?.guardians)?.filter((id) => index === 0 || outSince(story, id, index - 1, 1e6) < 0) ?? [], gap = a.gap ?? 300, mid = (ids.length - 1) / 2;
+    // the ones in the middle stand a step closer
+    const list = ids.map((id, i) => { const dx = (i - mid) * gap, near = 34 * (1 - Math.abs(i - mid) / Math.max(1, mid)), up = a.at[1] < -60 ? -Math.abs(i - mid) * 60 : 0; return { near, a: { ...a, id, at: [a.at[0] + dx, a.at[1] + near + up] as [number, number], to: a.to ? ([a.to[0] + dx, a.to[1] + near + up] as [number, number]) : undefined } }; });
+    return list.sort((p, q) => p.near - q.near).map((q) => q.a);
+  });
 }
 
 export type FrameInfo = { whip: number };
 export function drawShot(c: C, story: DuelStory, index: number, local: number, count: number): FrameInfo {
   const shot = story.shots[index], t = local / 30, dur = count / 30, starts = wordStarts(shot);
   c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.fillStyle = "#05040a"; c.fillRect(0, 0, W, H);
-  if (shot.spin) { wheel(c, story, shot, index, t, dur); return { whip: 0 }; }
+  if (shot.spin) { (story.team ? reels : wheel)(c, story, shot, index, t, dur); return { whip: 0 }; }
+  if (shot.versus) { versus(c, story, shot.versus, t, dur); return { whip: 0 }; }
   const S = scene(shot), cut = at(shot.cuts, (q) => q.word, starts, t), cam: CameraDef = cut?.x.cam ?? shot.cam ?? {}, t0 = cut?.from ?? 0, u = clamp((t - t0) / Math.max(0.4, dur - t0)), e = ease(u);
   const z0 = cam.zoom ?? 1, z = lerp(z0, cam.zoomTo ?? z0 * 1.07, e) * (1 + 0.05 * (1 - out((t - t0) / 0.18))), p0 = cam.at ?? [0, -480], p1 = cam.to ?? p0;
   // hits shake the camera by themselves
@@ -67,14 +84,16 @@ export function drawShot(c: C, story: DuelStory, index: number, local: number, c
   const view = (par: number) => { const q = 1 + (z - 1) * lerp(0.55, 1, Math.min(1, par)) * (par > 1 ? par : 1); c.setTransform(1, 0, 0, 1, 0, 0); c.translate(W / 2 + (cam.whip === "left" ? -1 : 1) * whip * 900, H * 0.45); c.rotate(rad((cam.rot ?? 0) + Math.sin(t * 60) * shake * 0.8)); c.scale(q, q); c.translate(-cx * par, -cy * par - 480 * (1 - par) * -1); };
   for (const l of S.layers) if (l.par <= 1) { view(l.par); drawLayer(c, l, t); }
   c.setTransform(1, 0, 0, 1, 0, 0); if (shot.scene !== "void" && shot.scene !== "room" && shot.scene !== "mirror") fogOver(c, S.fog, 0.8);
-  const run = (front: boolean) => { for (const [i, f] of (shot.fx ?? []).entries()) { const s = t - (f.word !== undefined ? starts[f.word] ?? 0 : 0), end = f.until !== undefined ? starts[f.until] ?? dur : dur; if (t > end || !!f.front !== front || SCREEN.has(f.type)) continue; if (s < 0 && f.type !== "door") continue; view(1); c.save(); effect(c, f, { t: f.word === -1 ? 9 : f.type === "door" && f.word === undefined ? -9 : s, dur: Math.max(0.3, end - (t - s)), seed: index * 13 + i }); c.restore(); } };
+  const run = (front: boolean) => { for (const [i, f] of (shot.fx ?? []).entries()) { const s = t - (f.word !== undefined ? starts[f.word] ?? 0 : 0), end = f.until !== undefined ? starts[f.until] ?? dur : dur; if (t > end || f.back || !!f.front !== front || SCREEN.has(f.type)) continue; if (s < 0 && f.type !== "door") continue; view(1); c.save(); effect(c, f, { t: f.word === -1 ? 9 : f.type === "door" && f.word === undefined ? -9 : s, dur: Math.max(0.3, end - (t - s)), seed: index * 13 + i }); c.restore(); } };
+  const back = (shot.fx ?? []).filter((f) => f.back); for (const [i, f] of back.entries()) { const s = t - (f.word !== undefined ? starts[f.word] ?? 0 : 0), end = f.until !== undefined ? starts[f.until] ?? dur : dur; if (s < 0 && f.word !== -1) continue; if (t > end) continue; view(1); c.save(); effect(c, f, { t: f.word === -1 ? 9 : s, dur: Math.max(0.3, end - (t - s)), seed: index * 13 + i }); c.restore(); }
   if (shot.scene === "room" && !(shot.fx ?? []).some((f) => f.type === "door")) { view(1); effect(c, { type: "door" }, { t: -9, dur, seed: 1 }); }
-  const tint = { col: S.look.tint, a: S.look.shade, light: S.look.light }, all = [...(shot.actors ?? []).entries()];
+  const tint = { col: S.look.tint, a: S.look.shade, light: S.look.light }, all = [...members(story, index).entries()];
   for (const [i, a] of all) if (!a.front) { view(1); drawActor(c, a, story, shot, t, dur, starts, i, tint); if (i === 0 && all.length > 1) run(false); }
   if (all.length < 2 || all[0][1].front) run(false);
   for (const [i, a] of all) if (a.front) { view(1); drawActor(c, a, story, shot, t, dur, starts, i, tint); }
   run(true);
-  for (const l of S.layers) if (l.par > 1) { view(l.par); drawLayer(c, l, t); }
+  // plants in front of the camera would hide the outer members of a team
+  if (!story.team && !shot.clear && !shot.fx?.some((f) => f.type === "gate")) for (const l of S.layers) if (l.par > 1) { view(l.par); drawLayer(c, l, t); }
   c.setTransform(1, 0, 0, 1, 0, 0);
   for (const [i, f] of (shot.fx ?? []).entries()) if (SCREEN.has(f.type)) { const s = t - (f.word !== undefined ? starts[f.word] ?? 0 : 0); if (s >= 0 && !(f.until !== undefined && t > (starts[f.until] ?? dur))) screenFx(c, f, { t: s, dur, seed: index * 17 + i }); }
   vignette(c);
@@ -85,7 +104,7 @@ function vignette(c: C) { const g = c.createRadialGradient(540, 860, 620, 540, 9
 // ---------- the opening: two wheels of cards ----------
 const cards = new Map<string, HTMLCanvasElement>();
 const CW = 292, CH = 392;
-function card(story: DuelStory, id: string) {
+export function card(story: DuelStory, id: string) {
   let m = cards.get(id);
   if (!m) {
     const d = castOf(story)[id]; m = Object.assign(document.createElement("canvas"), { width: CW, height: CH }); const c = m.getContext("2d")!;
@@ -105,14 +124,16 @@ function wheel(c: C, story: DuelStory, shot: Shot, index: number, t: number, dur
   const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1d0613"); g.addColorStop(0.45, "#090613"); g.addColorStop(1, "#1a1206"); c.fillStyle = g; c.fillRect(0, 0, W, H);
   const first = shot.spin === "hunter", clock = t + (first ? 0 : 3), r = rng(9);
   for (let i = 0; i < 40; i++) { const ph = (clock * (0.1 + r() * 0.15) + r()) % 1; glow(c, r() * W, H - ph * H, 5 + r() * 9, i % 2 ? "#ff5a4a" : "#ffc24a", Math.sin(ph * 3.14)); }
-  const done = !first || index > 1, row = (side: "hunter" | "guardian", y: number) => {
+  const late = index > 1, slide = late ? 1 - out(t / 0.32) : 0, done = !first, row = (side: "hunter" | "guardian", y: number) => {
     const ids = wheelIds(story, side), target = ids.indexOf(side === "hunter" ? story.hunter : story.guardian), mine = shot.spin === side, col = side === "hunter" ? "#e0283c" : "#ffb92e", stop = Math.min(1.05, dur * 0.36);
     if (target < 0) throw new Error(`"${side === "hunter" ? story.hunter : story.guardian}" is not on the ${side} wheel`);
     const settled = side === "hunter" && done, u = mine ? clamp(t / stop) : settled ? 1 : 0, spins = Math.min(28, ids.length * 2), pos = settled ? target : mine ? target - spins * (1 - out(u)) * 0.9 : target - spins * 0.9 + clock * 1.6, land = mine ? t - stop : settled ? 9 : -1, fast = mine && u < 0.75;
-    c.save(); c.globalAlpha = mine || !settled ? 1 : 0.82; c.fillStyle = side === "hunter" ? "#2a0a14" : "#241a08"; c.fillRect(0, y - CH / 2 - 26, W, CH + 52); c.fillStyle = col; c.fillRect(0, y - CH / 2 - 32, W, 6); c.fillRect(0, y + CH / 2 + 26, W, 6);
+    c.save(); c.translate((side === "hunter" ? -1 : 1) * W * slide, 0); c.globalAlpha = mine || !settled ? 1 : 0.82; c.fillStyle = side === "hunter" ? "#2a0a14" : "#241a08"; c.fillRect(0, y - CH / 2 - 26, W, CH + 52); c.fillStyle = col; c.fillRect(0, y - CH / 2 - 32, W, 6); c.fillRect(0, y + CH / 2 + 26, W, 6);
     for (let k = -3; k <= 3; k++) { const i = Math.round(pos) + k, x = 540 + (i - pos) * (CW + 34), id = ids[((i % ids.length) + ids.length) % ids.length]; if (land >= 0 && i !== Math.round(pos)) c.globalAlpha = 0.34; else c.globalAlpha = 1; if (fast) { c.globalAlpha *= 0.42; for (const o of [-44, 0, 44]) c.drawImage(card(story, id), x - CW / 2 + o, y - CH / 2); } else c.drawImage(card(story, id), x - CW / 2, y - CH / 2); c.globalAlpha = land >= 0 && i !== Math.round(pos) ? 0.4 : 1; frameBox(c, x, y, CW, CH, side === "hunter" ? "#7d1a2a" : "#8a6420", false); }
     c.globalAlpha = 1;
     if (land < 0) { frameBox(c, 540, y, CW + 16, CH + 16, col, true); glow(c, 540, y, 420, col, 0.16 + 0.08 * Math.sin(clock * 20)); }
+    // the wheel comes later in the film: the guardian's half stays dark until somebody is needed
+    if (late && first && !mine) { c.fillStyle = "rgba(8,5,14,.86)"; c.fillRect(-W, y - CH / 2 - 26, W * 3, CH + 52); }
     c.restore(); return { land, col, y };
   };
   const a = row("hunter", 560), b = row("guardian", 1360), act = first ? a : b;
@@ -124,4 +145,45 @@ function wheel(c: C, story: DuelStory, shot: Shot, index: number, t: number, dur
     effect(c, { type: "ring", at: [540, act.y], color: act.col }, { t: l, dur, seed: 2 }); if (l < 0.5) effect(c, { type: "sparkle", at: [540, act.y], size: 1.6, count: 40 }, { t: l, dur, seed: 4 });
     screenFx(c, { type: "flash", color: "#fff6e0" }, { t: l + 0.06, dur, seed: 1 });
   }
+}
+
+// ---------- team stories: three reels on each side ----------
+function reels(c: C, story: DuelStory, shot: Shot, index: number, t: number, dur: number) {
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#1d0613"); g.addColorStop(0.45, "#090613"); g.addColorStop(1, "#1a1206"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const first = shot.spin === "hunter", clock = t + (first ? 0 : 3), r = rng(9), cast = castOf(story);
+  for (let i = 0; i < 40; i++) { const ph = (clock * (0.1 + r() * 0.15) + r()) % 1; glow(c, r() * W, H - ph * H, 5 + r() * 9, i % 2 ? "#ff5a4a" : "#ffc24a", Math.sin(ph * 3.14)); }
+  for (const side of ["hunter", "guardian"] as const) {
+    const y = side === "hunter" ? 560 : 1360, col = side === "hunter" ? "#e0283c" : "#ffb92e", team = side === "hunter" ? story.team!.hunters : story.team!.guardians, all = wheelIds(story, side), n = team.length;
+    const mine = shot.spin === side, settled = side === "hunter" && !first, gap = 26, s = Math.min(1.12, (W - 60 - gap * (n - 1)) / n / CW), w = CW * s, h = CH * s;
+    c.fillStyle = side === "hunter" ? "#2a0a14" : "#241a08"; c.fillRect(0, y - CH / 2 - 40, W, CH + 80); c.fillStyle = col; c.fillRect(0, y - CH / 2 - 46, W, 6); c.fillRect(0, y + CH / 2 + 40, W, 6);
+    team.forEach((id, i) => {
+      if (!cast[id]) throw new Error(`Unknown character "${id}"`);
+      const x = W / 2 + (i - (n - 1) / 2) * (w + gap), stop = Math.min(1.2, dur * 0.42) * (0.55 + (0.45 * (i + 1)) / n), since = settled ? 9 : mine ? t - stop : -1, d = cast[id];
+      c.save(); c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, 18); c.clip();
+      if (since < 0) { const pos = clock * 9 + i * 2.7, k0 = Math.floor(pos), f = pos - k0; for (const k of [-1, 0, 1]) { const q = all[(((k0 + k) % all.length) + all.length) % all.length]; c.globalAlpha = 0.5; for (const o of [-26, 26]) c.drawImage(card(story, q), x - w / 2, y - h / 2 + (f - k) * h + o, w, h); } c.globalAlpha = 1; }
+      else {
+        const b = c.createLinearGradient(0, y - h / 2, 0, y + h / 2); b.addColorStop(0, side === "hunter" ? "#5a1022" : "#5a4012"); b.addColorStop(1, "#0c0610"); c.fillStyle = b; c.fillRect(x - w / 2, y - h / 2, w, h); glow(c, x, y, 260 * s, d.aura, 0.6 + 0.4 * (1 - clamp(since / 0.4)));
+        c.drawImage(card(story, id), x - w / 2, y - h / 2 + 30 * (1 - out(since / 0.16)), w, h);
+        if (since < 0.22) { c.fillStyle = `rgba(255,246,224,${0.85 * (1 - since / 0.22)})`; c.fillRect(x - w / 2, y - h / 2, w, h); }
+      }
+      c.restore(); frameBox(c, x, y, w, h, since >= 0 ? col : side === "hunter" ? "#7d1a2a" : "#8a6420", since >= 0);
+      if (since >= 0 && since < 1) effect(c, { type: "ring", at: [x, y], color: col, size: 0.7 }, { t: since, dur, seed: i + 2 });
+    });
+  }
+}
+
+/** one hunter against one guardian on a split screen */
+function versus(c: C, story: DuelStory, ids: [string, string], t: number, dur: number) {
+  const cast = castOf(story), open = out(t / 0.22), lang = story.lang === "vi" ? "vi" : "en";
+  ids.forEach((id, i) => {
+    const d = cast[id]; if (!d) throw new Error(`Unknown character "${id}"`); const k = i ? 1 : -1, col = i ? "#ffb92e" : "#e0283c", [hx, hy] = headAt(d), low = d.form === "beast" || d.form === "head" || d.form === "wisp", s = (d.form === "beast" ? 1.15 : 1.3) / Math.max(1, (d.head?.h ?? 1) * 0.85);
+    c.save(); c.translate(k * W * (1 - open), 0); c.beginPath(); if (i) { c.moveTo(0, 1100); c.lineTo(W, 780); c.lineTo(W, H); c.lineTo(0, H); } else { c.moveTo(0, 0); c.lineTo(W, 0); c.lineTo(W, 760); c.lineTo(0, 1080); } c.closePath(); c.clip();
+    const g = c.createLinearGradient(0, i ? 780 : 0, 0, i ? H : 1080); g.addColorStop(0, i ? "#6a4a12" : "#5a0c1e"); g.addColorStop(1, "#0a0610"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const px = W / 2 - k * 150 + k * 40 * (t / dur), py = i ? 1330 : 520; screenFx(c, { type: "rays", at: [px, py], color: d.aura }, { t: t + 0.6, dur, seed: 1 }); glow(c, px, py, 720, d.aura, 0.6);
+    c.translate(px - (low ? hx * s * -k : 0), py - hy * s); c.scale(s, s); puppet(c, d, { t, pose: i ? mirror(pose("raise", t + 0.1)) : pose("claws", t + 0.1), expr: i ? "shout" : "snarl", face: -k * 0.4 }); c.restore();
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.translate(i ? 60 : W - 60, i ? 1640 : 330); c.textAlign = i ? "left" : "right"; const name = d.name[lang].toUpperCase(); c.font = "900 92px Inter, Arial, sans-serif"; const fit = Math.min(1, 720 / c.measureText(name).width) * open; c.scale(fit, fit); c.lineJoin = "round"; c.lineWidth = 20; c.strokeStyle = "#000"; c.strokeText(name, 0, 0); c.fillStyle = i ? "#ffd23a" : "#ff6a78"; c.fillText(name, 0, 0); c.restore();
+    c.strokeStyle = "#fff6e0"; c.lineWidth = 14; c.beginPath(); c.moveTo(0, 1090); c.lineTo(W, 770); c.stroke(); void col;
+  });
+  const p = out((t - 0.14) / 0.18); if (p > 0) { c.save(); c.translate(W / 2, 930); c.rotate(rad(-8)); const s = 2 - p; c.scale(s, s); c.globalAlpha = clamp(p * 2); c.font = "900 190px Inter, Arial, sans-serif"; c.textAlign = "center"; c.lineJoin = "round"; c.lineWidth = 34; c.strokeStyle = "#000"; c.strokeText("VS", 0, 66); c.fillStyle = "#fff"; c.fillText("VS", 0, 66); c.restore(); }
+  screenFx(c, { type: "flash", color: "#fff6e0" }, { t: Math.max(0, t - 0.14) + (t < 0.14 ? 9 : 0.04), dur, seed: 1 }); vignette(c);
 }

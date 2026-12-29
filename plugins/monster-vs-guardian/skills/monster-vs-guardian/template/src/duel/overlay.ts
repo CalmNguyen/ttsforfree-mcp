@@ -1,7 +1,7 @@
 // Captions, titles and the "what was tried" board, drawn on the same canvas as the picture. As HTML on top of the canvas they were
 // a layer of their own, and the renderer sometimes took the frame before the browser had painted the words.
-import { ease, out, rad, type C } from "./draw";
-import { castOf } from "./stage";
+import { clamp, ease, out, rad, type C } from "./draw";
+import { card, castOf, outSince } from "./stage";
 import { FPS, chunks, wordStarts } from "./timing";
 import type { DuelStory } from "./types";
 
@@ -53,17 +53,32 @@ function board(c: C, story: DuelStory, index: number, local: number, frames: num
   c.restore();
 }
 
+/** team stories: everybody on both sides; the beaten ones are crossed out, the two who fight now are lit */
+function lineup(c: C, story: DuelStory, index: number, local: number) {
+  const T = story.team; if (!T || index < (T.from ?? 2) || index > (T.to ?? story.shots.length - 1) || story.shots[index].versus) return;
+  const pair = story.shots[index].pair, n = Math.max(T.hunters.length, T.guardians.length), size = Math.min(136, (446 - 14 * (n - 1)) / n), step = size + 14, slide = index === (T.from ?? 2) ? -260 * (1 - out(local / 9)) : 0;
+  const side = (ids: string[], k: number, col: string) => ids.forEach((id, i) => {
+    const x = W / 2 + k * (70 + size / 2 + (k < 0 ? ids.length - 1 - i : i) * step), on = pair?.includes(id), gone = outSince(story, id, index, local / FPS), s = on ? 1.08 : 1, r = size / 2;
+    c.save(); c.translate(x, 170 + slide); if (gone >= 0 && gone < 0.25) c.rotate(rad(Math.sin(gone * 60) * 5)); c.scale(s, s); c.globalAlpha = gone >= 0 ? 0.55 : pair && !on ? 0.6 : 1;
+    c.beginPath(); c.arc(0, 0, r, 0, 7); c.fillStyle = "#14101f"; c.fill(); c.save(); c.clip(); if (gone >= 0) c.filter = "grayscale(1) brightness(.6)"; c.drawImage(card(story, id), 26, 62, 240, 240, -r, -r, size, size); c.restore();
+    c.beginPath(); c.arc(0, 0, r, 0, 7); c.lineWidth = 13; c.strokeStyle = "#000"; c.stroke(); c.lineWidth = 7; c.strokeStyle = gone >= 0 ? "#6a6484" : on ? "#fff" : col; c.stroke(); c.globalAlpha = 1;
+    if (gone >= 0) { const z = (1 + 0.9 * (1 - out(clamp(gone / 0.18)))) * (size / 110), p = new Path2D("M-28 -28 L28 28 M28 -28 L-28 28"); c.scale(z, z); c.lineCap = "round"; for (const [lw, cc] of [[24, "#000"], [14, "#ff3b4e"]] as const) { c.lineWidth = lw; c.strokeStyle = cc; c.stroke(p); } }
+    c.restore();
+  });
+  side(T.hunters, -1, "#e0283c"); side(T.guardians, 1, "#ffb92e"); font(c, 50); c.textAlign = "center"; outlined(c, "VS", W / 2, 188 + slide, "#fff", 12);
+}
+
 function tag(c: C, text: string, y: number, col: string) { font(c, 40); c.textAlign = "center"; const w = c.measureText(text).width + 78; box(c, (W - w) / 2, y, w, 70, 35); c.fillStyle = "#0c0814"; c.fill(); c.lineWidth = 5; c.strokeStyle = col; c.stroke(); c.fillStyle = "#fff"; c.fillText(text, W / 2, y + 49); }
 
 /** everything written over the picture; `ending` = the few frames after the last shot */
 export function overlay(c: C, story: DuelStory, index: number, local: number, frames: number, ending: boolean) {
   const s = story.shots[index]; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "source-over"; c.textBaseline = "alphabetic"; c.textAlign = "center";
   if (s.spin) {
-    const text = story.hookText ?? story.labels.top; let size = story.hookText ? 98 : 72; font(c, size); size = Math.min(size, (size * 980) / c.measureText(text).width); font(c, size); outlined(c, text, W / 2, 118 + size * 0.95, GOLD, 18);
+    const text = s.title ?? story.hookText ?? story.labels.top; let size = s.title || story.hookText ? 98 : 72; font(c, size); size = Math.min(size, (size * 980) / c.measureText(text).width); font(c, size); outlined(c, text, W / 2, 118 + size * 0.95, GOLD, 18);
     tag(c, story.labels.hunter, 256, "#e0283c"); tag(c, story.labels.guardian, 1624, "#ffb92e");
   }
-  board(c, story, index, local, frames);
-  if (s.title) { let size = 150; font(c, size); size = Math.min(150, (size * 940) / c.measureText(s.title).width); font(c, size); const k = 1.5 - 0.5 * out(local / 5); c.save(); c.translate(W / 2, 410); c.rotate(rad(-3)); c.scale(k, k); outlined(c, s.title, 0, size * 0.36, GOLD, 20); c.restore(); }
+  if (story.team) lineup(c, story, index, local); else board(c, story, index, local, frames);
+  if (s.title && !s.spin) { let size = 150; font(c, size); size = Math.min(150, (size * 940) / c.measureText(s.title).width); font(c, size); const k = 1.5 - 0.5 * out(local / 5); c.save(); c.translate(W / 2, 410); c.rotate(rad(-3)); c.scale(k, k); outlined(c, s.title, 0, size * 0.36, GOLD, 20); c.restore(); }
   if (!ending) caption(c, story, index, local);
   if (story.handle) { font(c, 30, 700); c.textAlign = "center"; c.fillStyle = "rgba(255,255,255,.5)"; c.fillText(story.handle, W / 2, 1732); }
   font(c, 30); c.restore();

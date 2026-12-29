@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync } from "node:fs";
 
 const SR = 44100, DIR = "public/duel", TAU = Math.PI * 2, force = process.argv.includes("--force");
-const NAMES = ["knock", "wheel", "doorbreak", "fire", "bats", "slash", "clang", "snap", "quake", "heart", "magic", "rise", "impact", "gallop", "ghost", "stake", "battle", "eerie"];
+const NAMES = ["knock", "wheel", "doorbreak", "fire", "bats", "slash", "clang", "snap", "quake", "heart", "magic", "rise", "impact", "gallop", "ghost", "stake", "battle", "eerie", "rooster", "bark"];
 if (!force && NAMES.every((n) => existsSync(`${DIR}/${n}.mp3`))) process.exit(0);
 if (spawnSync("ffmpeg", ["-version"]).status !== 0) { console.warn("duel-sound: ffmpeg not found. Install ffmpeg, then run: node scripts/sound.mjs"); process.exit(0); }
 mkdirSync(DIR, { recursive: true });
@@ -90,5 +90,17 @@ save("stake", lay(0.8, [mul(band(noise(0.8), 600, 5000), (t) => exp(-(((t - 0.09
   const e = make(20, (t, i) => wind[i] * (1 + 0.8 * sin((TAU * t) / 8)) * 0.5 * min(1, t / 4, (20 - t) / 4) + (i < L ? low.reduce((s, [f, v], k) => s + sin(TAU * f * t + k) * v * (1 + 0.3 * sin((TAU * t * (k + 1)) / 16)), 0) : 0));
   for (const [a, f] of [[1, 587], [4.5, 554], [6, 440], [9, 587], [12.5, 622], [14, 415]]) mixin(e, make(3.2, (t) => (sin(TAU * f * t) + 0.4 * sin(TAU * f * 2.76 * t) * exp(-t * 4)) * exp(-t * 1.7)), a, 0.26);
   for (let i = 0; i < SR * 4; i++) e[i] += e[L + i]; save("eerie", e.slice(0, L), 0.7, "128k", "aecho=0.8:0.6:180|320:0.3|0.2");
+}
+// ---- a rooster: four notes, the last one long and falling ----
+{
+  const notes = [[0, 0.16, 520, 640], [0.2, 0.13, 640, 720], [0.37, 0.3, 700, 980], [0.7, 0.85, 1010, 560]], voice = new Float64Array(Math.floor(SR * 1.7));
+  for (const [at, d, a, b] of notes) { let ph = 0; mixin(voice, make(d, (t) => { const u = t / d, f = a + (b - a) * (d > 0.5 ? u * u : u) + 16 * sin(TAU * 27 * t); ph += (TAU * f) / SR; let v = 0; for (let k = 1; k < 9; k++) v += (sin(ph * k) * (k === 2 || k === 3 ? 1 : 0.55)) / Math.sqrt(k); return v * min(1, t / 0.02, (d - t) / (d * 0.35)) * (1 + 0.25 * sin(TAU * 62 * t)); }), at); }
+  save("rooster", band(voice, 700, 4200), 0.7, "128k", "aecho=0.8:0.5:90|170:0.25|0.15");
+}
+// ---- a big dog: two deep barks ----
+{
+  const m = new Float64Array(Math.floor(SR * 1.5));
+  for (const [at, v] of [[0, 1], [0.42, 0.9]]) { let ph = 0; mixin(m, make(0.3, (t) => { const f = 120 + 190 * exp(-(((t - 0.05) / 0.06) ** 2)); ph += (TAU * f) / SR; let s = 0; for (let k = 1; k < 14; k++) s += sin(ph * k) / Math.sqrt(k); return s * min(1, t / 0.012) * exp(-t * 13); }), at, v); mixin(m, mul(band(noise(0.3), 350, 2400), (t) => min(1, t / 0.01) * exp(-t * 16)), at, 1.4 * v); mixin(m, thump(95, 0.25, 16), at, 0.8 * v); }
+  save("bark", band(m, 90, 3600), 0.9, "128k", "aecho=0.8:0.5:70|140:0.3|0.2");
 }
 console.log(`sounds: ${NAMES.length} files in ${DIR}`);
