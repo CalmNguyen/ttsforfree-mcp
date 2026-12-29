@@ -32,6 +32,8 @@ export function pose(clip: Clip, t: number, seed = 0): Pose {
     case "laugh": { const q = Math.abs(s(t * 11)); p.head = -9; p.lean = -5; p.lift = -q * 9; p.aL = [-34, 34]; p.aR = [34, -34]; p.cape = 0.4; break; }
     case "fly": { const q = s(t * 5); p.lift = -40 + q * 16; p.lean = 24; p.head = -14; p.aL = [-96 + q * 12, -122 + q * 20]; p.aR = [96 - q * 12, 122 - q * 20]; p.lL = [-22, -40]; p.lR = [-10, -30]; p.cape = 1; break; }
     case "pull": { const e = ease(t / 0.9), q = s(t * 30) * (1 - e) * 2; p.lift = lerp(60, 0, e); p.aL = [lerp(38, -150, e) + q, lerp(24, -170, e)]; p.aR = [lerp(-8, 150, e) + q, lerp(4, 170, e)]; p.lean = lerp(22, -4, e); p.lL = [-22, -6]; p.lR = [24, 4]; p.cape = 0.6; break; }
+    case "stiff": { p.aL = [88, 90]; p.aR = [92, 92]; p.lift = 0; break; }
+    case "hop": { const u = (t % 0.56) / 0.56, j = u < 0.7 ? 4 * (u / 0.7) * (1 - u / 0.7) : 0; p.aL = [86 - j * 8, 88]; p.aR = [92 - j * 8, 92]; p.lift = -170 * j; p.lL = [-3, -6 - j * 22]; p.lR = [3, -2 - j * 22]; p.squash = u > 0.7 ? 0.05 : 0; p.cape = 0.3; break; }
     case "bow": { const e = k(0.5); p.lean = 26 * e; p.head = 12 * e; p.aR = [30 * e, -40 * e]; break; }
     case "ride": { p.lL = [58, 0]; p.lR = [58, 4]; p.aL = [40, 88]; p.aR = [150 + s(t * 6) * 6, 165]; p.lift = s(t * 13) * 10; p.lean = 8; p.cape = 1; break; }
   }

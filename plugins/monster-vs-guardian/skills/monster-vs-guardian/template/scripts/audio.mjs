@@ -17,6 +17,18 @@ if (clips.length !== story.shots.length || clips.some((q) => !q.url)) { console.
 const count = {}; for (const q of clips) count[q.voice] = (count[q.voice] ?? 0) + 1;
 const narrator = Object.entries(count).sort((a, b) => b[1] - a[1])[0][0], dir = process.env.DUEL_AUDIO_DIR ?? `duel/voice/${story.id}-${story.lang}`;
 mkdirSync(join("public", dir), { recursive: true });
+/** which pauses are the ends of sentences: long ones, close to where the text says they should be (a comma can pause longer than a full stop) */
+function sentenceStarts(text, gaps, dur, stops) {
+  const size = (q) => q.replace(/[^\p{L}\p{N}]/gu, "").length + 2, ws = text.split(/\s+/).filter(Boolean), all = ws.reduce((n, q) => n + size(q), 0), want = [];
+  let acc = 0; ws.forEach((q, i) => { acc += size(q); if (i < ws.length - 1 && /[.!?…:]+["”']?$/.test(q)) want.push((acc / all) * dur); });
+  if (want.length !== stops || gaps.length < stops) return [];
+  let best = null; const list = [...gaps].sort((p, q) => p[1] - q[1]);
+  // as many clear pauses as commas and full stops together: take them in order
+  const marks = ws.slice(0, -1).filter((q) => /[.!?…:,;]+["”']?$/.test(q)).map((q) => /[.!?…:]+["”']?$/.test(q)), clear = list.filter((g) => g[0] >= 18);
+  if (clear.length === marks.length) return clear.filter((_, i) => marks[i]).map((g) => g[1]);
+  const go = (k, from, cost, out) => { if (k === stops) { if (!best || cost < best.cost) best = { cost, out }; return; } for (let i = from; i < list.length; i++) go(k + 1, i + 1, cost + Math.abs(list[i][1] - want[k]) - 0.6 * (Math.min(list[i][0], 40) / 40), [...out, list[i][1]]); };
+  go(0, 0, 0, []); return best?.out ?? [];
+}
 let total = 0;
 story.shots.forEach((shot, i) => {
   const raw = join(tmpdir(), `duel-${process.pid}-${i}.mp3`); execFileSync("curl", ["-sS", "--fail", "--retry", "3", "-o", raw, clips[i].url]);
@@ -33,7 +45,7 @@ story.shots.forEach((shot, i) => {
     for (let j = 0; j < use; j++) keep.push(k + j); k = q;
   }
   const y = new Float32Array(keep.length * w); keep.forEach((k, j) => y.set(x.subarray(k * w, (k + 1) * w), j * w));
-  const stops = (shot.text.match(/[.!?…:]+["”']?(?=\s)/g) ?? []).length, breaks = gaps.sort((p, q) => q[0] - p[0]).slice(0, stops).map((g) => g[1]).sort((p, q) => p - q);
+  const stops = (shot.text.match(/[.!?…:]+["”']?(?=\s)/g) ?? []).length, breaks = sentenceStarts(shot.text, gaps, y.length / SR, stops);
   const out = `${dir}/${String(i + 1).padStart(2, "0")}.mp3`;
   execFileSync("ffmpeg", ["-nostdin", "-y", "-v", "error", "-f", "f32le", "-ar", String(SR), "-ac", "1", "-i", "-", "-af", "loudnorm=I=-16:TP=-1.5:LRA=7,aresample=44100", "-b:a", "160k", join("public", out)], { input: Buffer.from(y.buffer) });
   shot.narration = { ...(shot.narration ?? {}), file: out, durationSec: Number((y.length / SR).toFixed(3)) }; delete shot.narration.breaks; if (stops && breaks.length === stops) shot.narration.breaks = breaks.map((t) => Number(t.toFixed(2)));

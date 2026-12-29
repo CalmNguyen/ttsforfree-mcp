@@ -38,23 +38,61 @@ Shots and words are counted from 0. `word` is the word of the line an effect lan
 }
 ```
 
-- The first two shots only need `text`, `sfx` and `"spin": "hunter"` / `"spin": "guardian"`.
+- **Wheel shots** only need `text`, `sfx` and `"spin": "hunter"` / `"spin": "guardian"`. They can stand anywhere: hunter first, guardian later. `title` is the question on top of the wheel.
+- `narration.pause` = extra seconds after the line, to let it breathe.
 - **Space**: x to the right, y up is negative, ground y = 0, an adult is about 800 tall. The frame at zoom 1 is 1080 wide. Two fighters stand at x −300 and 300 with zoom 0.9-1.
 - **actors**: `id` (`"you"` is the viewer), `at`, `to` + `moveOnWord`, `face` −1..1, `back`, `scale` / `scaleTo`, `clip` + `clips`, `expr` + `exprs`, `hold`, `talk` (lips follow the line), `showOnWord` / `hideOnWord` (as smoke), `silhouette`, `front`, `rot`, `mount: "horse"`.
 - **cam**: `at` (the point in the middle), `to`, `zoom`, `zoomTo`, `rot`, `shake`; `cuts: [{ "word": 3, "cam": {...} }]` for a new angle inside the shot.
+- **fx**: `at`, `to`, `word` (−1 = already there), `until` (the word it goes away on), `size`, `count`, `color`, `front` (before the actors), `back` (behind them).
+- **clear**: `true` leaves out the blurred plants in front of the camera. Use it when they hide somebody.
 
 | Field | Values |
 |---|---|
 | scene | room, village, bamboo, graveyard, castle, forest, sea, sky, mirror, void |
 | look | night, blood, fire, dawn, candle, storm |
-| clip | idle, walk, run, point, raise, claws, swing, throw, guard, hurt, fall, sit, eat, scared, laugh, fly, pull, bow, ride, arms |
+| clip | idle, walk, run, point, raise, claws, swing, throw, guard, hurt, fall, sit, eat, scared, laugh, fly, pull, bow, ride, arms, stiff (arms straight ahead), hop (a hopping vampire) |
 | expr | calm, smile, grin, angry, snarl, shout, scared, sad, smug, sleep |
-| fx | fire, mist, bats, embers, ash, rain, bolt, slash, hit, ring, dust, speed, rays, stakes, shatter, water, flash, dark, eyes, quake, giantbat, horse, rice, grove, door, sparkle |
+| fx | fire, mist, bats, embers, ash, rain, bolt, slash, hit, ring, dust, speed, rays, stakes, shatter, water, flash, dark, eyes, quake, giantbat, horse, rice, grove, door, sparkle, hill (a mountain rises), thorns (a cage of thorny branches), rooster (`to` = where it looks), slit (the picture through a gap in a door) |
+| fx: things | gate, ball, peach, bag, bed, sun, paddy, bundle, lute, notes, arrow, cloud, elephant, branch, orb |
 | hold | none, staff, hammer, scythe, spear, sword, axe, club, kanabo, bow, trident, fan, keris, saber, sickle, whip, bolt, bamboo, ironrod, brokenrod, sack, bell, broom, book, torch, stake, skull, lantern, cane, ricepot |
-| sfx | knock, wheel, doorbreak, fire, bats, slash, clang, snap, quake, heart, magic, rise, impact, gallop, ghost, stake |
+| sfx | knock, wheel, doorbreak, fire, bats, slash, clang, snap, quake, heart, magic, rise, impact, gallop, ghost, stake, rooster, bark |
 | music | duel/eerie.mp3 (16 s loop), duel/battle.mp3 (32 s loop) |
 
 The sounds are synthesised in code for this skill, with no third-party samples.
+
+## Things
+
+| fx | What it is |
+|---|---|
+| gate | a village gate to stand under. Give it `back` |
+| hill + `to` | a mountain that is already there and moves away, or falls from the sky |
+| ball, bundle, elephant, cloud | with `to` they roll, fly or charge there. `bundle` with `count` 1 = one thorny stick |
+| bag | a sack that wobbles; `color` = eyes shining through, `count` = how many |
+| bed | pillow on the left. Somebody in bed: `bed` with `back`, the actor at [330, −140] with `rot` −90, then `bed` with `front`, `count` 0 and a `color` = the blanket alone |
+| orb | a light in the dark, `count` = how many |
+| grain, bowl | a handful of rice falls to the ground (feed the rooster), a bowl of water to hold out (`front`) |
+| paddy, sun, branch | rice in front of the camera (`front`), the rising sun (`back`), a branch to sit on (`back`) |
+| lute, notes, arrow | music from `at` to `to`; an arrow that is gone after 0.3 s |
+
+A character of your own goes into `cast`: `"thread": "#e0182c"` draws a line around the neck, `"scarf": "#2f7f8a"` a scarf, `"arms": { "scars": "#c03a2a" }` scratches, `"beast": { "chipped": true }` breaks off one ear, `"head": { "shape": "none" }` with `"eyes": { "count": 0 }` is a body without a head.
+
+## Teams: 2 against 2, 3 against 3, 4 against 4
+
+Add `team` and the opening wheel becomes reels that stop one after the other. The line-up on top of the picture replaces the board. A full example: `template/story.team.json` (three against three, in Vietnamese).
+
+```jsonc
+"hunter": "krasue", "guardian": "sontinh",                 // the leaders
+"team": { "hunters": ["krasue", "jiangshi", "babi"], "guardians": ["sontinh", "choda", "thachsanh"], "from": 7, "to": 26 },  // shots with the line-up on top
+```
+
+| In a shot | What it does |
+|---|---|
+| `"versus": ["krasue", "sontinh"]` | a full-screen card, this hunter against this guardian. Needs only `text` and `sfx` |
+| `"pair": ["krasue", "sontinh"]` | the two who fight now are lit in the line-up |
+| `"out": [{ "id": "krasue", "word": 4 }]` | this one is beaten on that word: crossed out from here on. Hide the actor on the same word (`hideOnWord`) |
+| actor `"id": "@hunters"` / `"@guardians"` | everybody of that team who is still in, side by side. `gap` = distance (300; use 430-460 with zoom 0.72 to fill the picture) |
+
+Put at most one pair in a close shot, and the whole team only in wide shots (zoom 0.65-0.8).
 
 ## Your own character
 

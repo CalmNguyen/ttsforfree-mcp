@@ -1,7 +1,7 @@
 # Horror animation skill: monster vs guardian
 
-A free Claude skill that makes **narrated 2D horror Shorts**: a wheel picks who hunts you and who saves you, the guardian
-almost loses, then finds the monster's one weakness. Claude writes the fight,
+A free Claude skill that makes **narrated 2D horror Shorts**: two wheels pick who hunts you and who saves you, a storyteller
+tells in a few calm lines how you got into trouble, the guardian almost loses, then finds the monster's one weakness. Claude writes the fight,
 [TTSForFree](https://ttsforfree.com/en/horror-animation-maker/?utm_source=github&utm_medium=readme&utm_campaign=monster-vs-guardian)
 reads it in 100+ languages, and Remotion renders the MP4 on your own computer. No GPU needed.
 
@@ -10,10 +10,12 @@ reads it in 100+ languages, and Remotion renders the MP4 on your own computer. N
 Watch the sample film and browse the characters by region:
 [ttsforfree.com/en/horror-animation-maker](https://ttsforfree.com/en/horror-animation-maker/?utm_source=github&utm_medium=readme&utm_campaign=monster-vs-guardian)
 
-- Vertical 9:16, 60 to 90 seconds
+- Vertical 9:16, 60 to 100 seconds
+- One against one, or teams up to four against four
 - 180 characters (120 hunters, 60 guardians) from folklore, myth and old novels of 70 countries and regions
 - Or describe your own monster: Claude builds it from the same parts
-- 10 places, 26 effects, 16 sound effects and 2 music loops, all made in code
+- Story cards for 36 characters: whom they come for, how you notice them, what they say, and what is tale or invented here
+- 10 places, 47 effects, 18 sound effects and 2 music loops, all made in code
 - Cartoon scares, no blood
 
 ## Install
@@ -57,8 +59,8 @@ Stills, drafts and re-renders cost nothing.
 
 - [`skills/monster-vs-guardian/SKILL.md`](skills/monster-vs-guardian/SKILL.md): the workflow Claude follows
 - [`skills/monster-vs-guardian/references/characters.md`](skills/monster-vs-guardian/references/characters.md): all characters with country, rule and weakness
-- [`skills/monster-vs-guardian/references/`](skills/monster-vs-guardian/references): script format, shot schema, voices
-- [`skills/monster-vs-guardian/template/`](skills/monster-vs-guardian/template): the Remotion engine and the script of the sample film
+- [`skills/monster-vs-guardian/references/`](skills/monster-vs-guardian/references): script format, story cards, shot schema, voices
+- [`skills/monster-vs-guardian/template/`](skills/monster-vs-guardian/template): the Remotion engine, the script of the sample film and a three-against-three example in Vietnamese
 
 The notes on each legend come from popular tellings, which differ from place to place. Corrections are welcome as issues.
 You may use the characters, sounds and music in your own videos.

@@ -181,7 +181,7 @@ function head(c: C, n: P, d: CharacterDef, q: Draw) {
   const H = d.head ?? {}, w = H.w ?? 1, h = H.h ?? 1, f = q.back ? 0 : clamp(q.face, -1, 1) * 24, R = 88 * w, V = 102 * h, hr = d.hair, shape = H.shape ?? "round", T = q.t;
   c.save(); c.translate(n.x, n.y); c.rotate(rad(q.pose.lean * 0.35 + q.pose.head)); c.translate(0, -V * 0.86);
   const hc = hr?.color ?? "#222", beast = ANIMALS.includes(shape) && shape !== "wolf" && shape !== "jackal";
-  if (shape === "none") { flame(c, 0, V * 0.86, 62, 190, T, d.eyes.color); c.restore(); return; }
+  if (shape === "none") { if (d.eyes.count !== 0) flame(c, 0, V * 0.86, 62, 190, T, d.eyes.color); c.restore(); return; }
   if (hr?.style === "snakes") for (let i = -4; i <= 4; i++) { const a = rad(i * 25 - 90), pts: P[] = []; for (let k = 0; k <= 5; k++) { const l = R * 0.7 + k * 24, w2 = Math.sin(T * 4 + i * 1.3 + k * 0.9) * k * 5; pts.push({ x: Math.cos(a) * l - Math.sin(a) * w2, y: Math.sin(a) * l * 1.08 + Math.cos(a) * w2 }); } limb(c, pts, 20, hc, 6); const e = pts[5]; ink(c, ell(e.x, e.y, 19, 16), light(hc, 0.12), { lw: 6 }); c.fillStyle = "#ffe14a"; c.fill(ell(e.x - 6, e.y - 3, 4, 4)); c.fill(ell(e.x + 6, e.y - 3, 4, 4)); }
   if (hr?.style === "flame") flame(c, 0, -V * 0.1, R * 1.25, V * 2.5, T, hc);
   if (hr?.style === "afro") ink(c, blob(Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * 6.283; return [Math.cos(a) * (R + 40 + (i % 2) * 12), Math.sin(a) * (V + 34 + (i % 2) * 12) - 20]; })), hc);
@@ -195,7 +195,7 @@ function head(c: C, n: P, d: CharacterDef, q: Draw) {
   if (d.hat?.style === "nemes") { ink(c, blob([[-R - 26, -30], [0, -V - 26], [R + 26, -30], [R + 60, 120], [R - 10, 150], [-R + 10, 150], [-R - 60, 120]]), d.hat.color); c.strokeStyle = d.hat.color2!; c.lineWidth = 14; for (const k of [-1, 1]) for (const y of [20, 56, 92]) { c.beginPath(); c.moveTo(k * (R + 2), y); c.lineTo(k * (R + 36 + y * 0.12), y + 6); c.stroke(); } }
   if (d.hat?.style === "hood") ink(c, blob([[-R - 34, 20], [-R - 6, -V - 10], [q.back ? 0 : -f, -V - 62], [R + 6, -V - 10], [R + 34, 20], [R + 40, 130], [-R - 40, 130]]), d.hat.color);
   // skull and ears
-  if (shape === "wolf" || shape === "jackal") for (const k of [-1, 1]) { const tall = shape === "jackal" ? 150 : 84; ink(c, poly([[k * 26 + f * 0.4, -V + 30], [k * (R - 4) + f * 0.4, -V + 62], [k * (R - 4) + f * 0.4, -V - tall]]), d.skin); c.fillStyle = shape === "jackal" ? "#8a5a34" : "#c78f97"; c.fill(poly([[k * 44 + f * 0.4, -V + 34], [k * (R - 18) + f * 0.4, -V + 48], [k * (R - 13) + f * 0.4, -V - tall * 0.62]])); }
+  if (shape === "wolf" || shape === "jackal") for (const k of [-1, 1]) { if (d.beast?.chipped && k > 0) { ink(c, poly([[k * 26 + f * 0.4, -V + 30], [k * (R - 4) + f * 0.4, -V + 62], [k * (R - 12) + f * 0.4, -V + 14], [k * 60 + f * 0.4, -V + 22], [k * 44 + f * 0.4, -V + 4]]), d.skin); continue; } const tall = shape === "jackal" ? 150 : 84; ink(c, poly([[k * 26 + f * 0.4, -V + 30], [k * (R - 4) + f * 0.4, -V + 62], [k * (R - 4) + f * 0.4, -V - tall]]), d.skin); c.fillStyle = shape === "jackal" ? "#8a5a34" : "#c78f97"; c.fill(poly([[k * 44 + f * 0.4, -V + 34], [k * (R - 18) + f * 0.4, -V + 48], [k * (R - 13) + f * 0.4, -V - tall * 0.62]])); }
   else if (shape === "round" || shape === "long" || shape === "monkey") for (const k of [-1, 1]) if (hr?.style !== "wet" && d.hat?.style !== "nemes") { const p = shape === "long" ? poly([[k * (R - 14), -14], [k * (R + 42), -56], [k * (R - 6), 34]]) : ell(k * (R + 2) - f * 0.3, 8, 19, 25); ink(c, p, d.skin, { lw: 7, sx: -8 }); }
   if (shape === "monkey") ink(c, blob([[-R - 14, -V * 0.6], [0, -V - 26], [R + 14, -V * 0.6], [R + 16, 30], [R * 0.7, V + 4], [-R * 0.7, V + 4], [-R - 16, 30]]), hc);
   const lay = beast && !q.back ? animal(c, d, q, f, R, V) : null; if (shape === "pumpkin") pumpkin(c, d, q, f, R, V);
@@ -312,6 +312,7 @@ export function puppet(c: C, d: CharacterDef, q: Draw) {
     const e = step(s, a[0], UP), h = step(e, a[1], LOW);
     if (held && hold !== "none") weapon(c, hold, step(h, a[1], 18), hold === "ricepot" || hold === "lantern" ? 0 : Math.abs(a[1]) < 60 && Math.abs(a[0]) < 60 ? (q.face < 0 ? -7 : 7) : 180 - a[1] - (q.face < 0 ? -1 : 1) * (Math.abs(a[1]) > 120 && Math.abs(a[1]) < 200 ? 34 : 0), q.t);
     limb(c, [s, e, h], thick, armColor);
+    if (d.arms?.scars) for (let i = 0; i < 4; i++) { const m = step(e, a[1], 22 + i * 26), g = i % 2 ? -1 : 1, u = a[1] + 90; const p0 = step(m, u + g * 24, thick * 0.3), p1 = step(m, u + 180 + g * 24, thick * 0.3); c.strokeStyle = d.arms.scars; c.lineWidth = 7; c.lineCap = "round"; c.beginPath(); c.moveTo(p0.x, p0.y); c.lineTo(p1.x, p1.y); c.stroke(); }
     if (d.body.style === "armor") { ink(c, ell(s.x, s.y + 2, thick * 0.86, thick * 0.74), d.body.color, { lw: 7 }); const m = { x: (e.x + h.x) / 2, y: (e.y + h.y) / 2 }; limb(c, [m, h], thick + 4, d.body.color2 ?? d.body.color, 7); }
     if (d.body.style === "coat") limb(c, [step(e, a[1], LOW - 16), h], thick + 2, d.body.color2 ?? "#fff", 6);
     if (d.body.style === "straw") for (const k of [-1, 0, 1]) { const z = step(h, a[1] + k * 24, 42); limb(c, [h, z], 9, d.body.color2!, 4); }
@@ -346,6 +347,8 @@ export function puppet(c: C, d: CharacterDef, q: Draw) {
     if (d.beads) for (let i = -4; i <= 4; i++) ink(c, ell(base.x + i * 17, base.y + 44 - i * i * 2.4, 11, 11), d.beads, { lw: 4, sx: -4 });
     if (d.cape?.collar) ink(c, blob([[neck.x - w * 0.72, neck.y + 40], [neck.x - 128, neck.y - 96], [neck.x - 62, neck.y - 44], [neck.x + 62, neck.y - 44], [neck.x + 128, neck.y - 96], [neck.x + w * 0.72, neck.y + 40]]), q.back ? d.cape.color : d.cape.inner);
     const top = { x: neck.x, y: neck.y - 12 }; head(c, top, d, q);
+    if (d.thread) { c.strokeStyle = d.thread; c.lineWidth = 11; c.lineCap = "round"; c.beginPath(); c.moveTo(neck.x - 28, neck.y + 6); c.quadraticCurveTo(neck.x, neck.y + 24, neck.x + 28, neck.y + 6); c.stroke(); }
+    if (d.scarf) { const e = near ? -1 : 1; ink(c, blob([[neck.x + e * 14, neck.y + 22], [neck.x + e * 62, neck.y + 30], [neck.x + e * 72, neck.y + 150], [neck.x + e * 26, neck.y + 146]]), d.scarf, { lw: 7 }); ink(c, ell(neck.x, neck.y + 26, 74, 30), d.scarf, { lw: 7 }); ink(c, ell(neck.x, neck.y + 2, 66, 26), light(d.scarf, 0.12), { lw: 7 }); }
     if (d.cape && !q.back && !d.cape.collar) ink(c, blob([[base.x - w * 0.8, base.y + 30], [base.x - 34, base.y - 6], [base.x + 34, base.y - 6], [base.x + w * 0.8, base.y + 30], [base.x, base.y + 56]]), d.cape.color, { lw: 7 });
     if (!wrapped) { if (near) arm(sR, p.aR, true); else arm(sL, p.aL, true); }
     if (d.shield && !q.back) { const a = near ? p.aL : p.aR, e = step(near ? sL : sR, a[0], UP), h = step(e, a[1], LOW); ink(c, ell(h.x, h.y - 8, 84, 92), d.shield); c.strokeStyle = light(d.shield, 0.35); c.lineWidth = 8; c.stroke(ell(h.x, h.y - 8, 62, 70)); ink(c, ell(h.x, h.y - 8, 20, 20), light(d.shield, 0.4), { lw: 6 }); }
