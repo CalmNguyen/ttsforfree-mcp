@@ -1,0 +1,23 @@
+{
+ "title": "Scene showcase",
+ "lang": "en",
+ "voice": "Marcus – Documentary Narrator Gemini (Documentary Narrator)",
+ "gap": 0.45,
+ "sections": [
+  { "text": "Imagine you live in a sovereign country, free to choose your leaders and your future.",
+    "overlay": { "kind": "crowd", "words": ["Sovereignty", "Choice", "Future"] } },
+  { "text": "But what happens when a neighbour refuses to accept those choices?",
+    "map": { "focus": [40, 52], "zoom": 2.3, "colors": { "804": "flag:ua", "643": "flag:ru" },
+             "arcs": [{ "from": [40, 55], "to": [32, 49.5], "kind": "move", "color": "red" }],
+             "labels": [{ "at": [31.4, 47.6], "text": "UKRAINE" }, { "at": [52, 60], "text": "RUSSIA", "size": 36 }] } },
+  { "text": "On 21 February 2022, the Kremlin signed decrees recognising two separatist regions.",
+    "chip": "21.02.2022",
+    "overlay": { "kind": "document", "date": "Moscow, 21/02/2022", "title": "Decree on recognition", "lines": ["Signed 21/02/2022", "Ratified by the State Duma on 22/02/2022"], "stamp": "SIGNED" } },
+  { "text": "In 2019, a presidential election ended with a peaceful transfer of power.",
+    "chip": "2019",
+    "overlay": { "kind": "newspaper", "headline": "ZELENSKY WINS THE PRESIDENCY", "mark": "ZELENSKY", "big": "73%", "date": "22/04/2019", "sub": "A peaceful transfer of power" } },
+  { "text": "Weeks before the war, European leaders flew to Moscow to try to stop it.",
+    "chip": "02.2022",
+    "overlay": { "kind": "table", "label": "The Kremlin, February 2022", "sub": "Macron (7 Feb) and Scholz (15 Feb) meet Putin" } }
+ ]
+}

@@ -1,0 +1,571 @@
+{
+ "title": "How Did the Cold War End?",
+ "lang": "en",
+ "voice": "Marcus – Documentary Narrator Gemini (Documentary Narrator)",
+ "sections": [
+  {
+   "text": "For more than four decades, the world was split between two superpowers, armed with enough nuclear weapons to destroy each other many times over. Then, in barely three years, it was over, without a single shot fired between them. How did it happen?",
+   "map": {
+    "focus": [
+     40,
+     50
+    ],
+    "zoom": 1.4,
+    "colors": {
+     "@USSR": "red",
+     "@NATO1997": "navy"
+    }
+   },
+   "overlay": {
+    "kind": "title",
+    "kicker": "EXPLAINED",
+    "text": "How Did the Cold War End?",
+    "sub": "From the Berlin Wall to the end of the Soviet Union"
+   }
+  },
+  {
+   "text": "By the early 1980s, Europe was divided by the Iron Curtain. On one side stood NATO, led by the United States. On the other, the Soviet Union and its Warsaw Pact allies. Germany itself was split in two.",
+   "chip": "1980s",
+   "map": {
+    "focus": [
+     20,
+     50
+    ],
+    "zoom": 2.4,
+    "colors": {
+     "@USSR": "red",
+     "@WARSAW": "#8f1d22",
+     "@NATO1997": "navy",
+     "276": "purple"
+    },
+    "labels": [
+     {
+      "at": [
+       2,
+       46
+      ],
+      "text": "NATO",
+      "color": "blue",
+      "size": 40
+     },
+     {
+      "at": [
+       45,
+       55
+      ],
+      "text": "SOVIET UNION",
+      "color": "red",
+      "size": 36
+     },
+     {
+      "at": [
+       22,
+       49.5
+      ],
+      "text": "WARSAW PACT",
+      "color": "red"
+     },
+     {
+      "at": [
+       10.3,
+       51.2
+      ],
+      "text": "DIVIDED GERMANY",
+      "color": "purple",
+      "size": 24
+     }
+    ]
+   }
+  },
+  {
+   "text": "The arms race peaked in 1986, with around seventy thousand nuclear warheads worldwide. Meanwhile, the Soviet economy was stagnating, oil prices collapsed, and a costly war in Afghanistan dragged on into its seventh year.",
+   "chip": "1986",
+   "overlay": {
+    "kind": "stats",
+    "title": "A superpower under strain",
+    "items": [
+     {
+      "value": "~70,000",
+      "label": "nuclear warheads worldwide at the 1986 peak",
+      "color": "red"
+     },
+     {
+      "value": "1979",
+      "label": "Soviet war in Afghanistan begins",
+      "color": "gold"
+     },
+     {
+      "value": "1986",
+      "label": "oil price collapse hits Soviet revenues",
+      "color": "gold"
+     }
+    ],
+    "note": "Warhead estimate: Federation of American Scientists"
+   }
+  },
+  {
+   "text": "In March 1985, a new leader took over in Moscow: Mikhail Gorbachev, just fifty four years old. He launched two reforms. Glasnost, meaning openness, loosened censorship. Perestroika, meaning restructuring, tried to revive the failing economy.",
+   "chip": "1985",
+   "overlay": {
+    "kind": "cards",
+    "title": "Mikhail Gorbachev's reforms",
+    "items": [
+     {
+      "head": "Glasnost",
+      "body": "Openness: less censorship, more public debate",
+      "color": "gold"
+     },
+     {
+      "head": "Perestroika",
+      "body": "Restructuring: an attempt to revive the economy",
+      "color": "blue"
+     }
+    ]
+   }
+  },
+  {
+   "text": "He also reached out to the United States. Ronald Reagan, who had once called the Soviet Union an evil empire, met Gorbachev in Geneva in 1985 and in Reykjavik in 1986. In December 1987, in Washington, they signed the INF Treaty, which eliminated an entire class of nuclear missiles.",
+   "chip": "1985 – 1987",
+   "map": {
+    "focus": [
+     -25,
+     50
+    ],
+    "zoom": 2.0,
+    "colors": {
+     "@USSR": "red",
+     "840": "navy"
+    },
+    "pins": [
+     {
+      "at": [
+       6.14,
+       46.2
+      ],
+      "text": "Geneva 1985"
+     },
+     {
+      "at": [
+       -21.9,
+       64.15
+      ],
+      "text": "Reykjavik 1986"
+     },
+     {
+      "at": [
+       -77.04,
+       38.9
+      ],
+      "text": "Washington 1987",
+      "left": true
+     }
+    ],
+    "arcs": [
+     {
+      "from": [
+       37.6,
+       55.75
+      ],
+      "to": [
+       6.14,
+       46.2
+      ],
+      "kind": "link"
+     },
+     {
+      "from": [
+       37.6,
+       55.75
+      ],
+      "to": [
+       -21.9,
+       64.15
+      ],
+      "kind": "link"
+     },
+     {
+      "from": [
+       37.6,
+       55.75
+      ],
+      "to": [
+       -77.04,
+       38.9
+      ],
+      "kind": "link"
+     }
+    ]
+   }
+  },
+  {
+   "text": "In June 1987, standing in front of the Berlin Wall, Reagan issued a famous challenge.",
+   "chip": "JUNE 1987",
+   "overlay": {
+    "kind": "quote",
+    "text": "Mr. Gorbachev, tear down this wall!",
+    "by": "Ronald Reagan, Berlin, 12 June 1987"
+   }
+  },
+  {
+   "text": "In December 1988, Gorbachev went to the United Nations. He announced that the Soviet Union would cut its armed forces by half a million troops, and said every nation must be free to choose its own path. Two months later, the last Soviet soldiers left Afghanistan.",
+   "chip": "1988 – 1989",
+   "map": {
+    "focus": [
+     64,
+     38
+    ],
+    "zoom": 4,
+    "colors": {
+     "@USSR": "red",
+     "004": "orange"
+    },
+    "pins": [
+     {
+      "at": [
+       69.2,
+       34.5
+      ],
+      "text": "Kabul"
+     }
+    ],
+    "labels": [
+     {
+      "at": [
+       65.5,
+       33
+      ],
+      "text": "AFGHANISTAN",
+      "color": "orange"
+     }
+    ]
+   },
+   "overlay": {
+    "kind": "headline",
+    "text": "\"FREEDOM OF CHOICE\"",
+    "sub": "Gorbachev at the United Nations, December 1988",
+    "color": "gold"
+   }
+  },
+  {
+   "text": "Eastern Europe took him at his word. In June 1989, Poland held partly free elections. The opposition movement Solidarity won ninety nine of the one hundred seats in the new Senate.",
+   "chip": "JUNE 1989",
+   "map": {
+    "focus": [
+     19,
+     51.5
+    ],
+    "zoom": 5,
+    "colors": {
+     "@USSR": "red",
+     "@WARSAW": "#8f1d22",
+     "616": "gold"
+    },
+    "pins": [
+     {
+      "at": [
+       21.01,
+       52.23
+      ],
+      "text": "Warsaw"
+     }
+    ],
+    "labels": [
+     {
+      "at": [
+       19.4,
+       51.0
+      ],
+      "text": "POLAND",
+      "color": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "text": "That summer, Hungary opened its border with Austria. Thousands of East Germans used the gap in the Iron Curtain to escape to the West.",
+   "chip": "SUMMER 1989",
+   "map": {
+    "focus": [
+     16,
+     48.5
+    ],
+    "zoom": 6.5,
+    "colors": {
+     "348": "gold",
+     "040": "navy",
+     "@WARSAW": "#8f1d22"
+    },
+    "arcs": [
+     {
+      "from": [
+       13.4,
+       52.0
+      ],
+      "to": [
+       16.6,
+       47.7
+      ],
+      "kind": "move",
+      "color": "gold"
+     },
+     {
+      "from": [
+       16.6,
+       47.7
+      ],
+      "to": [
+       16.37,
+       48.21
+      ],
+      "kind": "move",
+      "color": "gold"
+     }
+    ],
+    "labels": [
+     {
+      "at": [
+       19.2,
+       47.1
+      ],
+      "text": "HUNGARY",
+      "color": "gold"
+     },
+     {
+      "at": [
+       14.2,
+       47.5
+      ],
+      "text": "AUSTRIA",
+      "color": "blue"
+     }
+    ]
+   }
+  },
+  {
+   "text": "On the night of the 9th of November 1989, after a confused announcement about new travel rules, crowds surged to the border crossings in Berlin. The guards opened the gates. The Berlin Wall had fallen.",
+   "chip": "9 NOV 1989",
+   "map": {
+    "focus": [
+     13.4,
+     52.52
+    ],
+    "zoom": 14,
+    "colors": {
+     "276": "purple"
+    },
+    "pins": [
+     {
+      "at": [
+       13.4,
+       52.52
+      ],
+      "text": "Berlin",
+      "color": "gold"
+     }
+    ]
+   },
+   "overlay": {
+    "kind": "headline",
+    "text": "THE WALL FALLS",
+    "color": "gold"
+   }
+  },
+  {
+   "text": "Within weeks, communist rule collapsed in Bulgaria and in Czechoslovakia, where the peaceful Velvet Revolution brought the dissident playwright Vaclav Havel to power. In Romania, the revolution turned violent, and its dictator Nicolae Ceausescu was executed. Crucially, this time, Moscow did not send in the tanks.",
+   "chip": "1989",
+   "overlay": {
+    "kind": "timeline",
+    "title": "The revolutions of 1989",
+    "events": [
+     {
+      "year": "JUN",
+      "label": "Poland: Solidarity wins",
+      "color": "gold"
+     },
+     {
+      "year": "NOV 9",
+      "label": "Berlin Wall falls",
+      "color": "gold"
+     },
+     {
+      "year": "NOV 10",
+      "label": "Bulgaria: leader ousted",
+      "color": "gold"
+     },
+     {
+      "year": "NOV–DEC",
+      "label": "Czechoslovakia: Velvet Revolution",
+      "color": "gold"
+     },
+     {
+      "year": "DEC",
+      "label": "Romania: violent revolution",
+      "color": "red"
+     }
+    ]
+   }
+  },
+  {
+   "text": "At a summit in Malta in December 1989, Gorbachev and President George H. W. Bush signaled the end of the confrontation. And on the 3rd of October 1990, Germany was reunified, as a member of NATO.",
+   "chip": "1990",
+   "map": {
+    "focus": [
+     12,
+     51
+    ],
+    "zoom": 5,
+    "colors": {
+     "276": "gold",
+     "@USSR": "red"
+    },
+    "pins": [
+     {
+      "at": [
+       14.5,
+       35.9
+      ],
+      "text": "Malta summit, Dec 1989"
+     }
+    ],
+    "labels": [
+     {
+      "at": [
+       10.3,
+       51.2
+      ],
+      "text": "GERMANY REUNIFIED",
+      "color": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "text": "In July 1991, the Warsaw Pact was formally dissolved. A month later, hardliners in Moscow tried to overthrow Gorbachev. The coup collapsed within three days, as crowds rallied by Boris Yeltsin, the elected president of Russia, stood up to the tanks.",
+   "chip": "AUGUST 1991",
+   "map": {
+    "focus": [
+     37.6,
+     55.75
+    ],
+    "zoom": 6,
+    "colors": {
+     "@USSR": "red"
+    },
+    "pins": [
+     {
+      "at": [
+       37.6,
+       55.75
+      ],
+      "text": "Moscow",
+      "color": "gold"
+     }
+    ]
+   },
+   "overlay": {
+    "kind": "headline",
+    "text": "THE AUGUST COUP FAILS",
+    "sub": "Hardliners against Gorbachev · Yeltsin rallies the crowds",
+    "color": "red"
+   }
+  },
+  {
+   "text": "One by one, the Soviet republics declared independence. On the 8th of December, the leaders of Russia, Ukraine and Belarus declared that the Soviet Union no longer existed. On Christmas Day 1991, Gorbachev resigned, and the Soviet flag was lowered over the Kremlin for the last time.",
+   "chip": "DECEMBER 1991",
+   "map": {
+    "focus": [
+     62,
+     54
+    ],
+    "zoom": 1.8,
+    "colors": {
+     "643": "red",
+     "804": "ua",
+     "112": "teal",
+     "498": "purple",
+     "233": "sky",
+     "428": "rose",
+     "440": "gold",
+     "268": "orange",
+     "051": "blue",
+     "031": "green",
+     "398": "#b45309",
+     "860": "#0e7490",
+     "795": "#65a30d",
+     "417": "#be185d",
+     "762": "#7c2d12"
+    },
+    "labels": [
+     {
+      "at": [
+       90,
+       62
+      ],
+      "text": "15 INDEPENDENT COUNTRIES",
+      "color": "gold",
+      "size": 36
+     }
+    ]
+   }
+  },
+  {
+   "text": "So who ended the Cold War? Historians still argue. Some credit Reagan's pressure and the arms race. Others credit Gorbachev's decision not to use force. Many point to the failure of the Soviet economy, and to the millions of ordinary people in Eastern Europe who took to the streets.",
+   "overlay": {
+    "kind": "cards",
+    "title": "Who ended the Cold War?",
+    "items": [
+     {
+      "head": "Pressure",
+      "body": "Reagan's arms build-up and diplomacy",
+      "color": "blue"
+     },
+     {
+      "head": "Reform",
+      "body": "Gorbachev chose not to use force",
+      "color": "gold"
+     },
+     {
+      "head": "Economics",
+      "body": "A Soviet system that could no longer compete",
+      "color": "orange"
+     },
+     {
+      "head": "People power",
+      "body": "Millions on the streets of Eastern Europe",
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "text": "The end of the Cold War cut the world's nuclear arsenals dramatically, to around twelve thousand warheads today. But the questions it left unanswered, about NATO, about Russia, and about the borders of Europe, are still shaping the world we live in.",
+   "chip": "",
+   "overlay": {
+    "kind": "stats",
+    "title": "After the Cold War",
+    "items": [
+     {
+      "value": "~70,000",
+      "label": "nuclear warheads in 1986",
+      "color": "red"
+     },
+     {
+      "value": "~12,000",
+      "label": "nuclear warheads today",
+      "color": "gold"
+     }
+    ],
+    "note": "Estimates: Federation of American Scientists"
+   }
+  },
+  {
+   "text": "The Cold War ended not with a battle, but with reform from above, revolution from below, and a superpower that chose to let go.",
+   "chip": "",
+   "overlay": {
+    "kind": "end",
+    "text": "How did the Cold War end?",
+    "sub": "Reform from above, revolution from below, and a superpower that let go"
+   }
+  }
+ ]
+}
