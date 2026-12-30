@@ -1,0 +1,28 @@
+{
+  "name": "map-explainer",
+  "private": true,
+  "type": "module",
+  "description": "Animated map explainer videos (history, geopolitics, news) rendered with Remotion and narrated with TTSForFree voices.",
+  "scripts": {
+    "postinstall": "node tools/build-map.mjs",
+    "studio": "remotion studio src/index.ts",
+    "voice": "node tools/voice.mjs",
+    "build": "node tools/build-story.mjs",
+    "render": "remotion render src/index.ts Explainer"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.519",
+    "d3-geo": "3.1.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.519",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "3.1.0",
+    "@types/react": "18.3.12",
+    "@types/topojson-client": "3.1.5",
+    "typescript": "5.6.3"
+  }
+}

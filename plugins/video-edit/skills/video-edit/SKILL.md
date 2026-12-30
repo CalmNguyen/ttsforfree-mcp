@@ -18,6 +18,30 @@ The original file is never overwritten; everything goes to `out/`.
 - **Editing**: Node 18+ and ffmpeg/ffprobe in a folder you can run commands in (Claude Code, or Claude Desktop with a local folder). Run the scripts from this skill's folder or copy `scripts/` next to the video. Loaded from the TTSForFree connector (Skills over MCP)? Read every file in `scripts/` and save it unchanged into a `scripts/` folder next to the video first (all scripts need `lib.mjs`).
 - **No command line** (claude.ai chat): do the thinking parts (cut list, subtitles, titles, Shorts picks) and hand them over for CapCut or the TTSForFree browser tools. Chat uploads are limited to about 30 MB, so never ask for the video itself there: work from the SRT. See `references/no-app.md`.
 
+## Check the environment first
+
+Do this before asking for files, so the user does not approve work that cannot be finished. Where you can run commands:
+
+```bash
+node -v; ffmpeg -version | head -1; nproc
+for u in https://cdn.ttsforfree.com https://api.ttsforfree.com; do curl -sS -o /dev/null -m 10 -w "$u %{http_code}\n" "$u"; done
+```
+
+Any code from 200 to 499 means the site is reachable (404 is normal here). `000`, "Could not resolve host" or a tunnel / proxy 403 means this environment blocks it. The skill needs `ttsforfree.com`, `*.ttsforfree.com` (voices, files), `*.r2.cloudflarestorage.com` (uploads).
+
+**Something blocked? Offer the fix yourself, right away, in the user's language.** Do not wait for them to ask and do not fall back to a silent video or a robot voice.
+
+- **You have a tool that edits this environment** (Claude Code in the cloud, e.g. `update_environment`): say in one sentence which domains are missing and why, then call it with only the exact hosts that failed (`cdn.ttsforfree.com`, `api.ttsforfree.com`; for an upload, the host in `upload_url`; such tools refuse wildcards). The user only approves the card, then you try again. Once the scripts run, offer once to save the setup (npm packages, ffmpeg) as the environment's setup script, so the next session starts ready.
+- **claude.ai chat, including the free plan** (no such tool, only the user can change it): give these steps. 1) claude.ai → Settings → Capabilities. 2) Turn on "Allow network egress". 3) Under "Additional allowed domains" add, one at a time: `ttsforfree.com`, `*.ttsforfree.com`, `*.r2.cloudflarestorage.com`. 4) Open a **new chat** and paste the message you write for them (idea, style, language and voice already chosen), so nothing has to be repeated. Steps with pictures: https://ttsforfree.com/en/claude-tts-connector/#network-allowlist
+- **Claude Code in the cloud without that tool**: environment menu → Edit → Network access → Allowed domains, same list.
+- **The user's own computer**: nothing to allow. If Node 18+ or ffmpeg is missing, offer the install command for their system.
+
+List the domains by name; do not send people to "All domains" as the first choice, it opens the sandbox to every site. Only if added domains are still blocked in a new chat, mention it with that warning and let them decide.
+
+A Node script fails to connect while `curl` works? Run `export NODE_USE_ENV_PROXY=1` first (Node 22.21+ / 24+).
+
+The user cannot or does not want to change anything: do the thinking parts and follow `references/no-app.md`.
+
 ## Workflow
 
 1. **Ask once** (one question with choices): what the video is for (YouTube, Shorts/TikTok, course, client), what to do (tighten, subtitles, titles/chapters, Shorts, fix a line, CapCut hand-off, narrate a silent video), the subtitle language, and whether to keep the user's voice or replace it with an AI voice.

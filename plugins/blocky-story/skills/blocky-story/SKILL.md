@@ -12,6 +12,32 @@ Idea → story → voice (TTSForFree) → `story.json` → Remotion render. Char
 - **TTSForFree** for the voice: the TTSForFree connector in Claude (`https://api.ttsforfree.com/mcp`, no key needed), or an API key from ttsforfree.com/en/profile (env `TTSFORFREE_API_KEY`).
 - **Rendering**: Node 18+, ffmpeg, a folder you can run commands in (Claude Code, Claude Desktop with a local folder, or the user's terminal). Rendering uses WebGL in one browser tab (`remotion.config.ts` sets concurrency 1: parallel WebGL tabs return garbled frames); on a server without a GPU add `--gl=swangle`. A 65 s story takes about 25 minutes on 4 CPU cores without a GPU; the draft takes about 8. In a chat without code execution, write `story.json` and give the user the commands in step 6.
 
+## Check the environment first
+
+Do this before the script, so the user does not approve work that cannot be rendered. Where you can run commands:
+
+```bash
+node -v; ffmpeg -version | head -1; nproc
+for u in https://cdn.ttsforfree.com https://api.ttsforfree.com https://remotion.media; do curl -sS -o /dev/null -m 10 -w "$u %{http_code}\n" "$u"; done
+```
+
+Any code from 200 to 499 means the site is reachable (404 is normal here). `000`, "Could not resolve host" or a tunnel / proxy 403 means this environment blocks it. The skill needs `ttsforfree.com`, `*.ttsforfree.com` (voices, files), `*.r2.cloudflarestorage.com` (uploads), `remotion.media` (the browser Remotion renders with).
+
+**Something blocked? Offer the fix yourself, right away, in the user's language.** Do not wait for them to ask and do not fall back to a silent video or a robot voice.
+
+- **You have a tool that edits this environment** (Claude Code in the cloud, e.g. `update_environment`): say in one sentence which domains are missing and why, then call it with only the exact hosts that failed (`cdn.ttsforfree.com`, `api.ttsforfree.com`, `remotion.media`; for an upload, the host in `upload_url`; such tools refuse wildcards). The user only approves the card, then you try again. Once a render works, offer once to save the setup (npm packages, ffmpeg) as the environment's setup script, so the next session starts ready.
+- **claude.ai chat, including the free plan** (no such tool, only the user can change it): give these steps. 1) claude.ai → Settings → Capabilities. 2) Turn on "Allow network egress". 3) Under "Additional allowed domains" add, one at a time: `ttsforfree.com`, `*.ttsforfree.com`, `*.r2.cloudflarestorage.com`, `remotion.media`. 4) Open a **new chat** and paste the message you write for them (idea, style, language and voice already chosen), so nothing has to be repeated. Steps with pictures: https://ttsforfree.com/en/claude-tts-connector/#network-allowlist
+- **Claude Code in the cloud without that tool**: environment menu → Edit → Network access → Allowed domains, same list.
+- **The user's own computer**: nothing to allow. If Node 18+ or ffmpeg is missing, offer the install command for their system.
+
+List the domains by name; do not send people to "All domains" as the first choice, it opens the sandbox to every site. Only if added domains are still blocked in a new chat, mention it with that warning and let them decide.
+
+Only `remotion.media` blocked, but a Chromium is installed (`ls /opt/pw-browsers/chromium; which chromium google-chrome`)? No change needed: add `--browser-executable=<path>` to every `npx remotion` command.
+
+A Node script fails to connect while `curl` works? Run `export NODE_USE_ENV_PROXY=1` first (Node 22.21+ / 24+).
+
+The user cannot or does not want to change anything: make the voice through the connector, then hand over the story file, the audio links and the commands to render on their own computer.
+
 ## Pick the style first
 
 If the user has not named a style, ask once before writing the script, and give the render time with each choice:

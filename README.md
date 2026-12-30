@@ -53,8 +53,15 @@ adds a skill that turns an idea into a narrated stick-figure Short (9:16 MP4) re
 people who eat, cry and talk, one acted voice per character, and a free draft before you pay for the voices.
 `claude plugin install monster-vs-guardian@ttsforfree` adds the [horror animation skill](plugins/monster-vs-guardian/README.md):
 a monster hunts you, a guardian saves you, with 180 folklore characters from 70 countries and regions (2D, fast to render).
+`claude plugin install map-explainer@ttsforfree` adds a skill for history, geopolitics and news videos with animated maps (16:9),
+see [ttsforfree.com/en/map-explainer-video](https://ttsforfree.com/en/map-explainer-video/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp).
 `claude plugin install video-edit@ttsforfree` adds the [Claude video editing skill](plugins/video-edit/README.md):
 cut pauses and retakes, subtitles, chapters, Shorts, CapCut hand-off, and narrate a silent screen recording (the cut follows the voice).
+
+The video skills download your voiceover and the browser they render with, so they first check that the environment can
+reach these hosts, and tell you what to allow if it cannot: `ttsforfree.com`, `*.ttsforfree.com`,
+`*.r2.cloudflarestorage.com`, `remotion.media`. How to add them in claude.ai and Claude Code:
+[network allowlist guide](https://ttsforfree.com/en/claude-tts-connector/#network-allowlist).
 
 #### MCP server only
 
@@ -206,13 +213,14 @@ Open an issue in this repository or contact us via [ttsforfree.com/en/contact](h
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Claude Code plugin marketplace (`ttsforfree`) |
 | [`plugins/ttsforfree`](plugins/ttsforfree) | Plugin: MCP connector (`.mcp.json`) + `ttsforfree` skill |
 | [`plugins/stickman-short`](plugins/stickman-short) | Plugin: `stickman-short` skill (Remotion template) |
+| [`plugins/map-explainer`](plugins/map-explainer) | Plugin: `map-explainer` animated map video skill (Remotion template) |
 | [`plugins/video-edit`](plugins/video-edit) | Plugin: `video-edit` Claude video editing skill (ffmpeg + Node scripts), [README](plugins/video-edit/README.md) |
 | [`plugins/blocky-story`](plugins/blocky-story) | Plugin: `blocky-story` Claude 3D animation skill (Three.js + Remotion template), [README](plugins/blocky-story/README.md) |
 | [`plugins/family-story`](plugins/family-story) | Plugin: `family-story` Claude animation skill for 3D family films (Three.js + Remotion template), [README](plugins/family-story/README.md) |
 | [`plugins/monster-vs-guardian`](plugins/monster-vs-guardian) | Plugin: `monster-vs-guardian` horror animation skill (2D canvas + Remotion template), [README](plugins/monster-vs-guardian/README.md) |
 
 The skills are copies of the downloads on ttsforfree.com (`/claude/ttsforfree-skill.zip`,
-`/downloads/stickman-short-skill.zip`, `/downloads/blocky-story-skill.zip`, `/downloads/family-story-skill.zip`, `/downloads/monster-vs-guardian-skill.zip`, `/downloads/video-edit-skill.zip`); update both places together. Check changes with `claude plugin validate .`.
+`/downloads/stickman-short-skill.zip`, `/downloads/map-explainer-skill.zip`, `/downloads/blocky-story-skill.zip`, `/downloads/family-story-skill.zip`, `/downloads/monster-vs-guardian-skill.zip`, `/downloads/video-edit-skill.zip`); update both places together. Check changes with `claude plugin validate .`.
 
 ## Registry metadata
 
