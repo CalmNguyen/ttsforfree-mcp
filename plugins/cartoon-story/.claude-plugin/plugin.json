@@ -1,0 +1,13 @@
+{
+  "name": "cartoon-story",
+  "displayName": "Cartoon Story",
+  "version": "1.0.0",
+  "description": "Make a narrated 2D cartoon film (16:9 and 9:16 MP4) with characters who walk, act and talk with lip sync: 51 people, 11 animals, 12 places, one TTSForFree voice per role, sounds, and a Remotion animation that renders in about 4 minutes per minute of video.",
+  "author": {
+    "name": "TTSForFree",
+    "url": "https://ttsforfree.com/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp"
+  },
+  "homepage": "https://ttsforfree.com/en/cartoon-animation-maker/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp",
+  "repository": "https://github.com/CalmNguyen/ttsforfree-mcp",
+  "keywords": ["video", "cartoon", "youtube", "remotion", "folktale", "2d", "animation", "story", "voiceover", "lip-sync"]
+}
