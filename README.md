@@ -213,6 +213,7 @@ Open an issue in this repository or contact us via [ttsforfree.com/en/contact](h
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Claude Code plugin marketplace (`ttsforfree`) |
 | [`plugins/ttsforfree`](plugins/ttsforfree) | Plugin: MCP connector (`.mcp.json`) + `ttsforfree` skill |
 | [`plugins/stickman-short`](plugins/stickman-short) | Plugin: `stickman-short` skill (Remotion template) |
+| [`plugins/cartoon-story`](plugins/cartoon-story) | Plugin: `cartoon-story` 2D cartoon film skill (2D canvas + Remotion template), [README](plugins/cartoon-story/README.md) |
 | [`plugins/map-explainer`](plugins/map-explainer) | Plugin: `map-explainer` animated map video skill (Remotion template) |
 | [`plugins/video-edit`](plugins/video-edit) | Plugin: `video-edit` Claude video editing skill (ffmpeg + Node scripts), [README](plugins/video-edit/README.md) |
 | [`plugins/blocky-story`](plugins/blocky-story) | Plugin: `blocky-story` Claude 3D animation skill (Three.js + Remotion template), [README](plugins/blocky-story/README.md) |
@@ -220,7 +221,7 @@ Open an issue in this repository or contact us via [ttsforfree.com/en/contact](h
 | [`plugins/monster-vs-guardian`](plugins/monster-vs-guardian) | Plugin: `monster-vs-guardian` horror animation skill (2D canvas + Remotion template), [README](plugins/monster-vs-guardian/README.md) |
 
 The skills are copies of the downloads on ttsforfree.com (`/claude/ttsforfree-skill.zip`,
-`/downloads/stickman-short-skill.zip`, `/downloads/map-explainer-skill.zip`, `/downloads/blocky-story-skill.zip`, `/downloads/family-story-skill.zip`, `/downloads/monster-vs-guardian-skill.zip`, `/downloads/video-edit-skill.zip`); update both places together. Check changes with `claude plugin validate .`.
+`/downloads/stickman-short-skill.zip`, `/downloads/cartoon-story-skill.zip`, `/downloads/map-explainer-skill.zip`, `/downloads/blocky-story-skill.zip`, `/downloads/family-story-skill.zip`, `/downloads/monster-vs-guardian-skill.zip`, `/downloads/video-edit-skill.zip`); update both places together. Check changes with `claude plugin validate .`.
 
 ## Registry metadata
 

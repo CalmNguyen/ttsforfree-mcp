@@ -1,0 +1,21 @@
+{
+  "name": "cartoon-story",
+  "private": true,
+  "description": "2D cartoon stories drawn in code with Remotion, voiced by TTSForFree.",
+  "scripts": {
+    "postinstall": "node scripts/sound.mjs",
+    "check": "node scripts/check.mjs story.json",
+    "studio": "remotion studio src/index.ts"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "6.0.2",
+    "@remotion/cli": "4.0.537",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.537"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}
