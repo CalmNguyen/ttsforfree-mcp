@@ -1,0 +1,24 @@
+{
+  "name": "ghost-story",
+  "displayName": "Ghost Story",
+  "version": "1.0.0",
+  "description": "Make a narrated 2D ghost story film of 1 to 5 minutes (16:9 and 9:16 MP4): a narrator, characters who talk with lip sync, 15 dark places, night sounds and music, TTSForFree voices, and a deck of cards that keeps episodes different. Renders in about 3 minutes per minute of video.",
+  "author": {
+    "name": "TTSForFree",
+    "url": "https://ttsforfree.com/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp"
+  },
+  "homepage": "https://ttsforfree.com/en/ghost-story-video/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp",
+  "repository": "https://github.com/CalmNguyen/ttsforfree-mcp",
+  "keywords": [
+    "video",
+    "ghost-story",
+    "horror",
+    "scary-story",
+    "youtube",
+    "remotion",
+    "folklore",
+    "2d",
+    "animation",
+    "voiceover"
+  ]
+}

@@ -48,6 +48,7 @@ If the user has not named a style, ask once before writing the script, and give 
 | Stick figures (9:16) | `stickman-short` | about 1 min |
 | Animated maps: history, news (16:9) | `map-explainer` | about 3 min |
 | 2D cartoon stories with characters who talk (16:9 or 9:16) | `cartoon-story` | about 4 min |
+| 2D ghost stories: a narrator, dialogue, night sounds (16:9 or 9:16) | `ghost-story` | about 3 min |
 | 2D monster vs guardian fights (9:16) | `monster-vs-guardian` | about 5 min |
 | Blocky 3D characters (9:16 or 16:9) | `blocky-story` | about 25 min, draft about 8 min |
 | The user's own recording: cuts, AI voice, subtitles | `video-edit` | no animation to render |

@@ -1,6 +1,6 @@
 {
   "name": "ttsforfree",
-  "description": "TTSForFree for Claude Code: the TTSForFree MCP connector plus skills for AI voiceovers, podcasts, subtitle dubbing, video editing with AI narration, stickman Shorts, 2D cartoon stories, animated map explainers, blocky 3D story videos, 3D family films and 2D horror fights.",
+  "description": "TTSForFree for Claude Code: the TTSForFree MCP connector plus skills for AI voiceovers, podcasts, subtitle dubbing, video editing with AI narration, stickman Shorts, 2D cartoon stories, ghost stories, animated map explainers, blocky 3D story videos, 3D family films and 2D horror fights.",
   "owner": {
     "name": "TTSForFree",
     "url": "https://ttsforfree.com/?utm_source=github&utm_medium=readme&utm_campaign=ttsforfree-mcp"
@@ -41,6 +41,21 @@
       "tags": [
         "video",
         "cartoon",
+        "remotion",
+        "2d",
+        "animation",
+        "voiceover"
+      ]
+    },
+    {
+      "name": "ghost-story",
+      "source": "./plugins/ghost-story",
+      "description": "Make a narrated 2D ghost story film of 1 to 5 minutes (16:9 and 9:16 MP4): a narrator, characters who talk, 15 dark places, night sounds, TTSForFree voices and a Remotion animation. Install the ttsforfree plugin too.",
+      "category": "media",
+      "tags": [
+        "video",
+        "ghost-story",
+        "horror",
         "remotion",
         "2d",
         "animation",
