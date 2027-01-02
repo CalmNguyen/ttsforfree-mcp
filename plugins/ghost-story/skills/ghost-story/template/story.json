@@ -1,0 +1,3215 @@
+{
+ "id": "muoi-chen-chao",
+ "pause": 0.8,
+ "title": {
+  "en": "Ten bowls of porridge",
+  "vi": "Mười chén cháo"
+ },
+ "plan": {
+  "shape": "nights",
+  "teller": "insider",
+  "opening": "last-line",
+  "wants": "protect",
+  "ending": "innocent",
+  "night": "rain",
+  "after": "love"
+ },
+ "voices": {
+  "en": {
+   "narrator": "Storyteller 4 Gemini (Bristol English)",
+   "toi": "Storyteller 4 Gemini (Bristol English)",
+   "tu": "Florence Gemini (Storyteller)",
+   "ma": {
+    "name": "Achernar Gemini (Multi Lang)",
+    "far": true
+   },
+   "bay": "Algenib Gemini (Multi Lang)",
+   "be": {
+    "name": "Rosie Gemini (Storyteller)",
+    "pitch": 1.12
+   }
+  },
+  "vi": {
+   "narrator": {
+    "name": "Nam miền Nam trầm ấm Gemini (Kể chuyện)"
+   },
+   "toi": {
+    "name": "Nam miền Nam trầm ấm Gemini (Kể chuyện)"
+   },
+   "tu": {
+    "name": "Bảo Trân Gemini (Kể chuyện)",
+    "pitch": 0.94
+   },
+   "ma": {
+    "name": "Ngọc Anh Gemini (Kể chuyện)",
+    "far": true
+   },
+   "bay": {
+    "name": "Nam miền Nam đời thường Gemini (Trợ lý)"
+   },
+   "be": {
+    "name": "Nữ miền Nam ngọt ngào Gemini (Người kể chuyện)",
+    "pitch": 1.16
+   }
+  }
+ },
+ "cast": {
+  "tu": {
+   "like": "farmwife",
+   "hair": "#cfcad0",
+   "age": 0.9,
+   "hatColor": "#4a4650",
+   "skin": "#e2b088",
+   "top": {
+    "color": "#5a3f4c",
+    "trim": "#8a6a78",
+    "inner": "#d8c8b0",
+    "collar": "open",
+    "sleeve": "slim",
+    "skirt": "#241e2a",
+    "sash": "#5a3f4c"
+   },
+   "pants": "#241e2a",
+   "shoes": "#3a2a22",
+   "tall": 0.9
+  },
+  "ma": {
+   "like": "bride",
+   "age": 0.4,
+   "skin": "#cdd8d2",
+   "hair": "#07090b",
+   "style": "long",
+   "hat": "none",
+   "lips": "#9aa8a4",
+   "top": {
+    "color": "#e6ebe6",
+    "trim": "#b8c4c0",
+    "collar": "high",
+    "sleeve": "slim",
+    "slit": true,
+    "pat": "none"
+   },
+   "pants": "#dfe5e0",
+   "shoes": "#cdd8d2"
+  },
+  "bay": {
+   "like": "farmer",
+   "top": {
+    "color": "#3a4448",
+    "trim": "#5a686c",
+    "inner": "#c98f62",
+    "collar": "open",
+    "sleeve": "slim",
+    "pat": "none",
+    "sash": "#2a3236"
+   },
+   "pants": "#22272a"
+  },
+  "be": {
+   "like": "buffaloboy",
+   "style": "short",
+   "top": {
+    "color": "#8a7a5a",
+    "trim": "#b0a078",
+    "pat": "none"
+   }
+  },
+  "toi": {
+   "like": "elder",
+   "hat": "none",
+   "style": "short",
+   "beard": "goatee",
+   "beardColor": "#e6e2dc",
+   "top": {
+    "color": "#4a3c30",
+    "trim": "#7a6650",
+    "inner": "#cbbd9c",
+    "collar": "open",
+    "sleeve": "slim",
+    "long": false
+   },
+   "pants": "#2a2320",
+   "tall": 0.98
+  }
+ },
+ "music": [
+  {
+   "name": "box",
+   "from": 1,
+   "to": 1,
+   "volume": 0.2
+  },
+  {
+   "name": "strings",
+   "from": 11,
+   "to": 12,
+   "volume": 0.1
+  },
+  {
+   "name": "strings",
+   "from": 21,
+   "to": 26,
+   "volume": 0.09
+  },
+  {
+   "name": "ru",
+   "from": 28,
+   "to": 32,
+   "volume": 0.26
+  },
+  {
+   "name": "ru",
+   "from": 34,
+   "to": 36,
+   "volume": 0.34
+  }
+ ],
+ "shots": [
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": {
+      "en": "I am alive because of ten bowls of porridge. The first nine... were paid for with a {chet}dead woman's money.",
+      "vi": "Tôi sống được là nhờ mười chén cháo. Chín chén đầu... trả bằng {chet}tiền của người chết."
+     },
+     "gap": 0.2
+    }
+   ],
+   "hold": 1.0,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "cam": [
+    -20,
+    10,
+    1.0
+   ],
+   "to": [
+    -60,
+    0,
+    1.2
+   ],
+   "tall": [
+    [
+     -60,
+     20,
+     0.84
+    ],
+    [
+     -150,
+     20,
+     0.95
+    ]
+   ],
+   "actors": [
+    {
+     "id": "ma",
+     "at": [
+      -360,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry",
+     "look": "right",
+     "hold": "bowl"
+    }
+   ],
+   "big": {
+    "text": {
+     "en": "TEN BOWLS OF PORRIDGE",
+     "vi": "MƯỜI CHÉN CHÁO"
+    },
+    "on": "chet"
+   },
+   "fear": 0.8,
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": {
+      "en": "Old Tu sold rice porridge at night, down at the ferry landing, right beside the graveyard. One rainy night she was packing up, when she saw somebody {dung}standing just outside the lamplight.",
+      "vi": "Hồi đó, bà Tư bán cháo đêm ở đầu bến đò, sát mé nghĩa địa. Có bữa mưa dầm, bà tính dọn hàng thì thấy có người {dung}đứng ngay trước đèn."
+     },
+     "gap": 0.25
+    }
+   ],
+   "hold": 0.55,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "cam": [
+    190,
+    0,
+    1.35
+   ],
+   "to": [
+    60,
+    6,
+    1.14
+   ],
+   "tall": [
+    [
+     230,
+     20,
+     1.0
+    ],
+    [
+     -20,
+     20,
+     0.86
+    ]
+   ],
+   "actors": [
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "act": "stir",
+     "look": "down"
+    },
+    {
+     "id": "ma",
+     "at": [
+      -300,
+      0
+     ],
+     "size": 0.74,
+     "hidden": true,
+     "face": "worry",
+     "look": "right"
+    }
+   ],
+   "do": [
+    {
+     "on": "dung",
+     "who": "ma",
+     "hidden": false
+    },
+    {
+     "on": "dung",
+     "who": "tu",
+     "act": "idle",
+     "look": "ma",
+     "face": "wow"
+    }
+   ],
+   "fear": 0.5,
+   "sfx": [
+    {
+     "name": "dog",
+     "on": 2.5
+    }
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "ma",
+     "text": {
+      "en": "Auntie... would you sell me one bowl of porridge?",
+      "vi": "Dì ơi... bán cho con một chén cháo."
+     },
+     "gap": 0.25,
+     "face": "worry"
+    }
+   ],
+   "hold": 0.55,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "ma",
+     "at": [
+      -330,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry",
+     "look": "right"
+    },
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999
+    }
+   ],
+   "cam": [
+    -300,
+    -10,
+    1.75
+   ],
+   "to": [
+    -315,
+    -30,
+    2.0
+   ],
+   "tall": [
+    [
+     -320,
+     20,
+     1.15
+    ],
+    [
+     -330,
+     10,
+     1.3
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "tu",
+     "text": {
+      "en": "Good heavens, child, where are you going in this rain? Come in and sit where it's warm.",
+      "vi": "Trời đất, mưa gió vầy mà đi đâu đó con? Vô đây ngồi cho ấm."
+     },
+     "gap": 0.25,
+     "face": "worry",
+     "act": "offer"
+    }
+   ],
+   "hold": 0.55,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "worry"
+    },
+    {
+     "id": "ma",
+     "at": [
+      -330,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry"
+    }
+   ],
+   "cam": [
+    250,
+    -10,
+    1.75
+   ],
+   "to": [
+    262,
+    -24,
+    1.95
+   ],
+   "tall": [
+    [
+     250,
+     20,
+     1.15
+    ],
+    [
+     262,
+     10,
+     1.28
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "ma",
+     "text": {
+      "en": "No, thank you, auntie. It's for my little one. He's hungry.",
+      "vi": "Dạ thôi, dì. Con đem về cho em nhỏ. Nó đói."
+     },
+     "gap": 0.25,
+     "face": "worry",
+     "look": "down"
+    }
+   ],
+   "hold": 0.55,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "ma",
+     "at": [
+      -330,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry"
+    },
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999
+    }
+   ],
+   "cam": [
+    -300,
+    -10,
+    1.75
+   ],
+   "to": [
+    -315,
+    -30,
+    2.0
+   ],
+   "tall": [
+    [
+     -320,
+     20,
+     1.15
+    ],
+    [
+     -330,
+     10,
+     1.3
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": {
+      "en": "She paid one coin, and carried the bowl away toward the graves. It was pouring rain... and her {ao}dress was dry.",
+      "vi": "Cô trả một đồng, bưng chén cháo đi về phía nghĩa địa. Trời mưa như vậy... mà {ao}áo cô không ướt."
+     },
+     "gap": 0.25
+    }
+   ],
+   "hold": 1.1,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "look": "left",
+     "face": "worry"
+    },
+    {
+     "id": "ma",
+     "at": [
+      -250,
+      0
+     ],
+     "size": 0.74,
+     "hold": "bowl",
+     "face": "worry",
+     "look": "left"
+    }
+   ],
+   "do": [
+    {
+     "on": 0.6,
+     "who": "ma",
+     "to": [
+      -640,
+      0
+     ],
+     "secs": 9
+    }
+   ],
+   "cam": [
+    0,
+    10,
+    1.1
+   ],
+   "to": [
+    -240,
+    0,
+    1.4
+   ],
+   "tall": [
+    [
+     -60,
+     20,
+     0.86
+    ],
+    [
+     -430,
+     20,
+     1.0
+    ]
+   ],
+   "sfx": [
+    {
+     "name": "whisper",
+     "on": "ao",
+     "volume": 0.25
+    }
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": {
+      "en": "The next night she came back. {ba}And the night after that. {bon}Always one bowl. Always one coin.",
+      "vi": "Đêm sau cô lại tới. {ba}Đêm sau nữa cũng tới. {bon}Đúng một chén cháo, đúng một đồng."
+     },
+     "gap": 0.25
+    }
+   ],
+   "hold": 0.55,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    },
+    {
+     "id": "blink",
+     "on": "ba"
+    },
+    {
+     "id": "blink",
+     "on": "bon"
+    }
+   ],
+   "actors": [
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999
+    },
+    {
+     "id": "ma",
+     "at": [
+      -420,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry",
+     "look": "right"
+    },
+    {
+     "id": "ma2",
+     "as": "ma",
+     "at": [
+      -300,
+      0
+     ],
+     "size": 0.74,
+     "face": "sad",
+     "look": "right",
+     "hidden": true
+    },
+    {
+     "id": "ma3",
+     "as": "ma",
+     "at": [
+      -190,
+      0
+     ],
+     "size": 0.74,
+     "face": "sad",
+     "look": "right",
+     "hidden": true
+    }
+   ],
+   "do": [
+    {
+     "on": "ba",
+     "who": "ma",
+     "hidden": true
+    },
+    {
+     "on": "ba",
+     "who": "ma2",
+     "hidden": false
+    },
+    {
+     "on": "bon",
+     "who": "ma2",
+     "hidden": true
+    },
+    {
+     "on": "bon",
+     "who": "ma3",
+     "hidden": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    },
+    {
+     "id": "ma2"
+    },
+    {
+     "id": "ma3"
+    }
+   ],
+   "cam": [
+    -40,
+    10,
+    1.2
+   ],
+   "to": [
+    -40,
+    6,
+    1.24
+   ],
+   "tall": [
+    [
+     -35,
+     20,
+     0.84
+    ],
+    [
+     -35,
+     20,
+     0.87
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "tu",
+     "text": {
+      "en": "How many months is he now, your little one?",
+      "vi": "Em nhỏ được mấy tháng rồi con?"
+     },
+     "gap": 0.25,
+     "face": "smile",
+     "act": "talk"
+    }
+   ],
+   "hold": 0.35,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "smile"
+    },
+    {
+     "id": "ma",
+     "at": [
+      -220,
+      0
+     ],
+     "size": 0.74
+    }
+   ],
+   "cam": [
+    250,
+    -10,
+    1.75
+   ],
+   "to": [
+    262,
+    -24,
+    1.95
+   ],
+   "tall": [
+    [
+     250,
+     20,
+     1.15
+    ],
+    [
+     262,
+     10,
+     1.28
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "ma",
+     "text": {
+      "en": "He... has never seen the sun, auntie.",
+      "vi": "Dạ... nó chưa thấy mặt trời lần nào hết, dì."
+     },
+     "gap": 0.25,
+     "face": "worry"
+    }
+   ],
+   "hold": 0.8,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "ma",
+     "at": [
+      -300,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry"
+    },
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999
+    }
+   ],
+   "cam": [
+    -300,
+    -10,
+    1.75
+   ],
+   "to": [
+    -315,
+    -30,
+    2.0
+   ],
+   "tall": [
+    [
+     -320,
+     20,
+     1.15
+    ],
+    [
+     -330,
+     10,
+     1.3
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "tu",
+     "text": {
+      "en": "Oh? Then who's watching him while you're out here?",
+      "vi": "Ủa? Vậy ai coi nó cho con đi mua cháo?"
+     },
+     "gap": 0.25,
+     "face": "think",
+     "act": "scratch"
+    }
+   ],
+   "hold": 0.4,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "think"
+    },
+    {
+     "id": "ma",
+     "at": [
+      -220,
+      0
+     ],
+     "size": 0.74
+    }
+   ],
+   "cam": [
+    250,
+    -10,
+    1.75
+   ],
+   "to": [
+    262,
+    -24,
+    1.95
+   ],
+   "tall": [
+    [
+     250,
+     20,
+     1.15
+    ],
+    [
+     262,
+     10,
+     1.28
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "ma",
+     "text": {
+      "en": "I am... I'm {nam}lying right beside him.",
+      "vi": "Dạ... có con đang {nam}nằm với nó mà."
+     },
+     "gap": 0.5,
+     "face": "calm",
+     "look": "us"
+    }
+   ],
+   "hold": 1.5,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "ma",
+     "at": [
+      -300,
+      0
+     ],
+     "size": 0.74,
+     "face": "calm"
+    },
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999
+    }
+   ],
+   "cam": [
+    -290,
+    -30,
+    2.1
+   ],
+   "to": [
+    -300,
+    -48,
+    2.7
+   ],
+   "tall": [
+    [
+     -315,
+     0,
+     1.4
+    ],
+    [
+     -318,
+     -20,
+     1.8
+    ]
+   ],
+   "sfx": [
+    {
+     "name": "drop",
+     "on": "end",
+     "volume": 0.4
+    },
+    {
+     "name": "boom",
+     "on": "nam",
+     "volume": 0.3
+    }
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "moneybox",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": {
+      "en": "On the ninth morning, Old Tu opened her money box. Inside were nine {giay}sheets of spirit money, still wet with dew.",
+      "vi": "Sáng thứ chín, bà Tư mở hộp tiền. Trong đó có chín tờ {giay}giấy tiền vàng mã, còn ướt sương."
+     },
+     "gap": 0.25
+    }
+   ],
+   "hold": 0.9,
+   "lamps": [
+    {
+     "at": [
+      -420,
+      -330
+     ],
+     "size": 10,
+     "body": false
+    }
+   ],
+   "cam": [
+    0,
+    0,
+    0.98
+   ],
+   "to": [
+    0,
+    20,
+    1.3
+   ],
+   "tall": [
+    [
+     0,
+     0,
+     0.88
+    ],
+    [
+     0,
+     10,
+     1.0
+    ]
+   ],
+   "sfx": [
+    {
+     "name": "creak",
+     "on": 0.5
+    },
+    {
+     "name": "boom",
+     "on": "giay",
+     "volume": 0.4
+    }
+   ],
+   "dark": 0.7
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "bay",
+     "text": {
+      "en": "Sister Tu! That's the money we burn for the dead! Don't you sell to her anymore!",
+      "vi": "Chị Tư! Tiền này người ta đốt theo cho người chết. Chị đừng bán cho nó nữa!"
+     },
+     "gap": 0.25,
+     "face": "scared",
+     "act": "explain"
+    }
+   ],
+   "hold": 0.55,
+   "actors": [
+    {
+     "id": "bay",
+     "at": [
+      590,
+      0
+     ],
+     "size": 0.74,
+     "face": "scared"
+    },
+    {
+     "id": "tu",
+     "at": [
+      300,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "worry"
+    }
+   ],
+   "cam": [
+    470,
+    -10,
+    1.7
+   ],
+   "to": [
+    470,
+    -24,
+    1.88
+   ],
+   "tall": [
+    [
+     470,
+     20,
+     1.1
+    ],
+    [
+     470,
+     10,
+     1.22
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "tu",
+     "text": {
+      "en": "She's buying it for her child, Bay.",
+      "vi": "Nó mua cho con nó mà, chú Bảy."
+     },
+     "gap": 0.25,
+     "face": "worry",
+     "look": "down"
+    }
+   ],
+   "hold": 0.6,
+   "actors": [
+    {
+     "id": "tu",
+     "at": [
+      300,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "worry"
+    },
+    {
+     "id": "bay",
+     "at": [
+      590,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry"
+    }
+   ],
+   "cam": [
+    250,
+    -10,
+    1.75
+   ],
+   "to": [
+    262,
+    -24,
+    1.95
+   ],
+   "tall": [
+    [
+     250,
+     20,
+     1.15
+    ],
+    [
+     262,
+     10,
+     1.28
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "bay",
+     "text": {
+      "en": "Listen to me. They bury you with nine coins, to pay your way across the river. She's spent all nine... Now she {het}has no way to cross.",
+      "vi": "Chị nghe tui. Người ta chôn theo chín đồng, để qua sông. Nó xài hết chín đồng rồi... là {het}hết đường đi."
+     },
+     "gap": 0.25,
+     "face": "worry",
+     "act": "talk"
+    }
+   ],
+   "hold": 0.9,
+   "actors": [
+    {
+     "id": "bay",
+     "at": [
+      590,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry"
+    },
+    {
+     "id": "tu",
+     "at": [
+      300,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "worry"
+    }
+   ],
+   "cam": [
+    470,
+    -10,
+    1.7
+   ],
+   "to": [
+    470,
+    -24,
+    1.88
+   ],
+   "tall": [
+    [
+     470,
+     20,
+     1.1
+    ],
+    [
+     470,
+     10,
+     1.22
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": {
+      "en": "The tenth night. She stood out in the rain for a long time, afraid to come near the lamp.",
+      "vi": "Đêm thứ mười. Cô đứng ngoài mưa lâu lắm, không dám bước lại gần đèn."
+     },
+     "gap": 0.25
+    }
+   ],
+   "hold": 0.7,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "ma",
+     "at": [
+      -560,
+      0
+     ],
+     "size": 0.74,
+     "face": "cry",
+     "look": "down"
+    },
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "look": "left",
+     "face": "worry"
+    }
+   ],
+   "cam": [
+    -40,
+    10,
+    1.0
+   ],
+   "to": [
+    -140,
+    6,
+    1.12
+   ],
+   "tall": [
+    [
+     -260,
+     20,
+     0.84
+    ],
+    [
+     -330,
+     20,
+     0.9
+    ]
+   ],
+   "fear": 0.6,
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "ma",
+     "text": {
+      "en": "Auntie... I have no money left.",
+      "vi": "Dì ơi... con hết tiền rồi."
+     },
+     "gap": 0.5,
+     "face": "worry",
+     "look": "down"
+    }
+   ],
+   "hold": 0.8,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "ma",
+     "at": [
+      -520,
+      0
+     ],
+     "size": 0.74,
+     "face": "cry"
+    },
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999
+    }
+   ],
+   "cam": [
+    -490,
+    -10,
+    1.7
+   ],
+   "to": [
+    -505,
+    -26,
+    1.95
+   ],
+   "tall": [
+    [
+     -520,
+     10,
+     1.15
+    ],
+    [
+     -520,
+     0,
+     1.3
+    ]
+   ],
+   "fear": 0.4,
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "tu",
+     "text": {
+      "en": "I don't want your money. Take it home and feed him.",
+      "vi": "Dì không lấy tiền. Đem về cho nó ăn đi con."
+     },
+     "gap": 0.25,
+     "face": "worry"
+    }
+   ],
+   "hold": 0.6,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "worry",
+     "hold": "ricebowl"
+    },
+    {
+     "id": "ma",
+     "at": [
+      -260,
+      0
+     ],
+     "size": 0.74
+    }
+   ],
+   "fear": 0.3,
+   "cam": [
+    250,
+    -10,
+    1.75
+   ],
+   "to": [
+    262,
+    -24,
+    1.95
+   ],
+   "tall": [
+    [
+     250,
+     20,
+     1.15
+    ],
+    [
+     262,
+     10,
+     1.28
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": {
+      "en": "She reached out her hand. The bowl {lot}fell right through it... like falling through smoke.",
+      "vi": "Cô đưa tay ra. Cái chén {lot}lọt qua tay cô... như lọt qua khói."
+     },
+     "gap": 0.25
+    }
+   ],
+   "hold": 0.9,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    },
+    {
+     "id": "bowl",
+     "on": "lot"
+    }
+   ],
+   "actors": [
+    {
+     "id": "ma",
+     "at": [
+      -260,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry",
+     "act": "offer",
+     "look": "right"
+    },
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "worry",
+     "look": "left"
+    }
+   ],
+   "cam": [
+    -150,
+    40,
+    1.6
+   ],
+   "to": [
+    -160,
+    60,
+    1.8
+   ],
+   "tall": [
+    [
+     -190,
+     40,
+     1.1
+    ],
+    [
+     -180,
+     50,
+     1.25
+    ]
+   ],
+   "fear": 0.5,
+   "sfx": [
+    {
+     "name": "whisper",
+     "on": "lot",
+     "volume": 0.2
+    }
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "ma",
+     "text": {
+      "en": "I can't carry it anymore. Will you come with me... please?",
+      "vi": "Con bưng không nổi nữa. Dì đi với con... được không?"
+     },
+     "gap": 0.25,
+     "face": "cry",
+     "act": "tremble"
+    }
+   ],
+   "hold": 0.7,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "ma",
+     "at": [
+      -300,
+      0
+     ],
+     "size": 0.74,
+     "face": "cry"
+    },
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999
+    }
+   ],
+   "fear": 0.5,
+   "cam": [
+    -300,
+    -10,
+    1.75
+   ],
+   "to": [
+    -315,
+    -30,
+    2.0
+   ],
+   "tall": [
+    [
+     -320,
+     20,
+     1.15
+    ],
+    [
+     -330,
+     10,
+     1.3
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "bay",
+     "text": {
+      "en": "Tu, don't! Nobody who follows them comes back!",
+      "vi": "Chị Tư, đừng! Đi theo nó là không có đường về đâu!"
+     },
+     "gap": 0.25,
+     "face": "scared",
+     "act": "stop"
+    }
+   ],
+   "hold": 0.3,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "bay",
+     "at": [
+      560,
+      0
+     ],
+     "size": 0.74,
+     "face": "scared"
+    },
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "worry"
+    }
+   ],
+   "cam": [
+    470,
+    -10,
+    1.7
+   ],
+   "to": [
+    470,
+    -24,
+    1.88
+   ],
+   "tall": [
+    [
+     470,
+     20,
+     1.1
+    ],
+    [
+     470,
+     10,
+     1.22
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "tu",
+     "text": {
+      "en": "There's a hungry child. How can I just stand here?",
+      "vi": "Con nít đói, ai mà đứng đây cho được."
+     },
+     "gap": 0.25,
+     "face": "calm"
+    }
+   ],
+   "hold": 0.7,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "worry",
+     "hold": "ricebowl"
+    },
+    {
+     "id": "bay",
+     "at": [
+      570,
+      0
+     ],
+     "size": 0.74,
+     "face": "scared"
+    }
+   ],
+   "fear": 0.3,
+   "cam": [
+    250,
+    -10,
+    1.75
+   ],
+   "to": [
+    262,
+    -24,
+    1.95
+   ],
+   "tall": [
+    [
+     340,
+     20,
+     1.0
+    ],
+    [
+     350,
+     10,
+     1.08
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ]
+  },
+  {
+   "place": "path",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": {
+      "en": "Old Tu picked up the bowl and followed. On that muddy path she could hear only one pair of footsteps. They {ba}were her own.",
+      "vi": "Bà Tư bưng chén cháo đi theo. Trên đường đất, bà chỉ nghe có một tiếng chân. Là tiếng chân {ba}của bà."
+     },
+     "gap": 0.25
+    }
+   ],
+   "hold": 1.0,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "tu",
+     "at": [
+      -560,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "scared",
+     "look": "right",
+     "hold": "ricebowl"
+    },
+    {
+     "id": "ma",
+     "at": [
+      -130,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry",
+     "look": "right"
+    }
+   ],
+   "do": [
+    {
+     "on": 0,
+     "who": "tu",
+     "to": [
+      60,
+      0
+     ],
+     "secs": 13
+    },
+    {
+     "on": 0,
+     "who": "ma",
+     "to": [
+      480,
+      0
+     ],
+     "secs": 13
+    }
+   ],
+   "lamps": [
+    {
+     "at": [
+      -470,
+      250
+     ],
+     "size": 34,
+     "drift": [
+      620,
+      0
+     ]
+    }
+   ],
+   "cam": [
+    -330,
+    20,
+    1.2
+   ],
+   "to": [
+    210,
+    20,
+    1.3
+   ],
+   "tall": [
+    [
+     -370,
+     20,
+     0.86
+    ],
+    [
+     230,
+     20,
+     0.92
+    ]
+   ],
+   "sfx": [
+    {
+     "name": "steps",
+     "on": 0.2
+    },
+    {
+     "name": "steps",
+     "on": 6.6
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "graves",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": {
+      "en": "The woman stopped at a grave that was still fresh. Then she {chi}pointed at the ground.",
+      "vi": "Cô dừng lại trước một nấm mộ còn mới. Rồi cô {chi}chỉ tay xuống đất."
+     },
+     "gap": 0.25
+    }
+   ],
+   "hold": 0.9,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "ma",
+     "at": [
+      20,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry",
+     "look": "right"
+    },
+    {
+     "id": "tu",
+     "at": [
+      -330,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "scared",
+     "look": "right",
+     "hold": "ricebowl"
+    }
+   ],
+   "do": [
+    {
+     "on": "chi",
+     "who": "ma",
+     "act": "point",
+     "look": "right"
+    }
+   ],
+   "lamps": [
+    {
+     "at": [
+      -250,
+      262
+     ],
+     "size": 36
+    }
+   ],
+   "cam": [
+    30,
+    20,
+    1.02
+   ],
+   "to": [
+    120,
+    30,
+    1.28
+   ],
+   "tall": [
+    [
+     60,
+     20,
+     0.84
+    ],
+    [
+     130,
+     30,
+     0.98
+    ]
+   ],
+   "sfx": [
+    {
+     "name": "dog",
+     "on": 1
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "graves",
+   "lines": [
+    {
+     "who": "ma",
+     "text": {
+      "en": "Can you hear him?",
+      "vi": "Dì nghe không?"
+     },
+     "gap": 0.7,
+     "face": "worry",
+     "look": "us"
+    }
+   ],
+   "hold": 1.0,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "ma",
+     "at": [
+      20,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry"
+    },
+    {
+     "id": "tu",
+     "at": [
+      -330,
+      0
+     ],
+     "size": 0.7103999999999999
+    }
+   ],
+   "lamps": [
+    {
+     "at": [
+      -230,
+      262
+     ],
+     "size": 36
+    }
+   ],
+   "cam": [
+    25,
+    -30,
+    2.2
+   ],
+   "to": [
+    25,
+    -46,
+    2.6
+   ],
+   "tall": [
+    [
+     10,
+     0,
+     1.5
+    ],
+    [
+     10,
+     -14,
+     1.8
+    ]
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "graves",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": {
+      "en": "Old Tu laid her ear against the earth. {duoi}And down there... {khoc}a baby was crying.",
+      "vi": "Bà Tư áp tai xuống đất. {duoi}Dưới đó... có {khoc}tiếng con nít khóc."
+     },
+     "gap": 0.25
+    }
+   ],
+   "hold": 2.6,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "tu",
+     "at": [
+      150,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "stance": "kneel",
+     "face": "worry",
+     "look": "right",
+     "act": "idle"
+    }
+   ],
+   "lamps": [
+    {
+     "at": [
+      60,
+      262
+     ],
+     "size": 36
+    }
+   ],
+   "do": [
+    {
+     "on": 0.5,
+     "who": "tu",
+     "act": "listen"
+    }
+   ],
+   "cam": [
+    210,
+    60,
+    1.35
+   ],
+   "to": [
+    240,
+    110,
+    1.8
+   ],
+   "tall": [
+    [
+     230,
+     60,
+     1.0
+    ],
+    [
+     250,
+     90,
+     1.3
+    ]
+   ],
+   "sfx": [
+    {
+     "name": "baby",
+     "on": "khoc"
+    },
+    {
+     "name": "heart",
+     "on": 0.4,
+     "volume": 0.4
+    }
+   ],
+   "fear": 0.7,
+   "fog": 0.45
+  },
+  {
+   "place": "graves",
+   "lines": [
+    {
+     "who": "tu",
+     "text": {
+      "en": "Bay! Bay! Dig! He's still alive!",
+      "vi": "Chú Bảy ơi! Đào lên! Nó còn sống!"
+     },
+     "gap": 0.25,
+     "face": "shock",
+     "act": "explain"
+    }
+   ],
+   "hold": 0.8,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "tu",
+     "at": [
+      60,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "stance": "kneel",
+     "face": "shock",
+     "look": "left"
+    }
+   ],
+   "lamps": [
+    {
+     "at": [
+      160,
+      250
+     ],
+     "size": 36
+    }
+   ],
+   "cam": [
+    40,
+    60,
+    1.7
+   ],
+   "to": [
+    40,
+    50,
+    2.0
+   ],
+   "tall": [
+    [
+     60,
+     60,
+     1.2
+    ],
+    [
+     60,
+     50,
+     1.4
+    ]
+   ],
+   "sfx": [
+    {
+     "name": "dig",
+     "on": "end"
+    }
+   ],
+   "fear": 0.3,
+   "fog": 0.45
+  },
+  {
+   "place": "nine",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": {
+      "en": "They dug until it was nearly light. Beside the mother stood nine bowls, in a neat little row. And {nho}a baby, with porridge on his lips.",
+      "vi": "Người ta đào tới gần sáng. Bên cạnh người mẹ, có chín cái chén xếp ngay ngắn. Và một {nho}đứa nhỏ, miệng còn dính cháo."
+     },
+     "gap": 0.25
+    }
+   ],
+   "hold": 1.1,
+   "hour": "dawn",
+   "cam": [
+    -330,
+    120,
+    1.2
+   ],
+   "to": [
+    330,
+    110,
+    1.3
+   ],
+   "tall": [
+    [
+     -420,
+     120,
+     1.0
+    ],
+    [
+     470,
+     110,
+     1.0
+    ]
+   ],
+   "fear": 0.1,
+   "enter": "fade"
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": {
+      "en": "That baby was me. Old Tu took me home, and I called her Mama.",
+      "vi": "Đứa nhỏ đó là tôi. Bà Tư đem về nuôi, tôi kêu bà bằng má."
+     },
+     "gap": 0.25
+    }
+   ],
+   "hold": 0.8,
+   "hour": "dawn",
+   "actors": [
+    {
+     "id": "tu",
+     "at": [
+      -260,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "smile",
+     "hold": "baby",
+     "look": "down"
+    }
+   ],
+   "cam": [
+    -120,
+    20,
+    1.3
+   ],
+   "to": [
+    -230,
+    20,
+    1.6
+   ],
+   "tall": [
+    [
+     -220,
+     20,
+     1.05
+    ],
+    [
+     -250,
+     10,
+     1.25
+    ]
+   ],
+   "fear": 0,
+   "lamps": [],
+   "dark": 0.35,
+   "fog": 0.35
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "be",
+     "text": {
+      "en": "Mama Tu, will my mother ever come back?",
+      "vi": "Má Tư ơi, má con có về nữa không?"
+     },
+     "gap": 0.25,
+     "face": "worry",
+     "look": "up"
+    }
+   ],
+   "hold": 0.6,
+   "hour": "dawn",
+   "actors": [
+    {
+     "id": "be",
+     "at": [
+      -120,
+      0
+     ],
+     "size": 0.72,
+     "face": "worry"
+    },
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "smile"
+    }
+   ],
+   "cam": [
+    -90,
+    60,
+    1.7
+   ],
+   "to": [
+    -90,
+    50,
+    1.9
+   ],
+   "tall": [
+    [
+     -110,
+     60,
+     1.2
+    ],
+    [
+     -110,
+     50,
+     1.35
+    ]
+   ],
+   "fear": 0,
+   "lamps": [],
+   "dark": 0.35,
+   "fog": 0.35
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "tu",
+     "text": {
+      "en": "When she knows you've had enough to eat, my love. Then she can go.",
+      "vi": "Chừng nào má con biết con no rồi, thì má con mới đi được."
+     },
+     "gap": 0.25,
+     "face": "smile"
+    }
+   ],
+   "hold": 1.0,
+   "hour": "dawn",
+   "actors": [
+    {
+     "id": "tu",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.7103999999999999,
+     "face": "smile"
+    },
+    {
+     "id": "be",
+     "at": [
+      -60,
+      0
+     ],
+     "size": 0.72,
+     "face": "calm",
+     "look": "right"
+    }
+   ],
+   "fear": 0,
+   "lamps": [],
+   "cam": [
+    170,
+    10,
+    1.4
+   ],
+   "to": [
+    190,
+    0,
+    1.6
+   ],
+   "tall": [
+    [
+     140,
+     20,
+     1.0
+    ],
+    [
+     160,
+     20,
+     1.1
+    ]
+   ],
+   "dark": 0.35,
+   "fog": 0.35
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": {
+      "en": "I'm sixty years old now. I still sell porridge at the landing. And every night it rains, I save one bowl.",
+      "vi": "Năm nay tôi sáu mươi tuổi. Tôi vẫn bán cháo ở đầu bến đò. Đêm nào mưa, tôi cũng chừa lại một chén."
+     },
+     "gap": 0.25
+    }
+   ],
+   "hold": 0.8,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "toi",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.74,
+     "face": "calm",
+     "act": "stir",
+     "look": "down"
+    }
+   ],
+   "cam": [
+    60,
+    10,
+    1.05
+   ],
+   "to": [
+    200,
+    0,
+    1.4
+   ],
+   "tall": [
+    [
+     180,
+     20,
+     0.9
+    ],
+    [
+     230,
+     10,
+     1.15
+    ]
+   ],
+   "fear": 0.1,
+   "enter": "fade",
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "narrator",
+     "text": {
+      "en": "Last night, somebody {co}stood just outside the lamplight. It was pouring rain... and her dress was dry.",
+      "vi": "Đêm qua, có người {co}đứng ngay trước đèn. Trời mưa... mà áo không ướt."
+     },
+     "gap": 0.25
+    }
+   ],
+   "hold": 0.9,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "toi",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.74,
+     "face": "wow",
+     "look": "left"
+    },
+    {
+     "id": "ma",
+     "at": [
+      -330,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry",
+     "look": "right",
+     "hidden": true
+    }
+   ],
+   "do": [
+    {
+     "on": "co",
+     "who": "ma",
+     "hidden": false
+    }
+   ],
+   "cam": [
+    -10,
+    10,
+    1.12
+   ],
+   "to": [
+    -60,
+    4,
+    1.24
+   ],
+   "tall": [
+    [
+     -35,
+     20,
+     0.84
+    ],
+    [
+     -35,
+     20,
+     0.87
+    ]
+   ],
+   "fear": 0.4,
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "ma",
+     "text": {
+      "en": "Sir... would you sell me one bowl of porridge? My little one is hungry.",
+      "vi": "Chú ơi... bán cho con một chén cháo. Em nhỏ nó đói."
+     },
+     "gap": 0.5,
+     "face": "worry"
+    }
+   ],
+   "hold": 1.0,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "ma",
+     "at": [
+      -330,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry"
+    },
+    {
+     "id": "toi",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.74
+    }
+   ],
+   "fear": 0.3,
+   "cam": [
+    -300,
+    -10,
+    1.75
+   ],
+   "to": [
+    -315,
+    -30,
+    2.0
+   ],
+   "tall": [
+    [
+     -320,
+     20,
+     1.15
+    ],
+    [
+     -330,
+     10,
+     1.3
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "lines": [
+    {
+     "who": "toi",
+     "text": {
+      "en": "Mother... I've had enough.",
+      "vi": "Má ơi... con no rồi."
+     },
+     "gap": 1.0,
+     "face": "cry"
+    }
+   ],
+   "hold": 1.2,
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "actors": [
+    {
+     "id": "toi",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.74,
+     "face": "cry",
+     "look": "left"
+    },
+    {
+     "id": "ma",
+     "at": [
+      -330,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry",
+     "look": "right"
+    }
+   ],
+   "fear": 0,
+   "cam": [
+    250,
+    -14,
+    1.8
+   ],
+   "to": [
+    262,
+    -30,
+    2.15
+   ],
+   "tall": [
+    [
+     250,
+     20,
+     1.15
+    ],
+    [
+     262,
+     10,
+     1.28
+    ]
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma"
+    }
+   ]
+  },
+  {
+   "place": "stall",
+   "fx": [
+    {
+     "id": "rain",
+     "on": 0
+    }
+   ],
+   "lamps": [
+    {
+     "at": [
+      46,
+      -128
+     ],
+     "size": 46
+    },
+    {
+     "at": [
+      520,
+      -120
+     ],
+     "size": 34,
+     "power": 0.7,
+     "body": false
+    }
+   ],
+   "actors": [
+    {
+     "id": "ma",
+     "at": [
+      -330,
+      0
+     ],
+     "size": 0.74,
+     "face": "smile",
+     "look": "right"
+    },
+    {
+     "id": "toi",
+     "at": [
+      270,
+      0
+     ],
+     "size": 0.74,
+     "face": "worry",
+     "look": "left"
+    }
+   ],
+   "spirits": [
+    {
+     "id": "ma",
+     "fade": 2.2
+    }
+   ],
+   "cam": [
+    -300,
+    -10,
+    1.7
+   ],
+   "to": [
+    -60,
+    20,
+    1.05
+   ],
+   "tall": [
+    [
+     -330,
+     10,
+     1.2
+    ],
+    [
+     -20,
+     20,
+     0.86
+    ]
+   ],
+   "hold": 6.5,
+   "fear": 0
+  }
+ ]
+}
